@@ -1,0 +1,28 @@
+JANGU ACADEMY — FICHIERS LOGO
+=============================
+
+/svg  — fichiers vectoriels (redimensionnables à l'infini, à privilégier)
+  jangu-symbole.svg            Symbole seul, couleur
+  jangu-symbole-charbon.svg    Symbole monochrome charbon
+  jangu-symbole-blanc.svg      Symbole monochrome blanc (fonds sombres)
+  jangu-app-icon.svg           Icône d'application (tuile verte arrondie)
+  jangu-horizontal.svg         Logo horizontal (symbole + Jangu Academy)
+  jangu-horizontal-blanc.svg   Logo horizontal, version claire (fonds sombres)
+  jangu-empile.svg             Logo empilé / centré
+
+/png  — versions pixel transparentes (web, réseaux sociaux)
+  jangu-symbole-512 / 1024
+  jangu-symbole-blanc-512
+  jangu-app-icon-512 / 1024
+
+POLICE
+Les logos horizontal et empilé utilisent Poppins Bold (le wordmark reste du
+texte éditable). Installe Poppins (gratuit, Google Fonts) pour les afficher
+correctement, ou demande-moi une version « texte vectorisé » (contours) si tu
+veux un fichier autonome sans dépendance à la police.
+
+COULEURS
+Vert Jangu #0E6B54 · Or safran #F4B01F · Charbon #1A1D1B · Blanc cassé #F7F5EF
+
+RÈGLE PETITES TAILLES
+Sous 24 px, simplifier à 2 points (le point moyen + le sommet doré).

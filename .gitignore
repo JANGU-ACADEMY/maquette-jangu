@@ -1,0 +1,9 @@
+# IDE
+.idea/
+.vscode/
+
+# Claude Code internal
+.claude/
+
+# Scraps (fichiers de travail, non destinés à la distribution)
+scraps/

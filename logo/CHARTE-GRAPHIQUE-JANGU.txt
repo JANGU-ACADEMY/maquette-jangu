@@ -1,0 +1,265 @@
+================================================================
+JANGU ACADEMY — CHARTE GRAPHIQUE
+Identité visuelle v1 · Plateforme EdTech sénégalaise
+================================================================
+
+
+1. PLATEFORME DE MARQUE
+----------------------------------------------------------------
+
+NOM
+Jangu Academy. Du wolof « jàng » (apprendre). Ancrage à honorer avec
+subtilité — jamais de folklore.
+
+CE QU'EST JANGU ACADEMY
+Une plateforme qui accompagne des apprenants vers la réussite d'un
+OBJECTIF. Pas une bibliothèque de vidéos : un accompagnement structuré.
+Deux briques : les Formations (contenu à la demande) et les Classes
+Premium (cohorte + cours en direct intégrés + suivi humain, durée fixe).
+
+OBJECTIF-AGNOSTIQUE
+Les objectifs sont de plusieurs types et appelés à s'élargir : examens
+scolaires (priorités de lancement = BFEM et Bac S2), concours, autres
+accompagnements. Ne JAMAIS enfermer l'identité dans « le Bac et le BFEM ».
+
+TENSION CENTRALE À RÉSOUDRE PAR TOUT LE VISUEL
+Assez SÉRIEUSE et rassurante pour qu'un parent paie l'examen de son
+enfant, ET assez CHALEUREUSE et aspirante pour qu'un ado veuille en
+faire partie.
+
+PERSONNALITÉ
+Rigoureuse · Encourageante · Ancrée · Ascendante
+
+IDÉE-FORCE
+« On te guide, pas à pas, jusqu'à ton objectif. »
+→ Traduction visuelle : une trajectoire ascendante vers un sommet.
+
+PUBLIC
+- Élèves du secondaire, 13–19 ans (aspirant, chaleureux)
+- Parents / proches de la diaspora, qui paient (sérieux, rassurant)
+- Lecteurs qui découvrent la startup : partenaires, curieux
+
+CONTRAINTES DE CONTEXTE
+Prix en FCFA. Paiement mobile money (Wave, Orange Money). Usage
+mobile-first sur Android d'entrée de gamme, souvent en plein soleil.
+→ Contraste élevé, lisibilité maximale, sobriété graphique, page légère.
+
+
+2. LOGO
+----------------------------------------------------------------
+
+CONCEPT
+Un « J » stylisé formé d'un TRAIT UNIQUE qui remonte en trajectoire
+ascendante, ponctué de points qui grandissent, et se terminant sur un
+POINT / SOMMET DORÉ : l'objectif atteint.
+Piste retenue : « Trajectoire » (le pas à pas rendu littéral).
+
+COMPOSITION
+- Symbole : le J ascendant + 2 points intermédiaires + sommet doré.
+- Wordmark « Jangu » dominant, dérivé de Poppins Bold (700).
+- Descripteur « ACADEMY » discret, plus petit, en lettres espacées
+  (letter-spacing ~0,42em), en Vert Jangu.
+
+DÉCLINAISONS OFFICIELLES
+- Horizontal (usage principal)
+- Empilé (formats carrés / centrés)
+- Symbole seul
+- Icône d'application (symbole en réserve dans une tuile verte arrondie)
+- Monochrome blanc (fonds sombres)
+- Monochrome charbon (impression 1 couleur, fax, tampon)
+
+RÈGLE PETITES TAILLES
+Taille minimale du symbole : 24 px.
+Sous 24 px, simplifier à 2 POINTS (le point moyen + le sommet doré)
+pour préserver la lisibilité.
+
+ZONE DE PROTECTION
+Réserver autour du logo un espace vide égal à la hauteur du sommet doré.
+Rien ne doit y entrer.
+
+INTERDITS
+- Déformer, incliner, ajouter ombre portée, contour ou dégradé au logo.
+- Recolorer le sommet en autre chose que l'Or safran (ou le mono complet).
+- Placer le logo couleur sur un fond photographique chargé : utiliser
+  la version blanche.
+
+CLICHÉS INTERDITS DANS TOUTE L'ICONOGRAPHIE
+Livre · chapeau de diplômé · crayon · ampoule · cerveau · tableau noir ·
+bleu corporate par défaut.
+
+
+3. COULEURS
+----------------------------------------------------------------
+
+PRINCIPALES
+Vert Jangu      #0E6B54   Primaire : boutons, liens, entêtes, état actif
+Vert profond    #0A5443   Fonds sombres, réserve du logo, survol
+Vert voile      #E6F0EC   Fond d'état actif, puces, surfaces douces
+Or safran       #F4B01F   ACCENT : sommet du logo, jalons, réussite, CTA
+Or brûlé        #D89610   Or au survol, bord d'accent sur fond clair
+
+NEUTRES
+Charbon         #1A1D1B   Texte principal, titres
+Blanc cassé     #F7F5EF   Fond d'application
+Gris sable      #D8D5CC   Bordures, séparateurs
+
+FONCTIONNELLES
+Erreur          #D64545   Alertes, échec de paiement
+Succès          #0E6B54   (= Vert Jangu) validation, réussite
+Alerte / jalon  #F4B01F   (= Or safran) attente, objectif proche
+
+RATIO D'USAGE
+≈ 60 % neutres · 30 % vert · 10 % or.
+Maximum 1 à 2 couleurs de fond par support.
+
+RÈGLE ABSOLUE SUR L'OR
+L'or n'est JAMAIS utilisé en texte fin ni en petits caractères.
+Il sert d'accent : sommet du logo, bouton principal, jalon, coche de
+réussite, filet de titre.
+
+CONTRASTES VALIDÉS (WCAG AA)
+Blanc cassé sur Vert Jangu ........ 6,4:1  ✓
+Charbon sur Blanc cassé ........... 14:1   ✓
+Charbon sur Or safran ............. 9:1    ✓ (en gras uniquement)
+Vert profond sur Vert voile ....... 8:1    ✓
+
+
+4. TYPOGRAPHIE
+----------------------------------------------------------------
+
+TITRES — Poppins (Google Fonts, gratuite)
+Graisses : 600 (SemiBold) et 700 (Bold).
+
+TEXTE — Inter (Google Fonts, gratuite)
+Graisses : 400 (Regular), 500 (Medium), 600 (SemiBold).
+
+Les deux polices couvrent l'intégralité des accents français
+(à â ç é è ê ë î ï ô œ ù û ü).
+
+ÉCHELLE MOBILE
+H1     32 px / interligne 1,1  / Poppins 700
+H2     24 px / interligne 1,2  / Poppins 600
+H3     20 px / interligne 1,3  / Poppins 600
+Corps  16 px / interligne 1,55 / Inter 400
+Méta   14 px / interligne 1,4  / Inter 500
+
+PLANCHER
+Jamais de texte sous 14 px sur mobile. Sous ce seuil : remonter la
+taille ou reformuler.
+
+À FAIRE
+- Titres Poppins bold, texte Inter regular, hiérarchie franche.
+- Interlignage généreux, beaucoup d'air.
+- text-wrap: pretty / balance sur les titres.
+
+À ÉVITER
+- Poppins en corps de texte long.
+- Texte sous 14 px.
+- Or en texte fin.
+
+DIMENSIONS MINIMALES AUTRES SUPPORTS
+Slides 1920×1080 : jamais sous 24 px, idéalement bien plus.
+Documents imprimés : 12 pt minimum.
+Cibles tactiles mobiles : jamais sous 44 px.
+
+
+5. ICÔNES
+----------------------------------------------------------------
+
+BIBLIOTHÈQUE
+Lucide. Grille 24 px, trait 2 px, extrémités et angles arrondis.
+
+DEUX ÉTATS
+- Défaut : trait gris (#4A4E4A) sur fond clair (#F7F5EF), bordure sable.
+- Actif  : fond Vert voile (#E6F0EC), trait Vert Jangu (#0E6B54), et un
+           accent ponctuel Or safran sur le pictogramme clé.
+
+L'or ne colore jamais un pictogramme entier — seulement un détail.
+
+LES 12 FONCTIONS PRODUIT
+objectif · formation · cours en direct · calendrier · messagerie ·
+progression · paiement · module · notification · certificat ·
+cohorte · enseignant
+
+
+6. UNIVERS GRAPHIQUE
+----------------------------------------------------------------
+
+MOTIF SIGNATURE
+Arcs et points ascendants dérivés du logo : la progression. Le motif
+traverse les sections, culmine sur un sommet doré. Utilisé en fond de
+blocs verts, jamais par-dessus du texte sans opacité réduite.
+
+TRAME CULTURELLE
+Géométrie discrète inspirée du tissage sénégalais, en fond subtil,
+jamais criard. Faible opacité, couleurs neutres ou vert voilé.
+
+FORMES ET MATIÈRE
+Coins généreusement arrondis (12 à 28 px selon l'échelle).
+Ombres douces et diffuses, jamais dures.
+Beaucoup d'air. Rien d'anguleux.
+
+PHOTOGRAPHIE
+De vrais élèves sénégalais du secondaire. Lumière chaude, cadrage
+authentique et aspirant.
+INTERDIT : banque d'images occidentale générique.
+
+MOUVEMENT (si animation)
+Sobre et signifiant : la trajectoire se dessine, les points surgissent
+en montant, le sommet doré pulse. Apparitions en fondu montant au scroll.
+Toujours respecter prefers-reduced-motion.
+
+À ÉVITER PARTOUT
+Dégradés agressifs · emoji · conteneurs arrondis à filet de couleur à
+gauche · polices surexposées (Inter en titre, Roboto, Arial) ·
+données décoratives inutiles (chiffres, stats, icônes gratuites).
+
+
+7. TON ÉDITORIAL
+----------------------------------------------------------------
+
+VOIX
+Vision claire, encourageante, directe. « On est avec toi jusqu'à
+l'examen. » Voix active, phrases courtes, sans jargon.
+
+ADRESSE
+Tutoiement pour l'élève. Clarté rassurante pour le parent.
+Crédible pour un partenaire ou un investisseur.
+
+PRINCIPES
+- On dit ce qu'on fait, sans promesse creuse.
+- On célèbre chaque jalon.
+- On nomme l'objectif, pas la fonctionnalité.
+- On ne cite jamais un concurrent.
+
+EXEMPLES
+« Ton objectif a une date. On t'y mène, pas à pas. »
+« Pas une bibliothèque de vidéos : un vrai accompagnement. »
+« On te guide, pas à pas, jusqu'à ton objectif. »
+
+
+8. RÉCAPITULATIF DES TOKENS
+----------------------------------------------------------------
+
+--vert-jangu:    #0E6B54
+--vert-profond:  #0A5443
+--vert-voile:    #E6F0EC
+--or-safran:     #F4B01F
+--or-brule:      #D89610
+--charbon:       #1A1D1B
+--blanc-casse:   #F7F5EF
+--gris-sable:    #D8D5CC
+--erreur:        #D64545
+
+--titre:  'Poppins', sans-serif;  600 / 700
+--texte:  'Inter', sans-serif;    400 / 500 / 600
+
+--h1: 32px/1.1   --h2: 24px/1.2   --h3: 20px/1.3
+--corps: 16px/1.55   --meta: 14px/1.4   (plancher 14px)
+
+--rayon-petit: 12px   --rayon-moyen: 20px   --rayon-grand: 28px
+--icone: 24px, trait 2px, arrondi
+
+================================================================
+Fin de la charte · Jangu Academy · « jàng » — apprendre
+================================================================

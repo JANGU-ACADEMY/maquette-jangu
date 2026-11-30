@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#F7F5EF;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  @keyframes fill{from{width:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A5443"/><path d="M28 72 C25 84 44 86 45 68 C45.6 59 48 51 53 45" stroke="#F7F5EF" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="74" cy="26" r="9" fill="#F4B01F"/></svg></template>
+
+<div style="font-family:Inter,sans-serif;color:#1A1D1B;width:100%;max-width:520px;margin:0 auto;background:#F7F5EF;min-height:100vh;box-shadow:0 0 0 1px #E3E0D8;">
+
+  <sc-if value="{{ barreRetour }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:rgba(240,238,230,.96);border-bottom:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+      <button onClick="{{ back }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+        {{ backLabel }}
+      </button>
+      <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B6F6A;">{{ fil }}</span>
+    </div>
+  </sc-if>
+
+  <!-- ═════════ ÉCRAN A · CURRICULUM ═════════ -->
+  <sc-if value="{{ vueCours }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+
+      <!-- en-tête : registre clair du cours autonome, pas le vert plein de la classe -->
+      <div style="display:flex;background:#FBFAF6;border-bottom:1px solid #E3E0D8;">
+        <div style="width:6px;flex:none;background:#C9D9D3;"></div>
+        <div style="flex:1;min-width:0;padding:22px 20px 24px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#0E6B54;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              Cours à la demande · {{ cours.matiere }}
+            </span>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ etat.fg }};background:{{ etat.bg }};border-radius:999px;padding:6px 11px;flex:none;">{{ etat.label }}</span>
+          </div>
+
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">{{ cours.titre }}</h1>
+
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:40px;height:40px;flex:none;border-radius:999px;background:#E6F0EC;border:2px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:13px;color:#0E6B54;">{{ cours.ini }}</span>
+            <span style="display:flex;flex-direction:column;gap:1px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;">{{ cours.prof }}</span>
+              <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#6B6F6A;">{{ cours.credit }}</span>
+            </span>
+          </div>
+
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              {{ cours.nMod }}
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              {{ cours.duree }}
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              {{ cours.nLecons }}
+            </span>
+          </div>
+
+          <!-- progression + reprise : l'action reine -->
+          <sc-if value="{{ achete }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:13px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;">
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ cours.avancement }}</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:19px;line-height:1;">{{ cours.pct }}</span>
+              </div>
+              <div style="height:9px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:{{ cours.pct }};border-radius:999px;background:{{ cours.fill }};animation:fill 1s cubic-bezier(.22,1,.36,1);"></div></div>
+
+              <sc-if value="{{ enCours }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ reprendre }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:#0E6B54;border:none;border-radius:15px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">
+                  <span style="width:38px;height:38px;flex:none;border-radius:999px;background:#F4B01F;display:flex;align-items:center;justify-content:center;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#1A1D1B" stroke="none"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+                  </span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;">Reprendre</span>
+                    <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#9FCFC0;">{{ cours.reprise }}</span>
+                  </span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <!-- pas encore acheté -->
+          <sc-if value="{{ aAcheter }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:16px;">
+              <p style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#4A4E4A;margin:0;">Tu vois tout le programme ci-dessous. L'achat est unique : le cours reste à toi, sans mensualité.</p>
+              <div style="display:flex;align-items:flex-end;gap:8px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:28px;line-height:.95;letter-spacing:-.03em;">{{ cours.prixNu }}</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#0E6B54;padding-bottom:3px;">FCFA</span>
+              </div>
+              <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:15px;padding:15px;cursor:pointer;" style-hover="background:#0A5443;">Acheter le cours</button>
+              <div style="display:flex;gap:9px;">
+                <span style="flex:1;display:flex;align-items:center;gap:8px;border:1px solid #D8D5CC;border-radius:12px;padding:10px 11px;">
+                  <span style="width:24px;height:24px;flex:none;border-radius:7px;background:#1DC8F2;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#0A2A33;">W</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Wave</span>
+                </span>
+                <span style="flex:1;display:flex;align-items:center;gap:8px;border:1px solid #D8D5CC;border-radius:12px;padding:10px 11px;">
+                  <span style="width:24px;height:24px;flex:none;border-radius:7px;background:#FF7900;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#FFFFFF;">O</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Orange Money</span>
+                </span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <!-- curriculum -->
+      <div style="padding:22px 20px 8px;display:flex;flex-direction:column;gap:13px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Le programme</h2>
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Vidéos, documents, exercices et ressources — module par module, à ton rythme.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <sc-for list="{{ modules }}" as="m" hint-placeholder-count="4">
+            <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;overflow:hidden;">
+              <button onClick="{{ m.toggle }}" style="width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:{{ m.tete }};border:none;padding:15px;cursor:pointer;">
+                <span style="width:36px;height:36px;flex:none;border-radius:12px;background:{{ m.pastilleBg }};display:flex;align-items:center;justify-content:center;">
+                  <sc-if value="{{ m.fini }}" hint-placeholder-val="{{ false }}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                  </sc-if>
+                  <sc-if value="{{ m.pasFini }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:13.5px;color:{{ m.pastilleFg }};">{{ m.num }}</span>
+                  </sc-if>
+                </span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;color:#1A1D1B;line-height:1.3;">{{ m.titre }}</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#4A4E4A;">{{ m.meta }}</span>
+                  <span style="display:flex;align-items:center;gap:9px;">
+                    <span style="flex:1;height:6px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:{{ m.pct }};border-radius:999px;background:#0E6B54;"></span></span>
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#4A4E4A;">{{ m.pct }}</span>
+                  </span>
+                </span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ m.rot }};transition:transform .2s;"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <sc-if value="{{ m.open }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;">
+                  <sc-for list="{{ m.lecons }}" as="l" hint-placeholder-count="4">
+                    <button onClick="{{ l.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;border-top:1px solid #EDEAE1;padding:13px 15px;cursor:pointer;width:100%;" style-hover="background:#FBFAF6;">
+                      <span style="width:32px;height:32px;flex:none;border-radius:10px;background:{{ l.bg }};display:flex;align-items:center;justify-content:center;position:relative;">
+                        <sc-if value="{{ l.isVideo }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></sc-if>
+                        <sc-if value="{{ l.isDoc }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></sc-if>
+                        <sc-if value="{{ l.isExo }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg></sc-if>
+                        <sc-if value="{{ l.isRes }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg></sc-if>
+                        <sc-if value="{{ l.verrou }}" hint-placeholder-val="{{ false }}">
+                          <span style="position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:999px;background:#EFEDE5;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#5A5E59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+                          </span>
+                        </sc-if>
+                      </span>
+
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
+                        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:{{ l.fg }};line-height:1.35;">{{ l.titre }}</span>
+                        <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#6B6F6A;">{{ l.meta }}</span>
+                        <sc-if value="{{ l.barre }}" hint-placeholder-val="{{ false }}">
+                          <span style="display:flex;align-items:center;gap:8px;">
+                            <span style="flex:1;height:5px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:{{ l.pct }};border-radius:999px;background:#0E6B54;"></span></span>
+                            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#6B6F6A;">reprise</span>
+                          </span>
+                        </sc-if>
+                      </span>
+
+                      <sc-if value="{{ l.fait }}" hint-placeholder-val="{{ false }}">
+                        <span style="width:24px;height:24px;flex:none;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{ l.pasFait }}" hint-placeholder-val="{{ true }}">
+                        <span style="width:24px;height:24px;flex:none;border-radius:999px;border:1.5px solid #D8D5CC;"></span>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- fin de cours : examen + certificat -->
+      <div style="padding:22px 20px 30px;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Au bout du cours</h2>
+        </div>
+
+        <!-- examen final -->
+        <div style="background:#FFFFFF;border:1px solid {{ examen.bd }};border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:38px;height:38px;flex:none;border-radius:12px;background:{{ examen.iconBg }};display:flex;align-items:center;justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ examen.iconFg }}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;line-height:1.3;">Examen final</span>
+              <span style="font-family:Inter,sans-serif;font-size:12.5px;color:{{ examen.metaFg }};">{{ examen.meta }}</span>
+            </span>
+            <sc-if value="{{ examen.cadenas }}" hint-placeholder-val="{{ true }}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+            </sc-if>
+          </div>
+          <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#4A4E4A;margin:0;">{{ examen.texte }}</p>
+          <sc-if value="{{ examen.bouton }}" hint-placeholder-val="{{ false }}">
+            <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Passer l'examen final</button>
+          </sc-if>
+        </div>
+
+        <!-- certificat -->
+        <sc-if value="{{ certifie }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;background:#0A5443;border-radius:22px;padding:20px;overflow:hidden;display:flex;flex-direction:column;gap:14px;">
+            <svg viewBox="0 0 420 260" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+              <g fill="none" stroke="#0E6B54" stroke-width="62" stroke-linecap="round" opacity=".9"><path d="M-40 330 C 70 250 160 180 240 135 S 400 40 520 -40"/></g>
+              <circle cx="318" cy="70" r="7" fill="#F4B01F"/>
+            </svg>
+            <div style="position:relative;display:flex;align-items:center;gap:13px;">
+              <span style="width:44px;height:44px;flex:none;border-radius:999px;background:#F4B01F;display:flex;align-items:center;justify-content:center;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>
+              </span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#F4B01F;">Certificat obtenu</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;line-height:1.25;color:#F7F5EF;">{{ cours.titre }}</span>
+              </span>
+            </div>
+            <p style="position:relative;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#D6E7E0;margin:0;">Délivré à Aminata Diop le 14 décembre 2026, après réussite de l'examen final. Montre-le à ta famille — elle a payé pour ça.</p>
+            <div style="position:relative;display:flex;gap:9px;">
+              <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#D89610;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+                Télécharger
+              </button>
+              <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#F7F5EF;background:none;border:1px solid rgba(230,240,236,.45);border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:rgba(247,245,239,.12);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Partager
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ certifAVenir }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FBFAF6;border:1px dashed #C9D9D3;border-radius:20px;padding:18px;display:flex;align-items:center;gap:13px;">
+            <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#EFEDE5;display:flex;align-items:center;justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5E59" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.5-1.5 7 5-3 5 3-1.5-7"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Certificat de complétion</span>
+              <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#4A4E4A;">Débloqué à la réussite de l'examen final. Téléchargeable et partageable.</span>
+            </span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════ ÉCRAN B · LECTEUR DE LEÇON ═════════ -->
+  <sc-if value="{{ vueLecon }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+
+      <div style="padding:20px 20px 0;display:flex;flex-direction:column;gap:11px;">
+        <sc-if value="{{ retourInterne }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ back }}" style="align-self:flex-start;display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+            Le programme
+          </button>
+        </sc-if>
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#0E6B54;">{{ lecon.module }}</span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:23px;line-height:1.18;letter-spacing:-.03em;margin:0;">{{ lecon.titre }}</h1>
+        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#6B6F6A;">{{ lecon.type }} · {{ lecon.meta }}</span>
+      </div>
+
+      <!-- zone de lecture selon le type -->
+      <div style="padding:16px 20px 0;">
+        <sc-if value="{{ lecon.isVideo }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div style="position:relative;border-radius:20px;overflow:hidden;background:#0A5443;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 420 236" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+                <g fill="none" stroke="#0E6B54" stroke-width="64" stroke-linecap="round" opacity=".85"><path d="M-40 300 C 70 230 160 170 240 130 S 400 40 520 -40"/></g>
+                <circle cx="316" cy="70" r="6" fill="#F4B01F"/>
+              </svg>
+              <span style="position:relative;width:62px;height:62px;border-radius:999px;background:#F4B01F;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);">
+                <svg width="25" height="25" viewBox="0 0 24 24" fill="#1A1D1B" stroke="none"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+              </span>
+              <span style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:7px;">
+                <span style="height:5px;border-radius:999px;background:rgba(247,245,239,.3);overflow:hidden;"><span style="display:block;height:100%;width:{{ lecon.pct }};border-radius:999px;background:#F4B01F;"></span></span>
+                <span style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#F7F5EF;">{{ lecon.position }}</span>
+                  <span style="display:flex;gap:7px;">
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#F7F5EF;background:rgba(10,84,67,.7);border-radius:8px;padding:5px 9px;">Auto · 360p</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#F7F5EF;background:rgba(10,84,67,.7);border-radius:8px;padding:5px 9px;">Audio seul</span>
+                  </span>
+                </span>
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px;background:#E6F0EC;border-radius:14px;padding:12px 13px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#0A5443;">Tu reprends à {{ lecon.position }}. La qualité s'ajuste à ta connexion.</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ lecon.isDoc }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div style="border:1px solid #D8D5CC;border-radius:20px;background:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:15px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <span style="width:42px;height:42px;flex:none;border-radius:12px;background:#F0EEE6;display:flex;align-items:center;justify-content:center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                </span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ lecon.titre }}</span>
+                  <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ lecon.meta }} · lisible hors connexion</span>
+                </span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <span style="height:9px;border-radius:999px;background:#F0EEE6;width:90%;"></span>
+                <span style="height:9px;border-radius:999px;background:#F0EEE6;width:97%;"></span>
+                <span style="height:9px;border-radius:999px;background:#F0EEE6;width:78%;"></span>
+                <span style="height:9px;border-radius:999px;background:#EDEAE1;width:56%;"></span>
+                <span style="height:9px;border-radius:999px;background:#F0EEE6;width:88%;margin-top:8px;"></span>
+                <span style="height:9px;border-radius:999px;background:#EDEAE1;width:44%;"></span>
+              </div>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;">Page 1 sur {{ lecon.pages }}</span>
+            </div>
+            <div style="display:flex;gap:9px;">
+              <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Lire en plein écran</button>
+              <button style="width:52px;flex:none;border-radius:14px;background:none;border:1px solid #D8D5CC;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#E6F0EC;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ lecon.isExo }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #EFD79A;border-radius:20px;background:#FDF4E0;padding:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:42px;height:42px;flex:none;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg>
+              </span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ lecon.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#4A3B12;">{{ lecon.meta }} · énoncé et corrigé</span>
+              </span>
+            </div>
+            <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#4A3B12;margin:0;">Fais les exercices sur ton cahier, puis compare avec le corrigé. Rien à déposer ici.</p>
+            <div style="display:flex;gap:9px;">
+              <button style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Ouvrir l'énoncé</button>
+              <button style="width:52px;flex:none;border-radius:14px;background:#FFFFFF;border:1px solid #EFD79A;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+              </button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ lecon.isRes }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #D8D5CC;border-radius:20px;background:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:42px;height:42px;flex:none;border-radius:12px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+              </span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ lecon.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ lecon.meta }}</span>
+              </span>
+            </div>
+            <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Ouvrir la ressource</button>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- marquer comme terminé -->
+      <div style="padding:16px 20px 0;">
+        <button onClick="{{ lecon.marquer }}" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:{{ lecon.mFg }};background:{{ lecon.mBg }};border:{{ lecon.mBd }};border-radius:15px;padding:15px;cursor:pointer;">
+          <sc-if value="{{ lecon.fait }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </sc-if>
+          {{ lecon.mLabel }}
+        </button>
+      </div>
+
+      <!-- quiz à venir -->
+      <div style="padding:16px 20px 0;">
+        <div style="background:#FBFAF6;border:1px dashed #C9D9D3;border-radius:20px;padding:18px;display:flex;align-items:center;gap:13px;">
+          <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#EFEDE5;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5E59" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 1c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17.5h.01"/></svg>
+          </span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;">Quiz de la leçon</span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#4A4E4A;">Bientôt disponible — de quoi vérifier seul ce qui est acquis.</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- navigation linéaire -->
+      <div style="padding:20px 20px 30px;display:flex;gap:9px;">
+        <button onClick="{{ lecon.prec }}" style="flex:1;display:flex;align-items:center;gap:10px;text-align:left;background:#FFFFFF;border:1px solid {{ lecon.precBd }};border-radius:16px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ lecon.precFg }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 6-6 6 6 6"/></svg>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:{{ lecon.precFg }};">Précédent</span>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:{{ lecon.precFg }};line-height:1.3;">{{ lecon.precTitre }}</span>
+          </span>
+        </button>
+        <button onClick="{{ lecon.suiv }}" style="flex:1;display:flex;align-items:center;gap:10px;text-align:right;background:#0E6B54;border:none;border-radius:16px;padding:13px;cursor:pointer;" style-hover="background:#0A5443;">
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-end;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9FCFC0;">Suivant</span>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#F7F5EF;line-height:1.3;">{{ lecon.suivTitre }}</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;cours&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;maths&quot;,&quot;pc&quot;,&quot;francais&quot;],&quot;default&quot;:&quot;maths&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Cours affiché&quot;},&quot;etat&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;encours&quot;,&quot;termine&quot;,&quot;aAcheter&quot;],&quot;default&quot;:&quot;encours&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;État du cours&quot;},&quot;certificatLivre&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;État du cours&quot;},&quot;embarque&quot;:{&quot;editor&quot;:null,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+// Les cours à la demande de l'élève : modules → leçons. Ni live, ni cohorte, ni chat.
+const CATALOGUE = {};
+
+CATALOGUE.maths = {
+  titre: "Fonctions, limites et continuité",
+  matiere: "Maths",
+  prof: "M. Diallo",
+  ini: "MD",
+  credit: "15 ans de Terminale S · lycée Blaise Diagne",
+  duree: "≈ 9 h",
+  prix: "4 000 FCFA",
+  prixNu: "4 000",
+  reprise: "Module 2 · Lever une forme indéterminée · 11 min sur 24",
+  repriseCible: [1, 2],
+  modules: [
+    { titre: "Prendre les fonctions par le bon bout", lecons: [
+      ["vid", "Notion de fonction et vocabulaire", "18 min", 100],
+      ["vid", "Déterminer un domaine de définition", "22 min", 100],
+      ["doc", "Fiche de synthèse du module", "PDF · 4 pages", 100],
+      ["exo", "12 exercices corrigés", "PDF · 3 pages", 100]
+    ] },
+    { titre: "Limites et formes indéterminées", lecons: [
+      ["vid", "Lecture graphique des limites", "16 min", 100],
+      ["vid", "Opérations sur les limites", "27 min", 100],
+      ["vid", "Lever une forme indéterminée", "24 min", 45],
+      ["doc", "Tableau des limites usuelles", "PDF · 2 pages", 0],
+      ["exo", "18 exercices progressifs", "PDF · 4 pages", 0]
+    ] },
+    { titre: "Continuité et dérivation", lecons: [
+      ["vid", "Continuité en un point", "20 min", 0],
+      ["vid", "Le théorème des valeurs intermédiaires", "25 min", 0],
+      ["vid", "Dérivée : définition et calculs", "28 min", 0],
+      ["doc", "Formulaire de dérivation", "PDF · 2 pages", 0],
+      ["exo", "20 exercices corrigés", "PDF · 5 pages", 0]
+    ] },
+    { titre: "Études de fonction — sujets de Bac", lecons: [
+      ["vid", "Méthode d'une étude complète", "26 min", 0],
+      ["vid", "Correction d'un sujet 2024", "31 min", 0],
+      ["doc", "Trois sujets corrigés", "PDF · 9 pages", 0],
+      ["res", "Grille d'auto-évaluation", "Fichier annexe", 0]
+    ] }
+  ]
+};
+
+CATALOGUE.pc = {
+  titre: "Chimie organique — les bases solides",
+  matiere: "Physique-Chimie",
+  prof: "Mme Sow",
+  ini: "AS",
+  credit: "Correctrice au Bac · 11 ans d'enseignement",
+  duree: "≈ 7 h",
+  prix: "4 000 FCFA",
+  prixNu: "4 000",
+  reprise: "Module 3 · Mécanismes détaillés · 9 min sur 25",
+  repriseCible: [2, 1],
+  modules: [
+    { titre: "Squelettes carbonés et nomenclature", lecons: [
+      ["vid", "Nommer sans se tromper", "24 min", 100],
+      ["doc", "Règles de nomenclature", "PDF · 5 pages", 100],
+      ["exo", "15 exercices corrigés", "PDF · 3 pages", 100]
+    ] },
+    { titre: "Familles et groupes caractéristiques", lecons: [
+      ["vid", "Reconnaître les familles", "21 min", 100],
+      ["vid", "Alcools, aldéhydes, cétones", "26 min", 100],
+      ["doc", "Tableau des familles", "PDF · 3 pages", 100],
+      ["exo", "14 exercices", "PDF · 3 pages", 100]
+    ] },
+    { titre: "Substitution, addition, élimination", lecons: [
+      ["vid", "Les trois grands types", "29 min", 100],
+      ["vid", "Mécanismes détaillés", "25 min", 36],
+      ["doc", "Fiche mécanismes", "PDF · 4 pages", 0],
+      ["exo", "16 exercices progressifs", "PDF · 4 pages", 0]
+    ] },
+    { titre: "Sujets de Bac corrigés", lecons: [
+      ["vid", "Correction d'un sujet complet", "33 min", 0],
+      ["doc", "Quatre sujets corrigés", "PDF · 11 pages", 0],
+      ["res", "Formulaire à imprimer", "Fichier annexe", 0]
+    ] }
+  ]
+};
+
+CATALOGUE.francais = {
+  titre: "L'épreuve de dissertation pas à pas",
+  matiere: "Français",
+  prof: "M. Fall",
+  ini: "CF",
+  credit: "Jury du BFEM · 9 ans d'enseignement",
+  duree: "≈ 5 h",
+  prix: "3 000 FCFA",
+  prixNu: "3 000",
+  reprise: "Module 4 · Correction commentée d'une copie",
+  repriseCible: [3, 0],
+  modules: [
+    { titre: "Lire et comprendre le sujet", lecons: [
+      ["vid", "Repérer la consigne cachée", "17 min", 100],
+      ["doc", "Grille d'analyse du sujet", "PDF · 2 pages", 100],
+      ["exo", "8 sujets à décoder", "PDF · 2 pages", 100]
+    ] },
+    { titre: "Construire un plan qui tient", lecons: [
+      ["vid", "Thèse, antithèse, et après ?", "22 min", 100],
+      ["vid", "Trouver des arguments", "19 min", 100],
+      ["doc", "Trois plans modèles", "PDF · 4 pages", 100],
+      ["exo", "6 plans à rédiger", "PDF · 2 pages", 100]
+    ] },
+    { titre: "Introduction et conclusion", lecons: [
+      ["vid", "L'accroche en trois phrases", "18 min", 100],
+      ["doc", "Formulations utiles", "PDF · 3 pages", 100],
+      ["exo", "10 introductions corrigées", "PDF · 4 pages", 100]
+    ] },
+    { titre: "Devoirs blancs corrigés", lecons: [
+      ["vid", "Correction commentée d'une copie", "28 min", 100],
+      ["doc", "Deux copies notées et annotées", "PDF · 7 pages", 100],
+      ["res", "Barème officiel du BFEM", "Fichier annexe", 100]
+    ] }
+  ]
+};
+
+const TYPES = { vid: "Vidéo", doc: "Document", exo: "Exercice", res: "Ressource" };
+
+class Component extends DCLogic {
+  state = { vue: "cours", modOpen: null, mi: null, li: null, faites: {} };
+
+  ouvre(mi, li) {
+    this.setState({ vue: "lecon", mi, li });
+    window.scrollTo(0, 0);
+  }
+
+  renderVals() {
+    // L'espace élève passe le cours et son état dans l'URL (?cours=pc&etat=termine).
+    let etatUrl = null, coursUrl = null;
+    try {
+      const p = new URLSearchParams(window.location.search);
+      etatUrl = p.get("etat");
+      coursUrl = p.get("cours");
+    } catch (e) {}
+
+    const cle = CATALOGUE[coursUrl] ? coursUrl : (CATALOGUE[this.props.cours] ? this.props.cours : "maths");
+    const COURS = CATALOGUE[cle];
+    // Un cours dont toutes les leçons sont vues est terminé, sauf indication contraire.
+    const toutVu = COURS.modules.every(m => m.lecons.every(l => l[3] === 100));
+    // Le défaut de prop ne doit pas court-circuiter la déduction « tout vu = terminé ».
+    const etatProp = etatUrl || (toutVu ? "termine" : null) || this.props.etat || "encours";
+    // Ouverture par défaut sur le module où l'élève s'est arrêté.
+    const cible = COURS.repriseCible;
+    const modOpen = this.state.modOpen === null ? cible[0] : this.state.modOpen;
+    const mi = this.state.mi === null ? cible[0] : this.state.mi;
+    const li = this.state.li === null ? cible[1] : this.state.li;
+    const achete = etatProp !== "aAcheter";
+    const termine = etatProp === "termine";
+    const certifLivre = this.props.certificatLivre ?? true;
+
+    // Une leçon est faite si sa progression vaut 100, ou si l'élève l'a cochée.
+    const clef = (mi, li) => mi + "-" + li;
+    const estFaite = (mi, li, pct) => {
+      if (termine) return true;
+      const c = this.state.faites[clef(mi, li)];
+      return c === undefined ? pct === 100 : c;
+    };
+
+    let total = 0, faites = 0;
+    COURS.modules.forEach((m, mi) => m.lecons.forEach((l, li) => {
+      total++;
+      if (achete && estFaite(mi, li, l[3])) faites++;
+    }));
+    const pctGlobal = total ? Math.round((faites / total) * 100) : 0;
+
+    const etatMap = {
+      encours: { label: "Cours acquis", fg: "#0A5443", bg: "#E6F0EC" },
+      termine: { label: "Cours terminé", fg: "#4A3B12", bg: "#FDF4E0" },
+      aAcheter: { label: "Aperçu", fg: "#4A4E4A", bg: "#EFEDE5" }
+    };
+
+    const plat = [];
+    COURS.modules.forEach((m, mi) => m.lecons.forEach((l, li) => plat.push({ mi, li, titre: l[1] })));
+    const rang = plat.findIndex(x => x.mi === mi && x.li === li);
+    const prec = rang > 0 ? plat[rang - 1] : null;
+    const suiv = rang >= 0 && rang < plat.length - 1 ? plat[rang + 1] : null;
+
+    const modules = COURS.modules.map((m, mi) => {
+      const nb = m.lecons.length;
+      const nf = achete ? m.lecons.filter((l, li) => estFaite(mi, li, l[3])).length : 0;
+      const pct = Math.round((nf / nb) * 100);
+      const on = modOpen === mi;
+      return {
+        num: "0" + (mi + 1),
+        titre: "Module " + (mi + 1) + " — " + m.titre,
+        meta: nb + " leçons · " + nf + " terminée" + (nf > 1 ? "s" : ""),
+        pct: pct + "%",
+        fini: pct === 100,
+        pasFini: pct < 100,
+        pastilleBg: pct === 100 ? "#E6F0EC" : achete ? "#0E6B54" : "#EFEDE5",
+        pastilleFg: achete ? "#F7F5EF" : "#5A5E59",
+        open: on,
+        rot: on ? "rotate(180deg)" : "rotate(0deg)",
+        tete: on ? "#E6F0EC" : "#FBFAF6",
+        toggle: () => this.setState({ modOpen: modOpen === mi ? -1 : mi }),
+        lecons: m.lecons.map((l, li) => {
+          const t = l[0];
+          const fait = achete && estFaite(mi, li, l[3]);
+          // En aperçu, seule la première leçon du premier module est ouverte.
+          const bloque = !achete && !(mi === 0 && li === 0);
+          return {
+            titre: l[1],
+            meta: TYPES[t] + " · " + l[2],
+            isVideo: t === "vid", isDoc: t === "doc", isExo: t === "exo", isRes: t === "res",
+            bg: t === "exo" ? "#FDF4E0" : t === "doc" ? "#F0EEE6" : "#E6F0EC",
+            fg: bloque ? "#5A5E59" : "#1A1D1B",
+            verrou: bloque,
+            fait,
+            pasFait: !fait,
+            barre: achete && !termine && l[3] > 0 && l[3] < 100,
+            pct: l[3] + "%",
+            open: () => { if (!bloque) this.ouvre(mi, li); }
+          };
+        })
+      };
+    });
+
+    const lm = COURS.modules[Math.min(mi, COURS.modules.length - 1)];
+    const ll = lm.lecons[Math.min(li, lm.lecons.length - 1)];
+    const type = ll[0];
+    const faitCourant = achete && estFaite(mi, li, ll[3]);
+    const pages = (ll[2].match(/(\d+) pages/) || [])[1] || "4";
+
+    const examen = termine
+      ? { bd: "#E3E0D8", iconBg: "#E6F0EC", iconFg: "#0E6B54", metaFg: "#0A5443",
+          meta: "Réussi le 14 décembre · 16 / 20", cadenas: false, bouton: false,
+          texte: "Tu as passé l'examen final et obtenu ton certificat. Tu peux revoir n'importe quelle leçon autant de fois que tu veux." }
+      : pctGlobal >= 90
+        ? { bd: "#C9D9D3", iconBg: "#E6F0EC", iconFg: "#0E6B54", metaFg: "#0A5443",
+            meta: "Disponible · 25 questions · 45 min", cadenas: false, bouton: true,
+            texte: "Tu as parcouru tout le programme. L'examen final reprend les " + COURS.modules.length + " modules, en conditions de temps réelles." }
+        : { bd: "#E3E0D8", iconBg: "#EFEDE5", iconFg: "#5A5E59", metaFg: "#4A4E4A",
+            meta: "Se déverrouille à 90 % du cours", cadenas: true, bouton: false,
+            texte: "Termine les leçons pour y accéder — il te reste " + (total - faites) + " leçons sur " + total + "." };
+
+    return {
+      barreRetour: !(this.props.embarque ?? false) || this.state.vue === "cours",
+      retourInterne: (this.props.embarque ?? false),
+      fil: this.state.vue === "cours" ? "Cours · " + COURS.matiere : "Module " + (mi + 1),
+      backLabel: this.state.vue === "cours" ? "Mes cours" : "Le programme",
+      // Retour vers l'onglet « Mes cours » de l'espace élève.
+      back: () => {
+        if (this.state.vue === "lecon") { this.setState({ vue: "cours", modOpen: mi }); window.scrollTo(0, 0); return; }
+        window.location.assign("./Jangu App - Espace élève (5 onglets).dc.html");
+      },
+      vueCours: this.state.vue === "cours",
+      vueLecon: this.state.vue === "lecon",
+      achete,
+      aAcheter: !achete,
+      enCours: achete && !termine,
+      termine,
+      certifie: termine && certifLivre,
+      certifAVenir: !(termine && certifLivre),
+      etat: etatMap[etatProp],
+      examen,
+      cours: Object.assign({}, COURS, {
+        nMod: COURS.modules.length + " modules",
+        nLecons: total + " leçons",
+        pct: pctGlobal + "%",
+        fill: termine ? "linear-gradient(90deg,#F4B01F,#FFC94A)" : "#0E6B54",
+        avancement: termine ? "Tout le programme est terminé" : faites + " leçons terminées sur " + total,
+        reprise: COURS.reprise
+      }),
+      reprendre: () => this.ouvre(cible[0], cible[1]),
+      modules,
+      lecon: {
+        module: "Module " + (mi + 1) + " — " + lm.titre,
+        titre: ll[1],
+        type: TYPES[type],
+        meta: ll[2],
+        isVideo: type === "vid", isDoc: type === "doc", isExo: type === "exo", isRes: type === "res",
+        pct: (ll[3] || 0) + "%",
+        position: ll[3] > 0 && ll[3] < 100
+          ? Math.round((parseInt(ll[2], 10) || 0) * ll[3] / 100) + " min sur " + (parseInt(ll[2], 10) || 0)
+          : "0 min sur " + ll[2],
+        pages,
+        fait: faitCourant,
+        mLabel: faitCourant ? "Leçon terminée" : "Marquer comme terminé",
+        mBg: faitCourant ? "#E6F0EC" : "#0E6B54",
+        mFg: faitCourant ? "#0A5443" : "#F7F5EF",
+        mBd: faitCourant ? "1.5px solid #C9D9D3" : "none",
+        marquer: () => this.setState(s => {
+          const n = Object.assign({}, s.faites);
+          n[clef(mi, li)] = !estFaite(mi, li, ll[3]);
+          return { faites: n };
+        }),
+        precTitre: prec ? prec.titre : "Début du cours",
+        precFg: prec ? "#0E6B54" : "#8A877E",
+        precBd: prec ? "#C9D9D3" : "#E3E0D8",
+        prec: () => { if (prec) this.ouvre(prec.mi, prec.li); },
+        suivTitre: suiv ? suiv.titre : "Examen final",
+        suiv: () => { if (suiv) this.ouvre(suiv.mi, suiv.li); else { this.setState({ vue: "cours" }); window.scrollTo(0, 0); } }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

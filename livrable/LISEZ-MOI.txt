@@ -1,0 +1,83 @@
+JANGU ACADEMY — LIVRABLE WEB
+============================
+Écrans validés · web mobile-first · septembre 2026
+
+
+CE QUE CONTIENT CE DOSSIER
+--------------------------
+
+interactif/          Les écrans à ouvrir dans un navigateur. Un seul fichier
+                     chacun, tout est dedans : aucune connexion nécessaire,
+                     aucune installation. Double-clic et ça s'ouvre.
+
+  Jangu - Accueil Catalogue (autonome).html
+      La porte d'entrée de la plateforme. Écran 2a validé.
+      La recherche et les filtres fonctionnent : tape « BFEM » dans le champ
+      ou clique une pastille (Bac S2, Maths, Classe Premium…), le catalogue
+      se recompose. L'état « rien ne correspond » est prévu.
+      À côté, la planche 2b montre les deux types de cartes isolés, et 2c
+      l'offre de lancement déclinée.
+
+  Jangu - Page objectif (autonome).html
+      La vitrine d'un objectif d'examen. Écran 1a validé.
+      Les questions de la FAQ se déplient au clic.
+      À côté, deux variantes de hero (registre parent / registre élève) et
+      le compteur d'inscrits décliné en quatre états.
+
+apercus/             Images PNG haute définition des mêmes écrans, pour un
+                     support de présentation, un PDF ou un message.
+
+  01-page-objectif.png        La page objectif complète, de haut en bas.
+  02-accueil-catalogue.png    L'accueil / catalogue complet.
+  03-composants-cartes.png    Carte Classe Premium vs carte cours à la demande.
+  04-composant-compteur.png   Le compteur d'inscrits, ses quatre états.
+
+
+LES DEUX DÉCISIONS DE DESIGN VALIDÉES
+-------------------------------------
+
+1. Classe Premium et cours à la demande se distinguent au premier regard.
+   La Classe Premium porte un bandeau vert plein, le badge or « 2 mois
+   offerts », le compteur vers le seuil de lancement et un bouton vert plein.
+   Le cours à la demande n'a qu'un rail vert pâle sur le flanc, un fond crème,
+   aucune date ni compteur, et un bouton en contour. Même grille, deux poids
+   visuels : l'élève sait immédiatement ce qu'il choisit.
+
+2. Le compteur d'inscrits est un composant à deux variables : le nombre
+   d'inscrits et le seuil de lancement. Le remplissage est vert sous 50 %,
+   or entre 50 et 99 % (la zone où l'urgence sociale est utile), vert de
+   nouveau à 100 % quand la classe est lancée. Le vert signe l'acquis,
+   l'or signe l'élan.
+
+
+CE QUI EST ENCORE UNE HYPOTHÈSE
+-------------------------------
+À trancher avant toute mise en production :
+
+- Le prix des Classes Premium (7 500 FCFA/mois sur le Bac S2, 5 000 sur le
+  BFEM, 9 000 sur le concours Santé) est une hypothèse de travail.
+- Le prix des cours à la demande (3 000 à 4 000 FCFA, accès 12 mois) aussi.
+- L'offre « 2 premiers mois offerts » est affichée sur les Classes Premium
+  uniquement. Le badge existe en version contour, prête à être apposée sur
+  une carte de cours si l'offre y est étendue.
+- Les noms d'enseignants et les objectifs du catalogue sont des exemples
+  réalistes, pas des engagements.
+
+
+CE QUI RESTE À CONCEVOIR
+------------------------
+- La page d'un cours à la demande (l'écran derrière « Voir le cours »).
+- Le tunnel d'inscription : préinscription, acompte par Wave ou Orange Money,
+  confirmation, et le lien de paiement partagé à un proche à l'étranger.
+- La version desktop des deux écrans.
+
+
+CONTRAINTES TENUES SUR CES ÉCRANS
+---------------------------------
+Une seule colonne, pensée pour un Android d'entrée de gamme. Aucune photo
+lourde : les visages sont des médaillons, les fonds sont de la géométrie
+d'arcs. Aucune vidéo en lecture automatique. Contrastes forts pour un écran
+regardé en plein soleil, et jamais de texte sous 14 px. Prix en FCFA,
+paiement mobile money mis en avant, carte bancaire jamais citée.
+La structure reste objectif-agnostique : Bac, BFEM, concours et futurs
+objectifs cohabitent sans refonte — seul le contenu des cartes change.

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#EFEDE5;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8A877E;}
+  .badge-id{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;background:#1A1D1B;color:#F7F5EF;padding:4px 10px;border-radius:999px;}
+  .phone{width:420px;flex:none;background:#F7F5EF;border-radius:34px;border:1px solid #DDD9CF;box-shadow:0 34px 70px -40px rgba(26,29,27,.45);overflow:hidden;}
+  @keyframes fill{from{width:0;}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A5443"/><path d="M28 72 C25 84 44 86 45 68 C45.6 59 48 51 53 45" stroke="#F7F5EF" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="74" cy="26" r="9" fill="#F4B01F"/></svg></template>
+
+<section style="font-family:Inter,sans-serif;color:#1A1D1B;padding:56px 48px 110px;display:flex;flex-direction:column;gap:44px;">
+
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:880px;">
+    <span class="cap" style="color:#0E6B54;">Web mobile-first · accueil &amp; catalogue</span>
+    <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:42px;line-height:1.05;letter-spacing:-.03em;margin:0;">Catalogue — deux façons d'apprendre, lisibles d'un coup d'œil</h1>
+    <p style="font-size:16px;line-height:1.6;color:#4A4E4A;margin:0;max-width:740px;">La Classe Premium est verte et datée : cohorte, compteur, lives. Le cours à la demande est clair et sans date : accès immédiat. Recherche et filtres fonctionnent — clique les chips. <a href="#2a">2a</a> la page complète, <a href="#2b">2b</a> les deux cartes isolées, <a href="#2c">2c</a> l'offre de lancement déclinée.</p>
+  </div>
+
+  <div style="display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap;">
+
+    <!-- ══════════════ 2a · PAGE COMPLÈTE ══════════════ -->
+    <div id="2a" style="display:flex;flex-direction:column;gap:12px;flex:none;">
+      <div style="display:flex;align-items:center;gap:12px;"><span class="badge-id">2a</span><span class="cap">Accueil / catalogue · mobile 420 px</span></div>
+      <div class="phone">
+
+        <!-- A · nav -->
+        <div style="position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(247,245,239,.94);border-bottom:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <svg width="26" height="26" viewBox="0 0 120 120" fill="none"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+            <div style="display:flex;flex-direction:column;line-height:.9;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;">Jangu</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:6.5px;letter-spacing:.38em;color:#0E6B54;">ACADEMY</span>
+            </div>
+          </div>
+          <button style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:999px;padding:9px 16px;cursor:pointer;" style-hover="background:#E6F0EC;">Se connecter</button>
+        </div>
+
+        <!-- B · hero -->
+        <div style="position:relative;padding:24px 20px 26px;background:#0A5443;overflow:hidden;">
+          <svg viewBox="0 0 420 420" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+            <g fill="none" stroke="#0E6B54" stroke-width="76" stroke-linecap="round" opacity=".9"><path d="M-40 520 C 60 400 150 300 230 235 S 400 75 520 -45"/></g>
+            <g fill="none" stroke="#127B62" stroke-width="2.5" opacity=".5"><path d="M-30 470 C 80 360 170 270 250 205 S 420 50 530 -60"/></g>
+            <g fill="#1C8A6F" opacity=".9"><circle cx="112" cy="318" r="5"/><circle cx="182" cy="262" r="6"/></g>
+          </svg>
+          <div style="position:relative;display:flex;flex-direction:column;gap:14px;">
+            <h2 style="font-family:Poppins,sans-serif;font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.03em;margin:0;color:#F7F5EF;text-wrap:pretty;">Pas des vidéos. Un accompagnement jusqu'à ton examen.</h2>
+            <p style="font-size:15.5px;line-height:1.55;color:#D6E7E0;margin:0;">Rejoins une promo encadrée par tes enseignants, ou avance à ton rythme sur un cours. Tu choisis ton objectif, on tient le cap avec toi.</p>
+
+            <!-- bandeau offre -->
+            <div style="display:flex;align-items:center;gap:12px;background:#F4B01F;border-radius:16px;padding:14px 15px;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 13h18"/><path d="M12 8C10 4 6 4 6 6.5S9.5 8 12 8s6 .5 6-1.5S14 4 12 8"/></svg>
+              <div style="display:flex;flex-direction:column;line-height:1.3;">
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;">Les 2 premiers mois offerts</span>
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A3B12;">Sur toute Classe Premium rejointe au lancement.</span>
+              </div>
+            </div>
+
+            <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;background:#F7F5EF;border:none;border-radius:16px;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="background:#FFFFFF;">
+              Découvrir les classes
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- C · recherche + filtres -->
+        <div style="position:sticky;top:59px;z-index:4;padding:16px 20px 14px;background:#F7F5EF;border-bottom:1px solid #E3E0D8;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:15px;padding:13px 14px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Chercher un examen, une matière…" style="flex:1;min-width:0;border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:8px;">
+              <sc-for list="{{ typeChips }}" as="c" hint-placeholder-count="3">
+                <button onClick="{{ c.pick }}" style="flex:1;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:{{ c.fg }};background:{{ c.bg }};border:1px solid {{ c.bd }};border-radius:12px;padding:11px 6px;cursor:pointer;">{{ c.label }}</button>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <sc-for list="{{ tagChips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.pick }}" style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:{{ c.fg }};background:{{ c.bg }};border:1px solid {{ c.bd }};border-radius:999px;padding:9px 14px;cursor:pointer;">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- D · Classes Premium -->
+        <sc-if value="{{ showPremium }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:26px 20px 8px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0;">Classes Premium</h3>
+                </div>
+                <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Une promo, des lives chaque semaine, une date de fin.</span>
+              </div>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;background:#E6F0EC;border-radius:999px;padding:6px 11px;flex:none;">{{ nPremium }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <sc-for list="{{ premium }}" as="p" hint-placeholder-count="3">
+                <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px -22px rgba(26,29,27,.5);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#0E6B54;">
+                    <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#D6E7E0;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                      Classe Premium
+                    </span>
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;letter-spacing:.02em;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:5px 10px;flex:none;">2 mois offerts</span>
+                  </div>
+                  <div style="padding:15px;display:flex;flex-direction:column;gap:13px;">
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em;">{{ p.titre }}</span>
+                      <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.45;color:#4A4E4A;">{{ p.sous }}</span>
+                    </div>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:7px 10px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        {{ p.duree }}
+                      </span>
+                      <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:7px 10px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                        {{ p.rythme }}
+                      </span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px;">
+                      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ p.reste }}</span>
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">{{ p.inscrits }}<span style="font-size:12.5px;color:#8A877E;"> / {{ p.seuil }}</span></span>
+                      </div>
+                      <div style="height:8px;border-radius:999px;background:#EDEAE1;overflow:hidden;">
+                        <div style="height:100%;width:{{ p.pct }};border-radius:999px;background:{{ p.fill }};animation:fill 1s cubic-bezier(.22,1,.36,1);"></div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #EDEAE1;">
+                      <div style="display:flex;flex-direction:column;line-height:1.25;">
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;">{{ p.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;"> / mois</span></span>
+                        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0E6B54;">après les 2 mois offerts</span>
+                      </div>
+                      <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;flex:none;" style-hover="background:#0A5443;">Découvrir</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- E · Cours à la demande -->
+        <sc-if value="{{ showFormations }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:26px 20px 8px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                  <h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0;">Cours à la demande</h3>
+                </div>
+                <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Accès immédiat, pas de date, à ton rythme.</span>
+              </div>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#6B6F6A;background:#EDEAE1;border-radius:999px;padding:6px 11px;flex:none;">{{ nFormations }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <sc-for list="{{ formations }}" as="f" hint-placeholder-count="3">
+                <div style="display:flex;gap:0;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:22px;overflow:hidden;">
+                  <div style="width:6px;flex:none;background:#C9D9D3;"></div>
+                  <div style="flex:1;min-width:0;padding:15px;display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                      <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0E6B54;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                        Formation
+                      </span>
+                      <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#4A4E4A;border:1px solid #D8D5CC;border-radius:999px;padding:5px 10px;flex:none;">{{ f.matiere }}</span>
+                    </div>
+                    <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;line-height:1.28;letter-spacing:-.02em;">{{ f.titre }}</span>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                        {{ f.modules }}
+                      </span>
+                      <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        {{ f.duree }}
+                      </span>
+                    </div>
+                    <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:6px 11px;">Accès immédiat, à ton rythme</span>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #EDEAE1;">
+                      <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;">{{ f.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;"> · accès 12 mois</span></span>
+                      <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#0E6B54;background:none;border:1.5px solid #0E6B54;border-radius:13px;padding:12px 18px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Voir le cours</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- vide -->
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;">Rien ne correspond encore</span>
+            <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#6B6F6A;max-width:280px;">D'autres objectifs arrivent. Dis-nous lequel tu prépares, on te prévient dès qu'il ouvre.</span>
+            <button onClick="{{ reset }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;margin-top:4px;">Voir tout le catalogue</button>
+          </div>
+        </sc-if>
+
+        <!-- F · réassurance -->
+        <div style="margin-top:26px;padding:28px 20px;background:#E6F0EC;display:flex;flex-direction:column;gap:14px;">
+          <h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.02em;margin:0;">Ce qui vient avec chaque inscription</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Des enseignants expérimentés</span>
+                <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Des professeurs qui préparent l'examen depuis des années, pas des intervenants de passage.</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Wave, Orange Money, mois par mois</span>
+                <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tu paies une mensualité, pas huit mois d'un coup.</span>
+                <div style="display:flex;gap:8px;margin-top:2px;">
+                  <span style="display:flex;align-items:center;gap:7px;border:1px solid #D8D5CC;border-radius:11px;padding:8px 11px;">
+                    <span style="width:22px;height:22px;border-radius:7px;background:#1DC8F2;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#0A2A33;">W</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Wave</span>
+                  </span>
+                  <span style="display:flex;align-items:center;gap:7px;border:1px solid #D8D5CC;border-radius:11px;padding:8px 11px;">
+                    <span style="width:22px;height:22px;border-radius:7px;background:#FF7900;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#FFFFFF;">O</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Orange Money</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Un proche à l'étranger peut payer pour toi</span>
+                <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tu partages un lien, il règle depuis son pays et reçoit le reçu. Ta place est gardée.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- G · footer -->
+        <div style="padding:26px 20px 30px;background:#0A5443;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="28" height="28" viewBox="0 0 120 120" fill="none"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#F7F5EF" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+            <div style="display:flex;flex-direction:column;line-height:.9;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:18px;color:#F7F5EF;letter-spacing:-.02em;">Jangu</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:7px;letter-spacing:.38em;color:#9FCFC0;">ACADEMY</span>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;">
+            <a href="#2a" style="font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;">Classes Premium</a>
+            <a href="#2a" style="font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;">Cours à la demande</a>
+            <a href="#2a" style="font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;">Devenir enseignant</a>
+            <a href="#2a" style="font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;">Questions fréquentes</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;padding-top:16px;border-top:1px solid rgba(230,240,236,.2);">
+            <span style="display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;color:#F7F5EF;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              +221 77 000 00 00 · WhatsApp
+            </span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#9FCFC0;">Dakar, Sénégal · bonjour@jangu.com</span>
+            <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#7FB9A8;margin-top:6px;">© 2026 Jangu Academy · Conditions · Confidentialité</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ COMPOSANTS ══════════════ -->
+    <div style="display:flex;flex-direction:column;gap:40px;flex:none;">
+
+      <!-- 2b · les deux cartes -->
+      <div id="2b" style="display:flex;flex-direction:column;gap:12px;max-width:470px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span class="badge-id">2b</span><span class="cap">Les deux cartes, côte à côte</span></div>
+        <div style="display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:24px;padding:22px;">
+          <div style="display:flex;gap:18px;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+              <span class="cap" style="color:#0E6B54;">Classe Premium</span>
+              <ul style="margin:0;padding-left:18px;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.6;color:#4A4E4A;">
+                <li>Bandeau vert plein en tête</li>
+                <li>Badge or « 2 mois offerts »</li>
+                <li>Compteur vers le seuil</li>
+                <li>CTA vert plein</li>
+              </ul>
+            </div>
+            <div style="width:1px;background:#EDEAE1;"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+              <span class="cap">Cours à la demande</span>
+              <ul style="margin:0;padding-left:18px;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.6;color:#4A4E4A;">
+                <li>Rail vert pâle sur le flanc</li>
+                <li>Fond crème, pas de bandeau</li>
+                <li>Aucune date, aucun compteur</li>
+                <li>CTA contour</li>
+              </ul>
+            </div>
+          </div>
+          <div style="height:1px;background:#EDEAE1;"></div>
+          <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
+            <div style="width:196px;flex:none;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;overflow:hidden;box-shadow:0 12px 26px -22px rgba(26,29,27,.5);">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;background:#0E6B54;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#D6E7E0;">Classe Premium</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:9px;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:4px 7px;">2 mois offerts</span>
+              </div>
+              <div style="padding:12px;display:flex;flex-direction:column;gap:9px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14px;line-height:1.25;">Réussir le BFEM — Promo 2027</span>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;justify-content:space-between;"><span style="font-family:Inter,sans-serif;font-size:11px;color:#6B6F6A;">Plus que 18 places</span><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;">22/40</span></div>
+                  <div style="height:6px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:55%;border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);"></div></div>
+                </div>
+                <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:10px;padding:10px;cursor:pointer;">Découvrir</button>
+              </div>
+            </div>
+            <div style="width:196px;flex:none;display:flex;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:18px;overflow:hidden;">
+              <div style="width:5px;flex:none;background:#C9D9D3;"></div>
+              <div style="flex:1;min-width:0;padding:12px;display:flex;flex-direction:column;gap:9px;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#0E6B54;">Formation</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14px;line-height:1.25;">Maths — Fonctions et limites</span>
+                <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:10px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:5px 8px;">Accès immédiat</span>
+                <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#0E6B54;background:none;border:1.5px solid #0E6B54;border-radius:10px;padding:9px;cursor:pointer;">Voir le cours</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2c · offre déclinée -->
+      <div id="2c" style="display:flex;flex-direction:column;gap:12px;max-width:470px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span class="badge-id">2c</span><span class="cap">Offre de lancement · bandeau &amp; badge</span></div>
+        <div style="display:flex;flex-direction:column;gap:16px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:24px;padding:22px;">
+          <span class="cap">Bandeau hero · or plein, texte charbon</span>
+          <div style="display:flex;align-items:center;gap:12px;background:#F4B01F;border-radius:16px;padding:14px 15px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 13h18"/><path d="M12 8C10 4 6 4 6 6.5S9.5 8 12 8s6 .5 6-1.5S14 4 12 8"/></svg>
+            <div style="display:flex;flex-direction:column;line-height:1.3;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;">Les 2 premiers mois offerts</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A3B12;">Sur toute Classe Premium rejointe au lancement.</span>
+            </div>
+          </div>
+          <span class="cap">Bandeau sur fond clair · contour or, pas d'aplat</span>
+          <div style="display:flex;align-items:center;gap:11px;background:#FDF4E0;border:1px solid #EFD79A;border-radius:14px;padding:12px 14px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 13h18"/><path d="M12 8C10 4 6 4 6 6.5S9.5 8 12 8s6 .5 6-1.5S14 4 12 8"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A3B12;line-height:1.4;">Offre de lancement — 2 mois offerts</span>
+          </div>
+          <div style="height:1px;background:#EDEAE1;"></div>
+          <span class="cap">Badge carte · trois fonds</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <div style="background:#0E6B54;border-radius:12px;padding:12px;"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:5px 10px;">2 mois offerts</span></div>
+            <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:12px;padding:12px;"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:5px 10px;">2 mois offerts</span></div>
+            <div style="background:#FBFAF6;border:1px solid #D8D5CC;border-radius:12px;padding:12px;"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#8A5E06;background:#FDF4E0;border:1px solid #EFD79A;border-radius:999px;padding:4px 9px;">2 mois offerts</span></div>
+          </div>
+          <p style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#6B6F6A;margin:0;">Le badge s'appose tel quel sur une carte formation si l'offre y est étendue : même gabarit, version contour sur les fonds crème pour ne pas surcharger la grille. L'or ne porte jamais de texte fin — il reste un aplat ou un contour derrière du charbon.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  state = { type: "Tout", tag: null, q: "" };
+
+  renderVals() {
+    const PREMIUM = [
+      { titre: "Réussir le Bac S2 — Promo 2027", sous: "8 mois d'accompagnement structuré jusqu'au jour de l'épreuve.", duree: "8 mois", rythme: "1 live / semaine", inscrits: 34, seuil: 50, prix: "7 500 FCFA", tags: ["Bac S2", "Maths", "Physique-Chimie"] },
+      { titre: "Réussir le BFEM — Promo 2027", sous: "6 mois pour aborder l'examen sans rien laisser au hasard.", duree: "6 mois", rythme: "2 lives / semaine", inscrits: 22, seuil: 40, prix: "5 000 FCFA", tags: ["BFEM", "Maths", "Français"] },
+      { titre: "Concours Santé — Session 2027", sous: "Préparation intensive aux épreuves d'entrée en filière santé.", duree: "5 mois", rythme: "1 live / semaine", inscrits: 12, seuil: 30, prix: "9 000 FCFA", tags: ["Concours", "Physique-Chimie"] }
+    ];
+    const FORMATIONS = [
+      { titre: "Fonctions, limites et continuité", matiere: "Maths", modules: "14 modules", duree: "≈ 9 h", prix: "4 000 FCFA", tags: ["Bac S2", "Maths"] },
+      { titre: "Chimie organique — les bases solides", matiere: "Physique-Chimie", modules: "11 modules", duree: "≈ 7 h", prix: "4 000 FCFA", tags: ["Bac S2", "Physique-Chimie"] },
+      { titre: "L'épreuve de dissertation pas à pas", matiere: "Français", modules: "9 modules", duree: "≈ 5 h", prix: "3 000 FCFA", tags: ["BFEM", "Français"] }
+    ];
+
+    const q = this.state.q.trim().toLowerCase();
+    const match = it => {
+      if (this.state.tag && !it.tags.includes(this.state.tag)) return false;
+      if (!q) return true;
+      return (it.titre + " " + it.tags.join(" ") + " " + (it.matiere || "")).toLowerCase().includes(q);
+    };
+
+    const showP = this.state.type !== "Cours à la demande";
+    const showF = this.state.type !== "Classe Premium";
+    const premium = showP ? PREMIUM.filter(match) : [];
+    const formations = showF ? FORMATIONS.filter(match) : [];
+
+    const chip = (label, active) => ({
+      label, pick: null,
+      fg: active ? "#F7F5EF" : "#1A1D1B",
+      bg: active ? "#0E6B54" : "#FFFFFF",
+      bd: active ? "#0E6B54" : "#D8D5CC"
+    });
+
+    const typeChips = ["Tout", "Classe Premium", "Cours à la demande"].map(t => {
+      const c = chip(t, this.state.type === t);
+      c.pick = () => this.setState({ type: t });
+      return c;
+    });
+
+    const tagChips = ["Bac S2", "BFEM", "Concours", "Maths", "Physique-Chimie", "Français"].map(t => {
+      const active = this.state.tag === t;
+      const c = chip(t, active);
+      if (!active) { c.bg = "#F0EEE6"; c.bd = "#D8D5CC"; }
+      c.pick = () => this.setState({ tag: active ? null : t });
+      return c;
+    });
+
+    const deco = p => {
+      const pct = Math.round((p.inscrits / p.seuil) * 100);
+      const left = p.seuil - p.inscrits;
+      return Object.assign({}, p, {
+        pct: pct + "%",
+        fill: pct >= 100 ? "#0E6B54" : pct >= 50 ? "linear-gradient(90deg,#F4B01F,#FFC94A)" : "#0E6B54",
+        reste: pct >= 100 ? "Classe lancée" : "Plus que " + left + " places"
+      });
+    };
+
+    const n = x => x.length + (x.length > 1 ? " programmes" : " programme");
+
+    return {
+      q: this.state.q,
+      onSearch: e => this.setState({ q: e.target.value }),
+      reset: () => this.setState({ type: "Tout", tag: null, q: "" }),
+      typeChips, tagChips,
+      premium: premium.map(deco),
+      formations,
+      nPremium: n(premium),
+      nFormations: n(formations),
+      showPremium: premium.length > 0,
+      showFormations: formations.length > 0,
+      empty: premium.length === 0 && formations.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

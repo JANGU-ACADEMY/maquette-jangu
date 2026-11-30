@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  html,body{margin:0;background:#EFEDE5;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8A877E;}
+  .sect{background:#F7F5EF;border:1px solid #D8D5CC;border-radius:24px;padding:32px;}
+  .sect-h{font-family:Poppins,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;margin:0;color:#1A1D1B;}
+  .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8A877E;}
+  /* buttons */
+  .btn{font-family:Poppins,sans-serif;font-weight:600;font-size:16px;border-radius:16px;padding:15px 24px;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;transition:transform .14s,background .14s,box-shadow .14s;}
+  .btn-primary{background:#0E6B54;color:#F7F5EF;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);}
+  .btn-primary:hover{background:#0A5443;transform:translateY(-2px);}
+  .btn-secondary{background:#FFFFFF;color:#0A5443;border:1.5px solid #D8D5CC;}
+  .btn-secondary:hover{border-color:#0E6B54;background:#F7FBF9;transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:#0E6B54;}
+  .btn-ghost:hover{background:#E6F0EC;}
+  .btn-gold{background:#F4B01F;color:#1A1D1B;box-shadow:0 12px 26px -14px rgba(212,150,16,.8);}
+  .btn-gold:hover{background:#D89610;transform:translateY(-2px);}
+  .btn-disabled{background:#E4E1D8;color:#A8A59C;box-shadow:none;cursor:not-allowed;}
+  /* inputs */
+  .fld{font-family:Inter,sans-serif;font-size:15px;padding:14px 16px;border:1.5px solid #D8D5CC;border-radius:14px;background:#FFFFFF;color:#1A1D1B;outline:none;width:100%;min-height:48px;}
+  .fld::placeholder{color:#A8A59C;}
+  .fld:focus{border-color:#0E6B54;box-shadow:0 0 0 3px #E6F0EC;}
+  .fld-err{border-color:#D64545;}
+  .chip{font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:999px;border:1.5px solid #D8D5CC;background:#FFFFFF;color:#4A4E4A;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:7px;transition:all .14s;}
+  .chip:hover{border-color:#0E6B54;color:#0A5443;}
+  .chip-on{background:#0E6B54;border-color:#0E6B54;color:#F7F5EF;}
+  .badge{font-family:Inter,sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;padding:5px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;}
+  .card{background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;box-shadow:0 12px 28px -22px rgba(26,29,27,.5);}
+  .swatch{border-radius:16px;height:84px;border:1px solid rgba(26,29,27,.08);}
+</style>
+</helmet>
+
+<section style="font-family:Inter,sans-serif;color:#1A1D1B;padding:56px 48px 100px;display:flex;flex-direction:column;gap:28px;">
+
+  <!-- Cover -->
+  <div style="background:#0A5443;border-radius:28px;padding:56px 48px;position:relative;overflow:hidden;color:#F7F5EF;">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.55;"><g fill="none" stroke="#0E6B54" stroke-width="64" opacity=".55" stroke-linecap="round"><path d="M-80 340 C 250 280 400 160 640 100 S 1030 20 1280 -50"/></g><g fill="none" stroke="#127B62" stroke-width="3"><path d="M-40 300 Q 320 240 580 140 T 1240 -20"/></g><g fill="#1C8A6F"><circle cx="220" cy="228" r="6"/><circle cx="430" cy="170" r="7"/><circle cx="660" cy="112" r="9"/></g><circle cx="880" cy="56" r="14" fill="#F4B01F"/></svg>
+    <div style="position:relative;display:flex;flex-direction:column;gap:16px;max-width:720px;">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <svg width="44" height="44" viewBox="0 0 120 120" fill="none"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#F7F5EF" stroke-width="12" stroke-linecap="round"/><circle cx="65" cy="46" r="4.5" fill="#E6F0EC"/><circle cx="76" cy="35" r="5.5" fill="#E6F0EC"/><circle cx="88" cy="21" r="9.5" fill="#F4B01F"/></svg>
+        <div style="display:flex;flex-direction:column;line-height:.9;"><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;">Jangu</span><span style="font-family:Poppins,sans-serif;font-weight:600;font-size:9px;letter-spacing:.38em;color:#9FCFC0;">ACADEMY</span></div>
+      </div>
+      <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(32px,4vw,46px);line-height:1.03;letter-spacing:-.025em;margin:0;">Design System — Student App</h1>
+      <p style="font-size:17px;line-height:1.55;color:#D6E7E0;margin:0;max-width:560px;">Fondations, composants et états pour l'application élève. Mobile-first 390×844, grille 8&nbsp;pt, coins 16–24&nbsp;px, contraste élevé pour usage en plein soleil.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;">
+        <span class="badge" style="background:rgba(247,245,239,.14);color:#F7F5EF;">Grille 8 pt</span>
+        <span class="badge" style="background:rgba(247,245,239,.14);color:#F7F5EF;">390 × 844</span>
+        <span class="badge" style="background:rgba(247,245,239,.14);color:#F7F5EF;">Lucide 24 px</span>
+        <span class="badge" style="background:#F4B01F;color:#1A1D1B;">Poppins + Inter</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FONDATIONS : couleurs -->
+  <div class="sect">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px;">
+      <h2 class="sect-h">01 · Couleurs</h2><span class="cap">60 % neutres · 30 % vert · 10 % or</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;">
+      <div><div class="swatch" style="background:#0E6B54;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Vert principal</p><span class="cap" style="color:#0E6B54;">#0E6B54</span></div>
+      <div><div class="swatch" style="background:#0A5443;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Vert profond</p><span class="cap" style="color:#0A5443;">#0A5443</span></div>
+      <div><div class="swatch" style="background:#E6F0EC;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Vert voile</p><span class="cap">#E6F0EC</span></div>
+      <div><div class="swatch" style="background:#F4B01F;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Or safran</p><span class="cap" style="color:#D89610;">#F4B01F · accent</span></div>
+      <div><div class="swatch" style="background:#1A1D1B;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Charbon</p><span class="cap">#1A1D1B</span></div>
+      <div><div class="swatch" style="background:#F7F5EF;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Blanc cassé</p><span class="cap">#F7F5EF</span></div>
+      <div><div class="swatch" style="background:#D8D5CC;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Gris sable</p><span class="cap">#D8D5CC</span></div>
+      <div><div class="swatch" style="background:#D64545;"></div><p style="margin:10px 0 0;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;">Erreur</p><span class="cap" style="color:#D64545;">#D64545</span></div>
+    </div>
+  </div>
+
+  <!-- FONDATIONS : typo + grille -->
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:28px;" class="two">
+    <div class="sect">
+      <h2 class="sect-h" style="margin-bottom:22px;">02 · Typographie</h2>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #E3E0D8;padding-bottom:14px;"><span class="lbl" style="width:150px;flex:none;">Display · P 700 · 32/1.1</span><span style="font-family:Poppins,sans-serif;font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1.1;">Ton objectif</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #E3E0D8;padding-bottom:14px;"><span class="lbl" style="width:150px;flex:none;">H2 · P 600 · 24/1.2</span><span style="font-family:Poppins,sans-serif;font-weight:600;font-size:24px;letter-spacing:-.01em;">Prochaine session live</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #E3E0D8;padding-bottom:14px;"><span class="lbl" style="width:150px;flex:none;">H3 · P 600 · 20/1.3</span><span style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;">Module 3 — Fonctions</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #E3E0D8;padding-bottom:14px;"><span class="lbl" style="width:150px;flex:none;">Corps · I 400 · 16/1.55</span><span style="font-family:Inter,sans-serif;font-size:16px;line-height:1.55;max-width:340px;">Un live par semaine avec ton enseignant, des exercices corrigés et un suivi personnalisé.</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px;"><span class="lbl" style="width:150px;flex:none;">Méta · I 500 · 14/1.4</span><span style="font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:#4A4E4A;">Jeu. 18h · 5 000 FCFA · Wave</span></div>
+      </div>
+    </div>
+    <div class="sect">
+      <h2 class="sect-h" style="margin-bottom:22px;">03 · Grille &amp; rayons</h2>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div>
+          <span class="lbl">Espacements · base 8 pt</span>
+          <div style="display:flex;align-items:flex-end;gap:8px;margin-top:12px;">
+            <div style="width:8px;height:8px;background:#0E6B54;border-radius:3px;"></div>
+            <div style="width:16px;height:16px;background:#0E6B54;border-radius:4px;"></div>
+            <div style="width:24px;height:24px;background:#0E6B54;border-radius:5px;"></div>
+            <div style="width:32px;height:32px;background:#0E6B54;border-radius:6px;"></div>
+            <div style="width:48px;height:48px;background:#0E6B54;border-radius:8px;"></div>
+          </div>
+          <span class="cap" style="display:block;margin-top:8px;">8 · 16 · 24 · 32 · 48</span>
+        </div>
+        <div>
+          <span class="lbl">Rayons</span>
+          <div style="display:flex;gap:12px;margin-top:12px;">
+            <div style="width:56px;height:56px;background:#E6F0EC;border:1px solid #D8D5CC;border-radius:12px;display:flex;align-items:center;justify-content:center;" class="cap">12</div>
+            <div style="width:56px;height:56px;background:#E6F0EC;border:1px solid #D8D5CC;border-radius:16px;display:flex;align-items:center;justify-content:center;" class="cap">16</div>
+            <div style="width:56px;height:56px;background:#E6F0EC;border:1px solid #D8D5CC;border-radius:20px;display:flex;align-items:center;justify-content:center;" class="cap">20</div>
+            <div style="width:56px;height:56px;background:#E6F0EC;border:1px solid #D8D5CC;border-radius:24px;display:flex;align-items:center;justify-content:center;" class="cap">24</div>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Ombre douce</span>
+          <div style="margin-top:12px;width:100%;height:52px;background:#FFF;border-radius:16px;box-shadow:0 12px 28px -18px rgba(26,29,27,.55);border:1px solid #E3E0D8;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOUTONS -->
+  <div class="sect">
+    <h2 class="sect-h" style="margin-bottom:22px;">04 · Boutons</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;">
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Primary</span><button class="btn btn-primary">S'inscrire au cours</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Secondary</span><button class="btn btn-secondary">Voir le programme</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Ghost</span><button class="btn btn-ghost">Plus tard</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Accent / or (rare)</span><button class="btn btn-gold">Rejoindre la session</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Disabled</span><button class="btn btn-disabled" disabled>Bientôt disponible</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Avec icône</span><button class="btn btn-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>Reprendre</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Pleine largeur (mobile)</span><button class="btn btn-primary" style="width:100%;">S'inscrire — 5 000 FCFA</button></div>
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Icon button 48×48</span><div style="display:flex;gap:10px;"><button class="btn btn-secondary" style="width:48px;height:48px;padding:0;border-radius:14px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button class="btn btn-primary" style="width:48px;height:48px;padding:0;border-radius:14px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></button></div></div>
+    </div>
+    <p style="font-size:13px;color:#8A877E;margin:20px 0 0;">Hauteur minimale <strong>48 px</strong> (cible tactile). L'or est réservé à l'action la plus désirable de l'écran — un seul bouton or par écran maximum.</p>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="sect">
+    <h2 class="sect-h" style="margin-bottom:22px;">05 · Champs de saisie</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;">
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Search</span>
+        <div style="position:relative;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:15px;top:14px;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="fld" style="padding-left:46px;" placeholder="Rechercher un cours, une matière…"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Text · label + aide</span>
+        <label style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;">Nom complet<input class="fld" style="margin-top:7px;" placeholder="Fatou Ndiaye"></label>
+        <span style="font-size:12.5px;color:#8A877E;">Tel qu'il apparaîtra sur ton certificat.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Téléphone</span>
+        <div style="display:flex;gap:8px;"><span class="fld" style="width:96px;display:flex;align-items:center;gap:7px;font-weight:600;color:#4A4E4A;">🇸🇳 +221</span><input class="fld" placeholder="77 123 45 67"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Password</span>
+        <div style="position:relative;"><input class="fld" type="password" value="motdepasse" style="padding-right:48px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:15px;top:14px;"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Select</span>
+        <select class="fld"><option>Bac S2 · 2027</option><option>BFEM · 2027</option><option>Concours Police 2026</option></select>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Erreur</span>
+        <input class="fld fld-err" value="fatou@"><span style="font-size:12.5px;color:#D64545;display:flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>Adresse email incomplète.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;"><span class="lbl">Code OTP</span>
+        <div style="display:flex;gap:8px;"><input class="fld" style="width:48px;text-align:center;font-weight:600;" value="4"><input class="fld" style="width:48px;text-align:center;font-weight:600;" value="7"><input class="fld" style="width:48px;text-align:center;font-weight:600;" value="2"><input class="fld" style="width:48px;text-align:center;" placeholder="—"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHIPS, BADGES, PROGRESS -->
+  <div class="sect">
+    <h2 class="sect-h" style="margin-bottom:22px;">06 · Chips, badges &amp; progression</h2>
+    <div style="display:flex;flex-direction:column;gap:26px;">
+      <div style="display:flex;flex-direction:column;gap:11px;"><span class="lbl">Chips de catégories</span>
+        <div style="display:flex;flex-wrap:wrap;gap:9px;">
+          <span class="chip chip-on">Tout</span><span class="chip">Maths</span><span class="chip">Physique-Chimie</span><span class="chip">Français</span><span class="chip">SVT</span><span class="chip">Anglais</span><span class="chip">Philosophie</span><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>Filtres</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;"><span class="lbl">Badges</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <span class="badge" style="background:#E6F0EC;color:#0A5443;">Gratuit</span>
+          <span class="badge" style="background:#F4B01F;color:#1A1D1B;">Premium</span>
+          <span class="badge" style="background:#FDECEC;color:#D64545;"><span style="width:6px;height:6px;border-radius:999px;background:#D64545;"></span>En direct</span>
+          <span class="badge" style="background:#E6F0EC;color:#0A5443;">Terminé</span>
+          <span class="badge" style="background:#EFEDE5;color:#4A4E4A;">Bientôt</span>
+          <span class="badge" style="background:#0E6B54;color:#F7F5EF;">3 places restantes</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;">
+        <div style="display:flex;flex-direction:column;gap:11px;"><span class="lbl">Barre de progression</span>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px;"><span>Bac S2 2027</span><span style="color:#0E6B54;">66 %</span></div><div style="height:10px;background:#E4E1D8;border-radius:999px;overflow:hidden;"><div style="width:66%;height:100%;background:linear-gradient(90deg,#0E6B54,#F4B01F);border-radius:999px;"></div></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><span class="lbl">Anneau de progression</span>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E4E1D8" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="#0E6B54" stroke-width="8" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="55" transform="rotate(-90 32 32)"/><circle cx="32" cy="6" r="4.5" fill="#F4B01F"/></svg>
+            <div><p style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;margin:0;">66 %</p><span style="font-size:12.5px;color:#4A4E4A;">12 / 18 modules</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:11px;"><span class="lbl">Jalons (trajectoire)</span>
+          <div style="display:flex;align-items:center;gap:0;">
+            <span style="width:14px;height:14px;border-radius:999px;background:#0E6B54;"></span><span style="flex:1;height:3px;background:#0E6B54;"></span>
+            <span style="width:14px;height:14px;border-radius:999px;background:#0E6B54;"></span><span style="flex:1;height:3px;background:#0E6B54;"></span>
+            <span style="width:18px;height:18px;border-radius:999px;background:#F4B01F;box-shadow:0 0 0 5px rgba(244,176,31,.24);"></span><span style="flex:1;height:3px;background:#E4E1D8;"></span>
+            <span style="width:14px;height:14px;border-radius:999px;background:#E4E1D8;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="sect">
+    <h2 class="sect-h" style="margin-bottom:22px;">07 · Cartes</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;">
+
+      <!-- Course card -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Course Card</span>
+        <div class="card" style="overflow:hidden;">
+          <div style="position:relative;height:140px;"><image-slot id="ds-course" shape="rect" fit="cover" placeholder="Élève sénégalais en cours"></image-slot>
+            <span class="badge" style="position:absolute;top:12px;left:12px;background:#F4B01F;color:#1A1D1B;">Premium</span>
+          </div>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:9px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#0E6B54;">Mathématiques · Terminale</span>
+            <h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;margin:0;line-height:1.25;">Fonctions numériques &amp; limites</h3>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:26px;height:26px;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:11px;color:#0E6B54;">MD</div>
+              <span style="font-size:13px;color:#4A4E4A;">M. Diallo</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;font-size:12.5px;color:#4A4E4A;">
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>482 élèves</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F4B01F" stroke="none"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg>4,8</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #E3E0D8;padding-top:12px;margin-top:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;">5 000 <span style="font-size:12px;font-weight:600;color:#4A4E4A;">FCFA</span></span>
+              <button class="btn btn-primary" style="padding:10px 16px;font-size:14px;min-height:40px;border-radius:12px;">Voir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress card -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Progress Card</span>
+        <div class="card" style="padding:18px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <div style="width:44px;height:44px;border-radius:14px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2" fill="#F4B01F" stroke="none"/></svg></div>
+              <div><p style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;margin:0;">Bac S2 · 2027</p><span style="font-size:12.5px;color:#4A4E4A;">Objectif actuel</span></div>
+            </div>
+            <span class="badge" style="background:#E6F0EC;color:#0A5443;">J-214</span>
+          </div>
+          <div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px;"><span style="color:#4A4E4A;">12 modules sur 18</span><span style="font-weight:700;color:#0E6B54;">66 %</span></div><div style="height:10px;background:#E4E1D8;border-radius:999px;overflow:hidden;"><div style="width:66%;height:100%;background:linear-gradient(90deg,#0E6B54,#F4B01F);border-radius:999px;"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Session card -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Session Card (live)</span>
+        <div style="background:#0A5443;border-radius:20px;padding:18px;color:#F7F5EF;position:relative;overflow:hidden;">
+          <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;opacity:.45;"><g fill="none" stroke="#127B62" stroke-width="3"><path d="M-10 160 C 80 110 150 80 210 55 S 300 15 330 0"/></g><circle cx="272" cy="30" r="10" fill="#F4B01F"/></svg>
+          <div style="position:relative;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span class="badge" style="background:rgba(214,69,69,.9);color:#fff;"><span style="width:6px;height:6px;border-radius:999px;background:#fff;"></span>Dans 25 min</span>
+              <span style="font-size:12.5px;color:#9FCFC0;">90 min</span>
+            </div>
+            <h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;margin:0;line-height:1.25;">Révision limites &amp; dérivées</h3>
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div style="width:28px;height:28px;border-radius:999px;background:rgba(247,245,239,.18);display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:11px;">MD</div>
+              <span style="font-size:13px;color:#D6E7E0;">M. Diallo · 34 participants</span>
+            </div>
+            <button class="btn btn-gold" style="width:100%;font-size:15px;">Rejoindre la session</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mentor card -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Mentor Card</span>
+        <div class="card" style="padding:18px;display:flex;gap:14px;">
+          <div style="width:68px;height:68px;border-radius:20px;overflow:hidden;flex:none;"><image-slot id="ds-mentor" shape="rect" fit="cover" placeholder="Enseignant sénégalais"></image-slot></div>
+          <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><h3 style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;margin:0;">Aïssatou Sow</h3><span style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F4B01F" stroke="none"><path d="M12 2l3 6.5 7 .9-5 4.8 1.2 7L12 17.8 5.8 21.2 7 14.2 2 9.4l7-.9Z"/></svg>4,9</span></div>
+            <span style="font-size:13px;color:#4A4E4A;">Maths &amp; Physique · 8 ans d'expérience</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;"><span class="badge" style="background:#E6F0EC;color:#0A5443;">Terminale</span><span class="badge" style="background:#E6F0EC;color:#0A5443;">Dispo ce soir</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">3 000 <span style="font-size:11.5px;font-weight:600;color:#4A4E4A;">FCFA / séance</span></span>
+              <button class="btn btn-secondary" style="padding:9px 14px;font-size:13.5px;min-height:38px;border-radius:12px;">Réserver</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Masterclass card -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Masterclass Card</span>
+        <div class="card" style="overflow:hidden;">
+          <div style="position:relative;height:132px;"><image-slot id="ds-master" shape="rect" fit="cover" placeholder="Intervenant devant un groupe"></image-slot>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,84,67,.92),rgba(10,84,67,.15));"></div>
+            <div style="position:absolute;left:14px;right:14px;bottom:12px;">
+              <span class="badge" style="background:#F4B01F;color:#1A1D1B;">Masterclass</span>
+              <h3 style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;margin:8px 0 0;color:#F7F5EF;line-height:1.2;">Réussir le concours de la Police 2026</h3>
+            </div>
+          </div>
+          <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;gap:16px;font-size:12.5px;color:#4A4E4A;">
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 sessions</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>12 places</span>
+            </div>
+            <span class="badge" style="background:#0E6B54;color:#F7F5EF;">3 restantes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lesson row -->
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Lesson Row · 3 états</span>
+        <div class="card" style="padding:8px;display:flex;flex-direction:column;">
+          <div style="display:flex;align-items:center;gap:13px;padding:12px;border-radius:14px;">
+            <div style="width:36px;height:36px;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div style="flex:1;"><p style="font-weight:600;font-size:14.5px;margin:0;">1. Notion de limite</p><span style="font-size:12px;color:#8A877E;">14 min · terminée</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:13px;padding:12px;border-radius:14px;background:#E6F0EC;">
+            <div style="width:36px;height:36px;border-radius:999px;background:#0E6B54;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F7F5EF" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+            <div style="flex:1;"><p style="font-weight:600;font-size:14.5px;margin:0;color:#0A5443;">2. Limites usuelles</p><span style="font-size:12px;color:#0E6B54;">18 min · en cours</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:13px;padding:12px;border-radius:14px;opacity:.55;">
+            <div style="width:36px;height:36px;border-radius:999px;background:#EFEDE5;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <div style="flex:1;"><p style="font-weight:600;font-size:14.5px;margin:0;">3. Théorème des gendarmes</p><span style="font-size:12px;color:#8A877E;">22 min · verrouillée</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="sect">
+    <h2 class="sect-h" style="margin-bottom:22px;">08 · Navigation</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px;">
+
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Top App Bar · défaut</span>
+        <div style="background:#F7F5EF;border:1px solid #E3E0D8;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+          <svg width="30" height="30" viewBox="0 0 120 120" fill="none"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round"/><circle cx="76" cy="35" r="5.5" fill="#0E6B54"/><circle cx="88" cy="21" r="9.5" fill="#F4B01F"/></svg>
+          <div style="flex:1;"><p style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;margin:0;">Bonjour Fatou</p><span style="font-size:12px;color:#4A4E4A;">Bac S2 · 2027</span></div>
+          <div style="position:relative;width:40px;height:40px;border-radius:12px;background:#FFF;border:1px solid #E3E0D8;display:flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span style="position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:999px;background:#F4B01F;border:2px solid #FFF;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;"><span class="lbl">Top App Bar · retour + titre</span>
+        <div style="background:#F7F5EF;border:1px solid #E3E0D8;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:12px;background:#FFF;border:1px solid #E3E0D8;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></div>
+          <p style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;margin:0;flex:1;">Détail du cours</p>
+          <div style="width:40px;height:40px;border-radius:12px;background:#FFF;border:1px solid #E3E0D8;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;grid-column:1/-1;"><span class="lbl">Bottom Navigation · 5 onglets (Accueil actif)</span>
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:24px;padding:10px 8px 12px;display:flex;justify-content:space-around;box-shadow:0 -6px 24px -18px rgba(26,29,27,.6);max-width:420px;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 10px;border-radius:14px;background:#E6F0EC;min-width:60px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 21v-7h6v7" stroke="#F4B01F"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:10.5px;color:#0A5443;">Accueil</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 10px;min-width:60px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;color:#8A877E;">Mes cours</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 10px;min-width:60px;position:relative;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            <span style="position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:999px;background:#D64545;border:2px solid #FFF;"></span>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;color:#8A877E;">Live</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 10px;min-width:60px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;color:#8A877E;">Mentors</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 10px;min-width:60px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:10.5px;color:#8A877E;">Profil</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICONS -->
+  <div class="sect">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;"><h2 class="sect-h">09 · Icônes</h2><span class="cap">Lucide · 24 px · trait 2 px</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px;color:#0E6B54;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">objectif</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z" fill="#F4B01F" stroke="none"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div><span class="cap">cours</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2.4" fill="#F4B01F" stroke="none"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div><span class="cap">live</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/><circle cx="12" cy="16" r="2" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">calendrier</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><circle cx="12" cy="12" r="1.4" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">messages</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/><circle cx="22" cy="7" r="2.4" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">progression</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><rect x="5" y="14" width="6" height="2.2" rx="1.1" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">paiement</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5" stroke="#F4B01F"/><path d="M12 22V12"/></svg></div><span class="cap">module</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><circle cx="18" cy="5" r="3" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">notif</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6" fill="#F4B01F" fill-opacity=".9"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><span class="cap">certificat</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="#F4B01F"/></svg></div><span class="cap">cohorte</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:52px;height:52px;border-radius:16px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/><circle cx="12" cy="9" r="2" fill="#F4B01F" stroke="none"/></svg></div><span class="cap">enseignant</span></div>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:#8A877E;margin:4px 0 0;max-width:820px;line-height:1.55;">Phase 1 · Fondations + composants. Les cadres photo sont des emplacements — dépose de vraies photos d'élèves et d'enseignants sénégalais. Phase 2 : les 11 écrans en 390×844.</p>
+
+</section>
+</x-dc>
+</body>
+</html>

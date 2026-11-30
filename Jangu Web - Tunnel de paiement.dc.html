@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#F7F5EF;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  @keyframes fill{from{width:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A5443"/><path d="M28 72 C25 84 44 86 45 68 C45.6 59 48 51 53 45" stroke="#F7F5EF" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="74" cy="26" r="9" fill="#F4B01F"/></svg></template>
+
+<div style="font-family:Inter,sans-serif;color:#1A1D1B;width:100%;max-width:520px;margin:0 auto;background:#F7F5EF;min-height:100vh;box-shadow:0 0 0 1px #E3E0D8;">
+
+  <!-- ══ barre de progression du tunnel ══ -->
+  <sc-if value="{{ barre }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;z-index:7;padding:12px 18px 13px;background:rgba(247,245,239,.97);border-bottom:1px solid #E3E0D8;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <button onClick="{{ retour }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          {{ retourLabel }}
+        </button>
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6B6F6A;">{{ jalon }}</span>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <sc-for list="{{ jalons }}" as="j" hint-placeholder-count="4">
+          <span style="flex:1;height:4px;border-radius:999px;background:{{ j.bg }};"></span>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ menu de démonstration ══ -->
+  <sc-if value="{{ estMenu }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+      <div style="position:relative;padding:26px 20px 28px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="70" stroke-linecap="round" opacity=".9"><path d="M-40 380 C 70 290 160 210 240 160 S 400 50 520 -40"/></g>
+          <circle cx="312" cy="82" r="7" fill="#F4B01F"/>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <svg width="30" height="30" viewBox="0 0 120 120" fill="none" style="flex:none;"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#F7F5EF" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+            <span style="display:flex;flex-direction:column;line-height:.9;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:19px;color:#F7F5EF;letter-spacing:-.02em;">Jangu</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:7px;letter-spacing:.38em;color:#9FCFC0;">ACADEMY</span>
+            </span>
+          </div>
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:27px;line-height:1.1;letter-spacing:-.03em;margin:0;color:#F7F5EF;text-wrap:pretty;">Inscription &amp; paiement</h1>
+          <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#D6E7E0;margin:0;">Trois parcours à dérouler. Chaque écran est cliquable — le paiement mobile money se valide sur le téléphone, l'attente est donc un écran à part entière.</p>
+        </div>
+      </div>
+      <div style="padding:22px 20px 30px;display:flex;flex-direction:column;gap:11px;">
+        <sc-for list="{{ menu }}" as="m" hint-placeholder-count="3">
+          <button onClick="{{ m.go }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:16px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <span style="width:40px;height:40px;flex:none;border-radius:13px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#0E6B54;">{{ m.lettre }}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;line-height:1.3;">{{ m.titre }}</span>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#6B6F6A;">{{ m.sous }}</span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ A1 / B1 · RÉCAP ══ -->
+  <sc-if value="{{ estRecap }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="align-self:flex-start;display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:{{ off.fg }};background:{{ off.bg }};border-radius:999px;padding:7px 12px;">{{ off.label }}</span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;text-wrap:pretty;">{{ art.titre }}</h1>
+        <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;">{{ art.sous }}</span>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+          <span style="display:flex;flex-direction:column;gap:3px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6B6F6A;">{{ art.libPrix }}</span>
+            <span style="display:flex;align-items:flex-end;gap:6px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:32px;line-height:.95;letter-spacing:-.03em;">{{ art.prixNu }}</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;padding-bottom:3px;">{{ art.unite }}</span>
+            </span>
+          </span>
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;flex:none;">{{ art.duree }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;padding-top:14px;border-top:1px solid #EDEAE1;">
+          <sc-for list="{{ art.inclus }}" as="i" hint-placeholder-count="4">
+            <span style="display:flex;align-items:flex-start;gap:9px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+              <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;">{{ i.t }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ estPrelancement }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:11px;">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A4E4A;">La classe démarre à {{ cl.seuil }} inscrits</span>
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;line-height:1;">{{ cl.inscrits }}<span style="font-size:13px;color:#8A877E;"> / {{ cl.seuil }}</span></span>
+          </div>
+          <div style="height:9px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:{{ seuil.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);animation:fill 1s cubic-bezier(.22,1,.36,1);"></div></div>
+          <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#6B6F6A;">{{ seuil.reste }}</span>
+        </div>
+      </sc-if>
+
+      <button onClick="{{ suivant }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);" style-hover="background:#0A5443;">{{ art.cta }}</button>
+      <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#6B6F6A;text-align:center;">{{ art.micro }}</span>
+    </div>
+  </sc-if>
+
+  <!-- ══ A2 / B2 · COMPTE ══ -->
+  <sc-if value="{{ estCompte }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:17px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.14;letter-spacing:-.03em;margin:0;">Ton compte élève</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;margin:0;">C'est lui qui garde ta place, ta progression et tes reçus. Trois champs, pas plus.</p>
+      </div>
+
+      <div style="display:flex;background:#EFEDE5;border-radius:14px;padding:4px;gap:4px;">
+        <sc-for list="{{ ongletsCompte }}" as="o" hint-placeholder-count="2">
+          <button onClick="{{ o.pick }}" style="flex:1;text-align:center;background:{{ o.bg }};border:none;border-radius:11px;padding:11px;cursor:pointer;font-family:Inter,sans-serif;font-weight:{{ o.fw }};font-size:14px;color:{{ o.fg }};box-shadow:{{ o.sh }};">{{ o.label }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ creation }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Prénom et nom</span>
+          <input placeholder="Aminata Diop" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Numéro WhatsApp</span>
+        <div style="display:flex;gap:8px;">
+          <span style="width:92px;flex:none;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px 8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#4A4E4A;">+221</span>
+          <input placeholder="77 123 45 67" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+        <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:#8A877E;">C'est là que partent les reçus et les rappels de live.</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Mot de passe</span>
+        <input type="password" placeholder="8 caractères minimum" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+      </div>
+
+      <button onClick="{{ suivant }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">{{ labelCompte }}</button>
+    </div>
+  </sc-if>
+
+  <!-- ══ A3 · CONFIRMATION SANS PAIEMENT (offre active) ══ -->
+  <sc-if value="{{ estGratuit }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:26px 20px 30px;display:flex;flex-direction:column;gap:17px;">
+      <div style="display:flex;flex-direction:column;gap:13px;align-items:flex-start;">
+        <span style="width:60px;height:60px;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Inscription confirmée. Rien à payer aujourd'hui.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;">Tu es dans la promo « {{ cl.titre }} ». Les deux premiers mois sont offerts.</p>
+      </div>
+
+      <!-- échéancier : jamais de prélèvement automatique -->
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;overflow:hidden;">
+        <div style="padding:15px 16px;background:#E6F0EC;display:flex;align-items:center;gap:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#0A5443;">Ton échéancier · {{ cl.matiere }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:15px 16px;">
+          <span style="width:9px;height:9px;flex:none;border-radius:999px;background:#0E6B54;"></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;">Gratuit jusqu'au 17 novembre</span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Offre de lancement · 2 mois offerts</span>
+          </span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#0E6B54;flex:none;">0 FCFA</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:15px 16px;border-top:1px solid #EDEAE1;">
+          <span style="width:9px;height:9px;flex:none;border-radius:999px;background:#F4B01F;"></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;">1re échéance à régler le 17 novembre</span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Puis une mensualité par mois, à régler toi-même</span>
+          </span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;flex:none;">{{ cl.prixNu }} FCFA</span>
+        </div>
+        <div style="padding:13px 16px;background:#FBFAF6;border-top:1px solid #EDEAE1;display:flex;gap:9px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/></svg>
+          <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#4A4E4A;">Aucun prélèvement automatique : rien ne part de ton compte sans que tu valides sur ton téléphone.</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button onClick="{{ allerClasse }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">Aller à ma classe</button>
+        <button onClick="{{ versLien }}" style="display:flex;align-items:center;justify-content:center;gap:9px;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:15px;padding:14px;cursor:pointer;" style-hover="background:#E6F0EC;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+          Préparer le lien pour un parent
+        </button>
+        <button onClick="{{ versFormule }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A4E4A;background:none;border:none;padding:8px;cursor:pointer;">Régler la 1re échéance dès maintenant</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ A3 bis · PLACE RÉSERVÉE (préinscription) ══ -->
+  <sc-if value="{{ estReserve }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:26px 20px 30px;display:flex;flex-direction:column;gap:17px;">
+      <div style="display:flex;flex-direction:column;gap:13px;align-items:flex-start;">
+        <span style="width:60px;height:60px;border-radius:999px;background:#FDF4E0;display:flex;align-items:center;justify-content:center;">
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Ta place est réservée.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;">{{ cl.titre }} démarre quand la promo atteint {{ cl.seuil }} inscrits. Tu es la {{ reserve.rang }} — on te prévient sur WhatsApp dès l'ouverture.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+          <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A4E4A;">Inscrits dans la promo</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:19px;line-height:1;">{{ reserve.inscrits }}<span style="font-size:14px;color:#8A877E;"> / {{ cl.seuil }}</span></span>
+        </div>
+        <div style="height:10px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:{{ reserve.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);animation:fill 1.1s cubic-bezier(.22,1,.36,1);"></div></div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:12px;">
+        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Verrouiller ta place avec un acompte</span>
+        <p style="font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#4A4E4A;margin:0;">2 000 FCFA, déduits de ta première mensualité de {{ cl.prixNu }} FCFA. Si la classe ne se lance pas, l'acompte est remboursé intégralement, sans démarche.</p>
+        <button onClick="{{ versAcompte }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:15px;padding:15px;cursor:pointer;" style-hover="background:#0A5443;">Régler l'acompte · 2 000 FCFA</button>
+        <button onClick="{{ allerClasse }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A4E4A;background:none;border:none;padding:6px;cursor:pointer;">Plus tard — garder ma place sans acompte</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ A4a · FORMULE (fractionné) ══ -->
+  <sc-if value="{{ estFormule }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.14;letter-spacing:-.03em;margin:0;">Comment tu veux payer ?</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;margin:0;">Rien n'est engagé sur toute la durée. Tu règles à ton rythme, échéance par échéance.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{ formules }}" as="f" hint-placeholder-count="2">
+          <button onClick="{{ f.pick }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:{{ f.bg }};border:1.5px solid {{ f.bd }};border-radius:20px;padding:16px;cursor:pointer;">
+            <span style="width:22px;height:22px;flex:none;border-radius:999px;border:2px solid {{ f.rd }};background:{{ f.rbg }};display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ f.on }}" hint-placeholder-val="{{ true }}"><span style="width:9px;height:9px;border-radius:999px;background:#F7F5EF;"></span></sc-if>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;line-height:1.3;">{{ f.titre }}</span>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#4A4E4A;">{{ f.detail }}</span>
+            </span>
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;flex:none;">{{ f.prix }}</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+        <span style="display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6B6F6A;">À régler maintenant</span>
+          <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ montant.libelle }}</span>
+        </span>
+        <span style="display:flex;align-items:flex-end;gap:5px;flex:none;">
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:28px;line-height:.95;letter-spacing:-.03em;">{{ montant.nu }}</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;padding-bottom:3px;">FCFA</span>
+        </span>
+      </div>
+      <button onClick="{{ suivant }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">Continuer</button>
+    </div>
+  </sc-if>
+
+  <!-- ══ A4b / B3 · QUI PAIE ══ -->
+  <sc-if value="{{ estQuiPaie }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.14;letter-spacing:-.03em;margin:0;">Qui règle {{ montant.nu }} FCFA ?</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;margin:0;">{{ montant.libelle }}. Tu peux payer toi-même ou envoyer un lien à quelqu'un — même à l'étranger.</p>
+      </div>
+      <button onClick="{{ versOperateur }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;cursor:pointer;" style-hover="background:#E6F0EC;">
+        <span style="width:40px;height:40px;flex:none;border-radius:13px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        </span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Je paie maintenant</span>
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#6B6F6A;">Wave ou Orange Money, depuis mon téléphone.</span>
+        </span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button onClick="{{ versLien }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;cursor:pointer;" style-hover="background:#E6F0EC;">
+        <span style="width:40px;height:40px;flex:none;border-radius:13px;background:#FDF4E0;display:flex;align-items:center;justify-content:center;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+        </span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Envoyer le lien à un proche</span>
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#6B6F6A;">Un parent, une tante, un grand frère. Il paie sans créer de compte.</span>
+        </span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </sc-if>
+
+  <!-- ══ A4c / B4 · OPÉRATEUR ══ -->
+  <sc-if value="{{ estOperateur }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.14;letter-spacing:-.03em;margin:0;">Avec quel compte ?</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;margin:0;">Tu recevras une demande de confirmation sur ce numéro.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{ operateurs }}" as="o" hint-placeholder-count="2">
+          <button onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:{{ o.bg }};border:1.5px solid {{ o.bd }};border-radius:18px;padding:15px;cursor:pointer;">
+            <span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{ o.marque }};display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:17px;color:{{ o.marqueFg }};">{{ o.lettre }}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ o.nom }}</span>
+              <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ o.note }}</span>
+            </span>
+            <span style="width:22px;height:22px;flex:none;border-radius:999px;border:2px solid {{ o.rd }};background:{{ o.rbg }};display:flex;align-items:center;justify-content:center;">
+              <sc-if value="{{ o.on }}" hint-placeholder-val="{{ true }}"><span style="width:9px;height:9px;border-radius:999px;background:#F7F5EF;"></span></sc-if>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Numéro {{ opNom }}</span>
+        <div style="display:flex;gap:8px;">
+          <span style="width:92px;flex:none;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px 8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#4A4E4A;">+221</span>
+          <input placeholder="77 123 45 67" inputmode="tel" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+        <span style="display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6B6F6A;">Montant</span>
+          <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ montant.libelle }}</span>
+        </span>
+        <span style="display:flex;align-items:flex-end;gap:5px;flex:none;">
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:28px;line-height:.95;letter-spacing:-.03em;">{{ montant.nu }}</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;padding-bottom:3px;">FCFA</span>
+        </span>
+      </div>
+
+      <button onClick="{{ lancerPaiement }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);" style-hover="background:#0A5443;">Payer {{ montant.nu }} FCFA</button>
+      <span style="display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+        Aucun numéro n'est conservé par Jangu.
+      </span>
+    </div>
+  </sc-if>
+
+  <!-- ══ A4d · ATTENTE DE CONFIRMATION ══ -->
+  <sc-if value="{{ estAttente }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:34px 20px 30px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;">
+      <span style="position:relative;width:96px;height:96px;display:flex;align-items:center;justify-content:center;">
+        <svg width="96" height="96" viewBox="0 0 96 96" style="position:absolute;inset:0;animation:spin 1.4s linear infinite;">
+          <circle cx="48" cy="48" r="43" fill="none" stroke="#E6F0EC" stroke-width="6"/>
+          <circle cx="48" cy="48" r="43" fill="none" stroke="#F4B01F" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 200"/>
+        </svg>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:relative;"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+      </span>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Valide le paiement sur ton téléphone.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;max-width:360px;">{{ opNom }} vient d'envoyer une demande de {{ montant.nu }} FCFA au +221 77 123 45 67. Saisis ton code secret pour confirmer.</p>
+      </div>
+      <div style="width:100%;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:13px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:9px;height:9px;flex:none;border-radius:999px;background:#F4B01F;animation:pulse 1.4s ease-in-out infinite;"></span>
+          <span style="flex:1;min-width:0;text-align:left;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;">En attente de confirmation…</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#6B6F6A;flex:none;">1:47</span>
+        </div>
+        <span style="height:6px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:38%;border-radius:999px;background:#F4B01F;"></span></span>
+        <span style="text-align:left;font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#6B6F6A;">Ne ferme pas cette page. On met ton accès à jour dès que {{ opNom }} confirme.</span>
+      </div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:9px;">
+        <button onClick="{{ versSucces }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:15px;padding:16px;cursor:pointer;" style-hover="background:#0A5443;">J'ai validé sur mon téléphone</button>
+        <button onClick="{{ versEchec }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A4E4A;background:none;border:1px solid #D8D5CC;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#F0EEE6;">Je n'ai rien reçu</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ A4e · ÉCHEC ══ -->
+  <sc-if value="{{ estEchec }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:30px 20px;display:flex;flex-direction:column;gap:17px;">
+      <div style="display:flex;flex-direction:column;gap:13px;align-items:flex-start;">
+        <span style="width:58px;height:58px;border-radius:999px;background:#FBEAEA;display:flex;align-items:center;justify-content:center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D64545" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/></svg>
+        </span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Le paiement n'a pas abouti.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;">Aucun montant n'a été débité. La demande {{ opNom }} a expiré au bout de 3 minutes sans confirmation.</p>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:11px;">
+        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;">Les causes les plus fréquentes</span>
+        <span style="display:flex;gap:9px;"><span style="font-family:Inter,sans-serif;color:#C9D9D3;">—</span><span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Le solde du compte {{ opNom }} est insuffisant.</span></span>
+        <span style="display:flex;gap:9px;"><span style="font-family:Inter,sans-serif;color:#C9D9D3;">—</span><span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Le numéro saisi n'est pas celui du compte mobile money.</span></span>
+        <span style="display:flex;gap:9px;"><span style="font-family:Inter,sans-serif;color:#C9D9D3;">—</span><span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">La demande a été refusée ou laissée de côté.</span></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button onClick="{{ versOperateur }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">Réessayer</button>
+        <button onClick="{{ versOperateur }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:15px;padding:14px;cursor:pointer;" style-hover="background:#E6F0EC;">Changer d'opérateur</button>
+        <button onClick="{{ versLien }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A4E4A;background:none;border:none;padding:8px;cursor:pointer;">Faire payer un proche à la place</button>
+      </div>
+      <div style="display:flex;gap:11px;background:#E6F0EC;border-radius:16px;padding:15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#0A5443;">Ta place reste réservée 48 h. Si ça bloque, écris-nous sur WhatsApp — on règle ça avec toi.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ A5 / B5 · SUCCÈS + REÇU ══ -->
+  <sc-if value="{{ estSucces }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+      <div style="position:relative;padding:30px 20px 28px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="66" stroke-linecap="round" opacity=".9"><path d="M-40 380 C 70 290 160 210 240 160 S 400 50 520 -40"/></g>
+          <circle cx="310" cy="84" r="7" fill="#F4B01F"/>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
+          <span style="width:56px;height:56px;border-radius:999px;background:#F4B01F;display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.03em;margin:0;color:#F7F5EF;text-wrap:pretty;">{{ succes.titre }}</h1>
+          <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#D6E7E0;margin:0;">{{ succes.sous }}</p>
+        </div>
+      </div>
+
+      <div style="padding:20px 20px 0;">
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;overflow:hidden;">
+          <div style="padding:14px 16px;background:#FBFAF6;border-bottom:1px solid #EDEAE1;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;">Reçu n° {{ succes.recu }}</span>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:5px 10px;">Payé</span>
+          </div>
+          <sc-for list="{{ succes.lignes }}" as="l" hint-placeholder-count="4">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #EDEAE1;">
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">{{ l.k }}</span>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;text-align:right;">{{ l.v }}</span>
+            </div>
+          </sc-for>
+          <div style="padding:13px 16px;display:flex;gap:9px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+            <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#4A4E4A;">Reçu envoyé par SMS au +221 77 123 45 67 et par email à aminata.diop@exemple.com.</span>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ succes.echeance }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:14px 20px 0;">
+          <div style="background:#FDF4E0;border:1px solid #EFD79A;border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;color:#4A3B12;">Prochaine échéance</span>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.45;color:#4A3B12;">{{ succes.echeanceTexte }}</span>
+            </span>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:9px;">
+        <button onClick="{{ allerClasse }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">{{ succes.cta }}</button>
+        <div style="display:flex;gap:9px;">
+          <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+            Reçu
+          </button>
+          <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Partager
+          </button>
+        </div>
+      </div>
+
+      <!-- cross-sell discret, seulement après une Classe Premium -->
+      <sc-if value="{{ succes.crossSell }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:26px 20px 30px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.02em;">Les autres matières de ta série</span>
+            <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Une classe par matière — tu t'inscris quand tu veux.</span>
+          </div>
+          <sc-for list="{{ autres }}" as="a" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;">
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ a.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ a.meta }}</span>
+              </span>
+              <button style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:12px;padding:10px 14px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Voir</button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ══ ÉCRAN DE PARTAGE DU LIEN ══ -->
+  <sc-if value="{{ estLien }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 30px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.14;letter-spacing:-.03em;margin:0;">Ton lien de paiement est prêt.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#4A4E4A;margin:0;">Envoie-le à la personne qui règle. Elle paie depuis son téléphone, sans créer de compte, et reçoit son reçu.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:17px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">{{ montant.libelle }}</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:19px;">{{ montant.nu }} FCFA</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:#F0EEE6;border:1px dashed #C9D9D3;border-radius:14px;padding:13px 14px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+          <span style="flex:1;min-width:0;font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A4E4A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ lienUrl }}</span>
+        </div>
+        <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#6B6F6A;">Valable 7 jours. Une seule personne peut l'utiliser.</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button onClick="{{ versTiers }}" style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:16px;cursor:pointer;" style-hover="background:#0A5443;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Envoyer sur WhatsApp
+        </button>
+        <div style="display:flex;gap:9px;">
+          <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            Copier
+          </button>
+          <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+            SMS
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:11px;background:#E6F0EC;border-radius:16px;padding:15px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/></svg>
+        <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#0A5443;">Tu recevras une notification dès que le paiement est validé. Ta place est gardée en attendant.</span>
+      </div>
+
+      <button onClick="{{ versTiers }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A4E4A;background:none;border:none;padding:8px;cursor:pointer;">Voir la page que verra le payeur →</button>
+    </div>
+  </sc-if>
+
+  <!-- ══ PARCOURS C · PAGE DU TIERS PAYEUR ══ -->
+  <sc-if value="{{ estTiers }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+      <div style="padding:18px 20px;background:#FFFFFF;border-bottom:1px solid #E3E0D8;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="26" height="26" viewBox="0 0 120 120" fill="none" style="flex:none;"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+          <span style="display:flex;flex-direction:column;line-height:.9;">
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em;">Jangu</span>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:6px;letter-spacing:.38em;color:#0E6B54;">ACADEMY</span>
+          </span>
+        </div>
+        <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:6px 11px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+          Paiement sécurisé
+        </span>
+      </div>
+
+      <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-direction:column;gap:11px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:48px;height:48px;flex:none;border-radius:999px;background:#E6F0EC;border:2px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#0E6B54;">AD</span>
+            <span style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Aminata Diop</span>
+              <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Terminale S2 · Dakar</span>
+            </span>
+          </div>
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:24px;line-height:1.16;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Aminata t'invite à régler sa classe de {{ tiers.matiere }}.</h1>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:22px;padding:19px;display:flex;flex-direction:column;gap:15px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#0E6B54;">Ce que tu règles</span>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;line-height:1.3;">{{ cl.titre }}</span>
+            <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;">Mensualité de novembre. {{ tiers.rythme }}, chat de classe et suivi jusqu'à l'examen.</span>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:7px;padding-top:14px;border-top:1px solid #EDEAE1;">
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:38px;line-height:.92;letter-spacing:-.035em;">{{ tiers.montant }}</span>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;color:#0E6B54;padding-bottom:5px;">{{ tiers.devise }}</span>
+          </div>
+          <sc-if value="{{ tiers.conversion }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ tiers.conversionTexte }}</span>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Ton moyen de paiement</span>
+          <sc-for list="{{ moyensTiers }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.pick }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:{{ o.bg }};border:1.5px solid {{ o.bd }};border-radius:18px;padding:15px;cursor:pointer;">
+              <span style="width:40px;height:40px;flex:none;border-radius:12px;background:{{ o.marque }};display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:{{ o.marqueFg }};">{{ o.lettre }}</span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ o.nom }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ o.note }}</span>
+              </span>
+              <span style="width:22px;height:22px;flex:none;border-radius:999px;border:2px solid {{ o.rd }};background:{{ o.rbg }};display:flex;align-items:center;justify-content:center;">
+                <sc-if value="{{ o.on }}" hint-placeholder-val="{{ true }}"><span style="width:9px;height:9px;border-radius:999px;background:#F7F5EF;"></span></sc-if>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Ton numéro</span>
+          <div style="display:flex;gap:8px;">
+            <span style="width:92px;flex:none;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px 8px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#4A4E4A;">{{ tiers.indicatif }}</span>
+            <input placeholder="{{ tiers.exemple }}" inputmode="tel" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+          </div>
+          <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:#8A877E;">Ton reçu part sur ce numéro. Pas de compte à créer.</span>
+        </div>
+
+        <button onClick="{{ lancerPaiement }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);" style-hover="background:#0A5443;">Payer {{ tiers.montant }} {{ tiers.devise }}</button>
+
+        <div style="display:flex;flex-direction:column;gap:9px;padding:16px 0 30px;">
+          <span style="display:flex;align-items:flex-start;gap:9px;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+            Un seul paiement. Aucun prélèvement à l'avenir sans une nouvelle validation de ta part.
+          </span>
+          <span style="display:flex;align-items:flex-start;gap:9px;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+            Aminata reçoit l'accès dès la confirmation, et tu reçois le reçu.
+          </span>
+          <span style="display:flex;align-items:flex-start;gap:9px;font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+            Jangu Academy · Dakar, Sénégal · bonjour@jangu.com
+          </span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══ SUCCÈS CÔTÉ TIERS ══ -->
+  <sc-if value="{{ estMerci }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:34px 20px 30px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;">
+      <span style="width:66px;height:66px;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:pretty;">Merci. Aminata a maintenant accès.</h1>
+        <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;max-width:360px;">Elle vient d'être prévenue. Sa classe de {{ tiers.matiere }} est réglée jusqu'au {{ cl.echeance }}.</p>
+      </div>
+      <div style="width:100%;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;overflow:hidden;">
+        <div style="padding:14px 16px;background:#FBFAF6;border-bottom:1px solid #EDEAE1;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;">Reçu n° JG-2611-4471</span>
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:5px 10px;">Payé</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #EDEAE1;">
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Élève</span>
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;">Aminata Diop</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #EDEAE1;">
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Classe</span>
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;text-align:right;">{{ cl.titre }}</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #EDEAE1;">
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Montant</span>
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">{{ tiers.montant }} {{ tiers.devise }}</span>
+        </div>
+        <div style="padding:13px 16px;display:flex;gap:9px;text-align:left;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+          <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#4A4E4A;">Reçu envoyé sur ton numéro. Garde-le, il sert de preuve de paiement.</span>
+        </div>
+      </div>
+      <button onClick="{{ auMenu }}" style="width:100%;font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:16px;cursor:pointer;" style-hover="background:#0A5443;">Découvrir Jangu Academy</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;diaspora&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tarification diaspora (euros)&quot;}}">
+// Tunnel d'inscription et de paiement. Le mobile money est asynchrone :
+// l'attente de confirmation est un écran à part entière, pas un spinner d'une seconde.
+
+const OPS = [
+  { cle: "wave", nom: "Wave", lettre: "W", marque: "#1DC8F2", marqueFg: "#0A2A33", note: "Confirmation dans l'application Wave" },
+  { cle: "om", nom: "Orange Money", lettre: "O", marque: "#FF7900", marqueFg: "#FFFFFF", note: "Confirmation par code USSD" }
+];
+
+const OPS_DIASPORA = [
+  { cle: "wave", nom: "Wave", lettre: "W", marque: "#1DC8F2", marqueFg: "#0A2A33", note: "Depuis un compte sénégalais" },
+  { cle: "carte", nom: "Carte bancaire", lettre: "€", marque: "#0E6B54", marqueFg: "#F7F5EF", note: "Pour les payeurs hors du Sénégal" }
+];
+
+// Les classes du catalogue, telles que le prototype les passe en URL (?classe=bac-pc).
+const CLASSES = {
+  "bac-maths": { titre: "Avoir 17 en Maths — Bac S2 · Promo 2027", matiere: "Maths", prof: "M. Diallo",
+    duree: "8 mois", rythme: "un cours en direct chaque semaine", prixNu: "7 500", module: "2 000",
+    inscrits: 34, seuil: 50, nModules: 5, echeance: "17 décembre" },
+  "bac-pc": { titre: "Réussir Sciences Physiques — Bac S2 · Promo 2027", matiere: "Physique-Chimie", prof: "Mme Sow",
+    duree: "8 mois", rythme: "un cours en direct chaque semaine", prixNu: "7 500", module: "2 000",
+    inscrits: 27, seuil: 50, nModules: 5, echeance: "17 décembre" },
+  "bac-svt": { titre: "Maîtriser les SVT — Bac S2 · Promo 2027", matiere: "SVT", prof: "M. Bâ",
+    duree: "8 mois", rythme: "un cours en direct chaque semaine", prixNu: "6 500", module: "1 800",
+    inscrits: 41, seuil: 50, nModules: 5, echeance: "17 décembre" },
+  "bfem-maths": { titre: "Solide en Maths — BFEM · Promo 2027", matiere: "Maths", prof: "Mme Ndiaye",
+    duree: "6 mois", rythme: "deux cours en direct par semaine", prixNu: "5 000", module: "1 500",
+    inscrits: 22, seuil: 40, nModules: 4, echeance: "17 décembre" },
+  "bfem-fr": { titre: "Réussir le Français — BFEM · Promo 2027", matiere: "Français", prof: "M. Fall",
+    duree: "6 mois", rythme: "deux cours en direct par semaine", prixNu: "5 000", module: "1 500",
+    inscrits: 18, seuil: 40, nModules: 4, echeance: "17 décembre" },
+  "sante-bio": { titre: "Biologie — Concours filière santé", matiere: "Biologie", prof: "Dr Sarr",
+    duree: "5 mois", rythme: "un cours en direct chaque semaine", prixNu: "9 000", module: "2 500",
+    inscrits: 12, seuil: 30, nModules: 4, echeance: "17 décembre" }
+};
+
+const ARTICLES = {
+  classe: {
+    libPrix: "Mensualité",
+    unite: "FCFA / mois",
+    cta: "S'inscrire à cette classe",
+    micro: "Inscription sans paiement aujourd'hui — les 2 premiers mois sont offerts."
+  },
+  cours: {
+    titre: "Fonctions, limites et continuité",
+    sous: "Un cours à la demande, en solo, à ton rythme. Pas de promo, pas de date.",
+    libPrix: "Prix d'achat",
+    prixNu: "4 000",
+    unite: "FCFA",
+    duree: "≈ 9 h",
+    cta: "Acheter ce cours",
+    micro: "Achat unique. Le cours reste à toi, sans mensualité.",
+    inclus: [
+      "4 modules, 18 leçons — vidéos, documents, exercices",
+      "Fiches PDF téléchargeables, lisibles hors connexion",
+      "Reprise automatique là où tu t'es arrêtée",
+      "Examen final et certificat de complétion"
+    ]
+  }
+};
+
+class Component extends DCLogic {
+  state = {
+    ecran: null,
+    parcours: null,
+    prelancement: null,
+    classe: null,
+    op: "wave",
+    formule: "mois",
+    creation: true,
+    pile: []
+  };
+
+  // Le prototype ouvre le tunnel avec ?flux=…&classe=bac-pc
+  lecture() {
+    let p = {};
+    try {
+      const q = new URLSearchParams(window.location.search);
+      p = { flux: q.get("flux"), classe: q.get("classe") };
+    } catch (err) {}
+    const classe = this.state.classe || (CLASSES[p.classe] ? p.classe : "bac-maths");
+    const nonLancee = CLASSES[classe].inscrits < CLASSES[classe].seuil;
+    const ecrans = { inscription: "recap", prelancement: "recap", lien: "lien", tiers: "tiers", echeance: "formule", cours: "recap" };
+    return {
+      classe,
+      ecran: this.state.ecran || ecrans[p.flux] || "menu",
+      parcours: this.state.parcours || (p.flux === "cours" ? "cours" : "classe"),
+      prelancement: this.state.prelancement === null
+        ? (p.flux === "prelancement" || (p.flux === "inscription" && nonLancee))
+        : this.state.prelancement
+    };
+  }
+
+  va(ecran, extra) {
+    this.setState(s => Object.assign({ ecran, pile: s.pile.concat([s.ecran]) }, extra || {}));
+    window.scrollTo(0, 0);
+  }
+
+  renderVals() {
+    const ctx = this.lecture();
+    const e = ctx.ecran;
+    const estClasse = ctx.parcours === "classe";
+    const cl = CLASSES[ctx.classe];
+    const prelancement = ctx.prelancement;
+    const diaspora = this.props.diaspora ?? false;
+    const dit = "classe de " + cl.matiere.toLowerCase();
+
+    // La fiche de l'article reprend la classe ouverte dans le catalogue.
+    const art = estClasse
+      ? Object.assign({}, ARTICLES.classe, {
+          titre: cl.titre,
+          prixNu: cl.prixNu,
+          duree: cl.duree,
+          sous: prelancement
+            ? "Une classe, une matière, une promo — elle démarre à " + cl.seuil + " inscrits."
+            : "Une classe, une matière, une promo. " + cl.duree + " jusqu'à l'épreuve, avec " + cl.prof + ".",
+          inclus: [
+            cl.rythme.charAt(0).toUpperCase() + cl.rythme.slice(1) + ", replay compris",
+            "Le chat de ta promo, entre deux lives",
+            "Tous les modules, TD et corrections de " + cl.matiere.toLowerCase(),
+            "Trois examens blancs corrigés en direct"
+          ]
+        })
+      : Object.assign({}, ARTICLES.cours);
+    // sc-for ne résout pas un item scalaire : chaque puce doit être un objet.
+    art.inclus = art.inclus.map(t => ({ t }));
+
+    // Montant réellement dû à cette étape.
+    let montant;
+    if (!estClasse) montant = { nu: "4 000", libelle: "Achat du cours · accès permanent" };
+    else if (prelancement) montant = { nu: "2 000", libelle: "Acompte remboursable · déduit de ta 1re mensualité" };
+    else if (this.state.formule === "module") montant = { nu: cl.module, libelle: "Un module de la " + dit };
+    else montant = { nu: cl.prixNu, libelle: "Mensualité de novembre · " + dit };
+
+    const opCourant = OPS.find(o => o.cle === this.state.op) || OPS[0];
+    const opNom = diaspora && this.state.op === "carte" ? "ta banque" : opCourant.nom;
+
+    const radio = on => ({
+      bg: on ? "#E6F0EC" : "#FFFFFF",
+      bd: on ? "#0E6B54" : "#E3E0D8",
+      rd: on ? "#0E6B54" : "#D8D5CC",
+      rbg: on ? "#0E6B54" : "#FFFFFF",
+      on
+    });
+
+    const listeOps = (source, avecPick) => source.map(o => {
+      const on = this.state.op === o.cle;
+      return Object.assign({}, o, radio(on), {
+        pick: () => this.setState({ op: o.cle })
+      });
+    });
+
+    // Jalons du tunnel : l'utilisateur doit savoir où il en est.
+    const suiteClasse = ["recap", "compte", "gratuit", "formule", "quipaie", "operateur", "attente", "succes"];
+    const suiteCours = ["recap", "compte", "quipaie", "operateur", "attente", "succes"];
+    const suite = estClasse ? suiteClasse : suiteCours;
+    const idx = suite.indexOf(e === "reserve" ? "gratuit" : e === "echec" ? "attente" : e);
+    const nomsJalons = estClasse
+      ? ["Récap", "Compte", "Inscription", "Formule", "Payeur", "Paiement", "Attente", "Reçu"]
+      : ["Récap", "Compte", "Payeur", "Paiement", "Attente", "Reçu"];
+
+    const succes = estClasse ? {
+      titre: "Paiement confirmé. Ta classe est à jour.",
+      sous: prelancement
+        ? "Ta place est verrouillée dans la promo. On te prévient dès l'ouverture."
+        : "Tu gardes l'accès aux lives, au chat et à tous les modules de " + cl.matiere.toLowerCase() + ".",
+      recu: "JG-2611-4470",
+      lignes: [
+        { k: "Classe", v: cl.titre },
+        { k: "Objet", v: montant.libelle },
+        { k: "Montant", v: montant.nu + " FCFA" },
+        { k: "Opérateur", v: opCourant.nom },
+        { k: "Date", v: "17 novembre 2026, 14:32" }
+      ],
+      echeance: !prelancement,
+      echeanceTexte: cl.prixNu + " FCFA à régler le " + cl.echeance + ". Aucun prélèvement automatique — on t'enverra un rappel.",
+      cta: "Aller à ma classe",
+      crossSell: true
+    } : {
+      titre: "Cours débloqué. Il est à toi.",
+      sous: "Les 18 leçons sont accessibles, sans limite de temps et sans mensualité.",
+      recu: "JG-2611-4483",
+      lignes: [
+        { k: "Cours", v: "Fonctions, limites et continuité" },
+        { k: "Accès", v: "Permanent" },
+        { k: "Montant", v: "4 000 FCFA" },
+        { k: "Opérateur", v: opCourant.nom },
+        { k: "Date", v: "17 novembre 2026, 14:32" }
+      ],
+      echeance: false,
+      echeanceTexte: "",
+      cta: "Commencer le cours",
+      crossSell: false
+    };
+
+    return {
+      estMenu: e === "menu",
+      estRecap: e === "recap",
+      estCompte: e === "compte",
+      estGratuit: e === "gratuit",
+      estReserve: e === "reserve",
+      estFormule: e === "formule",
+      estQuiPaie: e === "quipaie",
+      estOperateur: e === "operateur",
+      estAttente: e === "attente",
+      estEchec: e === "echec",
+      estSucces: e === "succes",
+      estLien: e === "lien",
+      estTiers: e === "tiers",
+      estMerci: e === "merci",
+      barre: e !== "menu" && e !== "tiers" && e !== "merci",
+      jalon: idx >= 0 ? nomsJalons[idx] + " · " + (idx + 1) + " sur " + suite.length : "Paiement par un tiers",
+      jalons: suite.map((s, i) => ({ bg: i <= idx ? "#0E6B54" : "#E3E0D8" })),
+      retourLabel: this.state.pile.length ? "Retour" : "Les parcours",
+      retour: () => {
+        this.setState(s => {
+          if (!s.pile.length) return { ecran: "menu", pile: [] };
+          const p = s.pile.slice();
+          const prec = p.pop();
+          return { ecran: prec, pile: p };
+        });
+        window.scrollTo(0, 0);
+      },
+      auMenu: () => this.setState({ ecran: "menu", pile: [] }),
+
+      menu: [
+        { lettre: "A", titre: "S'inscrire à une Classe Premium", sous: "Récap, compte, puis inscription gratuite — l'offre décale le paiement.",
+          go: () => this.va("recap", { parcours: "classe", prelancement: false, classe: "bac-maths" }) },
+        { lettre: "B", titre: "Acheter un cours à la demande", sous: "Plus court : achat unique, accès permanent.",
+          go: () => this.va("recap", { parcours: "cours", prelancement: false }) },
+        { lettre: "C", titre: "Payer pour un élève, sans compte", sous: "La page qu'un parent ou un proche de la diaspora reçoit par lien.",
+          go: () => this.va("tiers", { parcours: "classe" }) },
+        { lettre: "D", titre: "Préinscription à une classe non lancée", sous: "Place réservée au seuil, avec acompte remboursable.",
+          go: () => this.va("recap", { parcours: "classe", prelancement: true, classe: "bac-pc" }) }
+      ],
+
+      art, montant, opNom, cl,
+      seuil: {
+        pct: Math.round((cl.inscrits / cl.seuil) * 100) + "%",
+        reste: "Plus que " + (cl.seuil - cl.inscrits) + " places avant le départ de la promo."
+      },
+      reserve: {
+        inscrits: cl.inscrits + 1,
+        rang: (cl.inscrits + 1) + "e",
+        pct: Math.round(((cl.inscrits + 1) / cl.seuil) * 100) + "%"
+      },
+      lienUrl: "jangu.com/payer/aminata-" + ctx.classe + "-7f3a",
+      estPrelancement: prelancement,
+      off: estClasse
+        ? (prelancement
+            ? { label: "Préinscription · classe non lancée", fg: "#4A3B12", bg: "#FDF4E0" }
+            : { label: "2 premiers mois offerts", fg: "#4A3B12", bg: "#FDF4E0" })
+        : { label: "Achat unique · accès permanent", fg: "#0A5443", bg: "#E6F0EC" },
+
+      ongletsCompte: ["Créer un compte", "J'ai déjà un compte"].map((l, i) => {
+        const on = this.state.creation === (i === 0);
+        return {
+          label: l, on,
+          bg: on ? "#FFFFFF" : "transparent",
+          fw: on ? "600" : "500",
+          fg: on ? "#1A1D1B" : "#8A877E",
+          sh: on ? "0 4px 10px -6px rgba(26,29,27,.4)" : "none",
+          pick: () => this.setState({ creation: i === 0 })
+        };
+      }),
+      creation: this.state.creation,
+      labelCompte: this.state.creation ? "Créer mon compte et continuer" : "Me connecter et continuer",
+
+      formules: [
+        { cle: "mois", titre: "Mois par mois", detail: "Une mensualité à régler chaque mois. Tu arrêtes quand tu veux.", prix: cl.prixNu },
+        { cle: "module", titre: "Module par module", detail: "Tu paies à l'avancée du programme, " + cl.nModules + " modules sur la matière.", prix: cl.module }
+      ].map(f => Object.assign({}, f, radio(this.state.formule === f.cle), {
+        pick: () => this.setState({ formule: f.cle })
+      })),
+
+      operateurs: listeOps(diaspora ? OPS_DIASPORA : OPS),
+      moyensTiers: listeOps(diaspora ? OPS_DIASPORA : OPS),
+
+      tiers: diaspora
+        ? { matiere: cl.matiere.toLowerCase(), rythme: cl.rythme.charAt(0).toUpperCase() + cl.rythme.slice(1), montant: String(Math.round(parseInt(cl.prixNu.replace(/\s/g, ""), 10) / 655.957)), devise: "EUR",
+            indicatif: "+33", exemple: "6 12 34 56 78", conversion: true,
+            conversionTexte: "Soit " + cl.prixNu + " FCFA pour Aminata. Taux du jour, frais inclus, aucun frais côté élève." }
+        : { matiere: cl.matiere.toLowerCase(), rythme: cl.rythme.charAt(0).toUpperCase() + cl.rythme.slice(1),
+            montant: cl.prixNu, devise: "FCFA", indicatif: "+221", exemple: "77 123 45 67",
+            conversion: false, conversionTexte: "" },
+
+      succes,
+      // Les autres matières du même examen, jamais celle qu'on vient de régler.
+      autres: Object.keys(CLASSES)
+        .filter(k => k !== ctx.classe && k.split("-")[0] === ctx.classe.split("-")[0])
+        .slice(0, 2)
+        .map(k => ({
+          titre: CLASSES[k].titre.replace(" · Promo 2027", ""),
+          meta: CLASSES[k].duree + " · " + CLASSES[k].prixNu + " FCFA / mois · " + CLASSES[k].inscrits + "/" + CLASSES[k].seuil + " inscrits"
+        })),
+
+      suivant: () => {
+        if (e === "recap") return this.va("compte");
+        if (e === "compte") {
+          if (!estClasse) return this.va("quipaie");
+          return this.va(this.state.prelancement ? "reserve" : "gratuit");
+        }
+        if (e === "formule") return this.va("quipaie");
+        return this.va("succes");
+      },
+      versFormule: () => this.va("formule"),
+      versAcompte: () => this.va("quipaie"),
+      versOperateur: () => this.va("operateur"),
+      versLien: () => this.va("lien"),
+      versTiers: () => this.va("tiers"),
+      versSucces: () => this.va(e === "tiers" ? "merci" : "succes"),
+      versEchec: () => this.va("echec"),
+      lancerPaiement: () => this.va("attente"),
+      allerClasse: () => {
+        window.location.assign(estClasse
+          ? "./Jangu App - Espace élève (5 onglets).dc.html"
+          : "./Jangu Web - Cours à la demande.dc.html?cours=maths");
+      },
+      retourCatalogue: () => window.location.assign("./Jangu Web - Prototype (Catalogue → Objectif).dc.html")
+    };
+  }
+}
+</script>
+</body>
+</html>

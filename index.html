@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jangu Academy — Identité visuelle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --vert-jangu:   #0E6B54;
+      --vert-profond: #0A5443;
+      --vert-voile:   #E6F0EC;
+      --or-safran:    #F4B01F;
+      --charbon:      #1A1D1B;
+      --blanc-casse:  #F7F5EF;
+      --gris-sable:   #D8D5CC;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--blanc-casse);
+      color: var(--charbon);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--vert-profond);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--or-safran);
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    header h1 span {
+      color: var(--or-safran);
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      font-weight: 500;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    section + section { margin-top: 48px; }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--vert-jangu);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--vert-voile);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    a.card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--gris-sable);
+      border-radius: 12px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--charbon);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    a.card:hover {
+      border-color: var(--vert-jangu);
+      box-shadow: 0 2px 12px rgba(14,107,84,0.10);
+    }
+
+    .card-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--vert-voile);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--vert-jangu);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    a.card.featured {
+      border-color: var(--or-safran);
+      background: #fffbf0;
+    }
+
+    a.card.featured .card-icon {
+      background: #fef3c7;
+    }
+
+    a.card.featured .card-icon svg {
+      stroke: var(--or-safran);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <div class="logo-dot"></div>
+    <div class="logo-dot" style="background:#fff;opacity:.4"></div>
+    <div class="logo-dot" style="background:var(--or-safran)"></div>
+  </div>
+  <h1>Jangu <span>Academy</span></h1>
+  <p>Identité visuelle &amp; maquettes UI — dossier de travail</p>
+</header>
+
+<main>
+
+  <!-- LIVRABLES -->
+  <section>
+    <p class="section-title">Livrables validés</p>
+    <div class="grid">
+      <a class="card featured" href="livrable/interactif/Jangu%20-%20Accueil%20Catalogue%20(autonome).html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Prototype Web — Catalogue</div>
+          <div class="card-sub">Accueil → Catalogue → Objectif</div>
+        </div>
+      </a>
+      <a class="card featured" href="livrable/interactif/Jangu%20-%20Page%20objectif%20(autonome).html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Page objectif</div>
+          <div class="card-sub">Version autonome interactive</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- BRAND -->
+  <section>
+    <p class="section-title">Identité de marque</p>
+    <div class="grid">
+      <a class="card" href="Jangu%20-%20Brand%20Board%20(autonome).html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Brand Board</div>
+          <div class="card-sub">Version autonome (sans dépendances)</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Palette.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Palette de couleurs</div>
+          <div class="card-sub">Tokens couleur</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Typographie.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Typographie</div>
+          <div class="card-sub">Poppins + Inter, échelle mobile</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Logo%20(symbole).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Logo — Symbole</div>
+          <div class="card-sub">Versions et règles d'usage</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Logo%20(d%C3%A9clinaisons).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Logo — Déclinaisons</div>
+          <div class="card-sub">Couleur, blanc, charbon</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Ic%C3%B4nes.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Icônes</div>
+          <div class="card-sub">Lucide, 24px grid, 2px stroke</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20-%20Moodboard.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 9 4-4 4 4 4-4 4 4"/><path d="m3 15 4 4 4-4 4 4 4-4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Moodboard</div>
+          <div class="card-sub">Direction artistique</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- APP MOBILE -->
+  <section>
+    <p class="section-title">App Mobile</p>
+    <div class="grid">
+      <a class="card" href="Jangu%20App%20-%20Design%20System.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Design System</div>
+          <div class="card-sub">Composants et tokens</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20App%20-%20Prototype%20cliquable.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Prototype App — Cliquable</div>
+          <div class="card-sub">Navigation complète</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20App%20-%20%C3%89crans%201%20(Splash%2C%20Auth%2C%20Accueil).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Écrans 1</div>
+          <div class="card-sub">Splash · Auth · Accueil</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20App%20-%20%C3%89crans%202%20(Catalogue%2C%20Cours%2C%20Le%C3%A7on).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Écrans 2</div>
+          <div class="card-sub">Catalogue · Cours · Leçon</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20App%20-%20%C3%89crans%203%20(Live%2C%20Masterclass%2C%20Mentors%2C%20Profil).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Écrans 3</div>
+          <div class="card-sub">Live · Masterclass · Mentors · Profil</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20App%20-%20Espace%20%C3%A9l%C3%A8ve%20(5%20onglets).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Espace élève — 5 onglets</div>
+          <div class="card-sub">Vue complète du dashboard</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WEB -->
+  <section>
+    <p class="section-title">Web</p>
+    <div class="grid">
+      <a class="card" href="Jangu%20Web%20-%20Prototype%20cliquable.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Prototype Web — Cliquable</div>
+          <div class="card-sub">Navigation complète</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Prototype%20(Catalogue%20%E2%86%92%20Objectif).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Prototype Web — Catalogue → Objectif</div>
+          <div class="card-sub">Parcours utilisateur</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20%C3%89crans%201%20(Dashboard%2C%20Catalogue%2C%20Cours%2C%20Le%C3%A7on).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Écrans Web 1</div>
+          <div class="card-sub">Dashboard · Catalogue · Cours · Leçon</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Catalogue.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Catalogue</div>
+          <div class="card-sub">Page listing des cours</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Classe%20Premium%20(modules).dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Classe Premium</div>
+          <div class="card-sub">Vue modules</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Cours%20%C3%A0%20la%20demande.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Cours à la demande</div>
+          <div class="card-sub">Page cours on-demand</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Page%20objectif.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Page objectif</div>
+          <div class="card-sub">Sélection d'objectif pédagogique</div>
+        </div>
+      </a>
+      <a class="card" href="Jangu%20Web%20-%20Tunnel%20de%20paiement.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Tunnel de paiement</div>
+          <div class="card-sub">Pré-inscription → Wave/Orange Money</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- BRAND BOARD -->
+  <section>
+    <p class="section-title">Brand Board complet</p>
+    <div class="grid">
+      <a class="card" href="Jangu%20-%20Brand%20Board.dc.html">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div>
+          <div class="card-title">Brand Board</div>
+          <div class="card-sub">Version .dc.html</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Jangu Academy — Identité visuelle · 2025</footer>
+
+</body>
+</html>

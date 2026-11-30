@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#F7F5EF;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  @keyframes fill{from{width:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A5443"/><path d="M28 72 C25 84 44 86 45 68 C45.6 59 48 51 53 45" stroke="#F7F5EF" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="74" cy="26" r="9" fill="#F4B01F"/></svg></template>
+
+<div style="font-family:Inter,sans-serif;color:#1A1D1B;width:100%;max-width:520px;margin:0 auto;background:#F7F5EF;min-height:100vh;box-shadow:0 0 0 1px #E3E0D8;">
+
+  <!-- ═════════════ NAV ═════════════ -->
+  <div style="position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:rgba(247,245,239,.95);border-bottom:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+    <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:9px;background:none;border:none;padding:0;cursor:pointer;">
+      <svg width="26" height="26" viewBox="0 0 120 120" fill="none" style="flex:none;"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+      <span style="display:flex;flex-direction:column;line-height:.9;align-items:flex-start;">
+        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#1A1D1B;">Jangu</span>
+        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:6.5px;letter-spacing:.38em;color:#0E6B54;">ACADEMY</span>
+      </span>
+    </button>
+    <sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ goLogin }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:999px;padding:9px 16px;cursor:pointer;" style-hover="background:#E6F0EC;">Se connecter</button>
+    </sc-if>
+    <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ openApp }}" style="display:flex;align-items:center;gap:9px;background:#E6F0EC;border:1px solid #C9D9D3;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;" style-hover="background:#D8E8E1;">
+        <span style="width:28px;height:28px;flex:none;border-radius:999px;background:#0E6B54;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:11.5px;color:#F7F5EF;">AD</span>
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0A5443;">Aminata</span>
+      </button>
+    </sc-if>
+  </div>
+
+  <!-- ═════════════ ÉCRAN 1 · CATALOGUE ═════════════ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+
+      <div style="position:relative;padding:24px 20px 26px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 420" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="76" stroke-linecap="round" opacity=".9"><path d="M-40 520 C 60 400 150 300 230 235 S 400 75 520 -45"/></g>
+          <g fill="none" stroke="#127B62" stroke-width="2.5" opacity=".5"><path d="M-30 470 C 80 360 170 270 250 205 S 420 50 530 -60"/></g>
+          <g fill="#1C8A6F" opacity=".9"><circle cx="112" cy="318" r="5"/><circle cx="182" cy="262" r="6"/></g>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:14px;">
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.03em;margin:0;color:#F7F5EF;text-wrap:pretty;">Pas des vidéos. Un accompagnement jusqu'à ton examen.</h1>
+          <p style="font-size:15.5px;line-height:1.55;color:#D6E7E0;margin:0;">Rejoins une promo encadrée par tes enseignants, ou avance à ton rythme sur un cours. Tu choisis ton objectif, on tient le cap avec toi.</p>
+          <div style="display:flex;align-items:center;gap:12px;background:#F4B01F;border-radius:16px;padding:14px 15px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 13h18"/><path d="M12 8C10 4 6 4 6 6.5S9.5 8 12 8s6 .5 6-1.5S14 4 12 8"/></svg>
+            <span style="display:flex;flex-direction:column;line-height:1.3;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;">Les 2 premiers mois offerts</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A3B12;">Sur toute Classe Premium rejointe au lancement.</span>
+            </span>
+          </div>
+          <button onClick="{{ scrollToCatalogue }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;background:#F7F5EF;border:none;border-radius:16px;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;" style-hover="background:#FFFFFF;">
+            Découvrir les classes
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="catalogue" style="position:sticky;top:59px;z-index:5;padding:16px 20px 14px;background:#F7F5EF;border-bottom:1px solid #E3E0D8;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:15px;padding:13px 14px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Chercher un examen, une matière…" style="flex:1;min-width:0;border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;">
+        </div>
+        <div style="display:flex;gap:8px;">
+          <sc-for list="{{ typeChips }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.pick }}" style="flex:1;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:{{ c.fg }};background:{{ c.bg }};border:1px solid {{ c.bd }};border-radius:12px;padding:11px 6px;cursor:pointer;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <sc-for list="{{ tagChips }}" as="c" hint-placeholder-count="6">
+            <button onClick="{{ c.pick }}" style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:{{ c.fg }};background:{{ c.bg }};border:1px solid {{ c.bd }};border-radius:999px;padding:9px 14px;cursor:pointer;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showPremium }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:26px 20px 8px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0;">Classes Premium</h2>
+              </div>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Une classe par matière. Prends celles dont tu as besoin.</span>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;background:#E6F0EC;border-radius:999px;padding:6px 11px;flex:none;">{{ nPremium }}</span>
+          </div>
+          <sc-for list="{{ groupes }}" as="g" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:13px;padding-bottom:22px;">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <span style="width:34px;height:34px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17.5px;letter-spacing:-.02em;color:#1A1D1B;">{{ g.nom }}</span>
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#6B6F6A;">{{ g.session }} · {{ g.compte }}</span>
+              </span>
+            </div>
+            <sc-for list="{{ g.cartes }}" as="p" hint-placeholder-count="3">
+              <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px -22px rgba(26,29,27,.5);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px;background:#0E6B54;">
+                  <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#D6E7E0;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                    Classe Premium · {{ p.matiere }}
+                  </span>
+                  <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:5px 10px;flex:none;">2 mois offerts</span>
+                </div>
+                <div style="padding:15px;display:flex;flex-direction:column;gap:13px;">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em;">{{ p.titre }}</span>
+                    <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.45;color:#4A4E4A;">{{ p.sous }}</span>
+                  </div>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:7px 10px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      {{ p.duree }}
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:7px 10px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                      {{ p.rythme }}
+                    </span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                      <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ p.reste }}</span>
+                      <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">{{ p.inscrits }}<span style="font-size:12.5px;color:#8A877E;"> / {{ p.seuil }}</span></span>
+                    </div>
+                    <div style="height:8px;border-radius:999px;background:#EDEAE1;overflow:hidden;">
+                      <div style="height:100%;width:{{ p.pct }};border-radius:999px;background:{{ p.fill }};animation:fill 1s cubic-bezier(.22,1,.36,1);"></div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #EDEAE1;">
+                    <div style="display:flex;flex-direction:column;line-height:1.25;">
+                      <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;">{{ p.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;"> / mois</span></span>
+                      <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0E6B54;">après les 2 mois offerts</span>
+                    </div>
+                    <button onClick="{{ p.open }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;flex:none;" style-hover="background:#0A5443;">Découvrir</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showFormations }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:26px 20px 8px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.02em;margin:0;">Cours à la demande</h2>
+              </div>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Accès immédiat, pas de date, à ton rythme.</span>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#6B6F6A;background:#EDEAE1;border-radius:999px;padding:6px 11px;flex:none;">{{ nFormations }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <sc-for list="{{ formations }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:22px;overflow:hidden;">
+                <div style="width:6px;flex:none;background:#C9D9D3;"></div>
+                <div style="flex:1;min-width:0;padding:15px;display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0E6B54;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                      Formation
+                    </span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#4A4E4A;border:1px solid #D8D5CC;border-radius:999px;padding:5px 10px;flex:none;">{{ f.matiere }}</span>
+                  </div>
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;line-height:1.28;letter-spacing:-.02em;">{{ f.titre }}</span>
+                  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                      {{ f.modules }}
+                    </span>
+                    <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                      {{ f.duree }}
+                    </span>
+                  </div>
+                  <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:6px 11px;">Accès immédiat, à ton rythme</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #EDEAE1;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;">{{ f.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;"> · accès 12 mois</span></span>
+                    <button onClick="{{ f.open }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#0E6B54;background:none;border:1.5px solid #0E6B54;border-radius:13px;padding:12px 18px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Voir le cours</button>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:44px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;">Rien ne correspond encore</span>
+          <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#6B6F6A;max-width:300px;">D'autres objectifs arrivent. Dis-nous lequel tu prépares, on te prévient dès qu'il ouvre.</span>
+          <button onClick="{{ reset }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;margin-top:4px;">Voir tout le catalogue</button>
+        </div>
+      </sc-if>
+
+      <div style="margin-top:26px;padding:28px 20px;background:#E6F0EC;display:flex;flex-direction:column;gap:14px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.02em;margin:0;">Ce qui vient avec chaque inscription</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Des enseignants expérimentés</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Des professeurs qui préparent l'examen depuis des années, pas des intervenants de passage.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Wave, Orange Money, mois par mois</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tu paies une mensualité, pas huit mois d'un coup.</span>
+              <div style="display:flex;gap:8px;margin-top:2px;">
+                <span style="display:flex;align-items:center;gap:7px;border:1px solid #D8D5CC;border-radius:11px;padding:8px 11px;">
+                  <span style="width:22px;height:22px;border-radius:7px;background:#1DC8F2;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#0A2A33;">W</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Wave</span>
+                </span>
+                <span style="display:flex;align-items:center;gap:7px;border:1px solid #D8D5CC;border-radius:11px;padding:8px 11px;">
+                  <span style="width:22px;height:22px;border-radius:7px;background:#FF7900;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;color:#FFFFFF;">O</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;">Orange Money</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Un proche à l'étranger peut payer pour toi</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tu partages un lien, il règle depuis son pays et reçoit le reçu. Ta place est gardée.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 2 · PAGE OBJECTIF ═════════════ -->
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour au catalogue
+        </button>
+      </div>
+
+      <div style="position:relative;padding:26px 20px 28px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 520" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="72" stroke-linecap="round" opacity=".9"><path d="M-40 640 C 60 500 150 380 230 300 S 400 110 520 -40"/></g>
+          <g fill="none" stroke="#127B62" stroke-width="2.5" opacity=".5"><path d="M-30 580 C 80 450 170 340 250 260 S 420 70 530 -60"/></g>
+          <g fill="#1C8A6F" opacity=".9"><circle cx="118" cy="392" r="5"/><circle cx="188" cy="330" r="6"/></g>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:16px;">
+          <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#F4B01F;border:1px solid rgba(244,176,31,.45);border-radius:999px;padding:6px 12px;">{{ sel.kind }}</span>
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:32px;line-height:1.07;letter-spacing:-.03em;margin:0;color:#F7F5EF;text-wrap:pretty;">{{ sel.titre }}</h1>
+          <p style="font-size:15.5px;line-height:1.55;color:#D6E7E0;margin:0;">{{ sel.promesse }}</p>
+
+          <div style="display:flex;flex-direction:column;gap:10px;background:rgba(247,245,239,.1);border:1px solid rgba(230,240,236,.25);border-radius:18px;padding:16px;">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#D6E7E0;">La classe se lance à {{ sel.seuil }} inscrits</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;line-height:1;color:#F7F5EF;">{{ sel.inscrits }}<span style="font-size:14px;color:#9FCFC0;"> / {{ sel.seuil }}</span></span>
+            </div>
+            <div style="height:10px;border-radius:999px;background:rgba(10,84,67,.55);overflow:hidden;">
+              <div style="height:100%;width:{{ sel.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);animation:fill 1.1s cubic-bezier(.22,1,.36,1);"></div>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#9FCFC0;">{{ sel.reste }} avant le départ de la promo.</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(247,245,239,.94);border-radius:13px;padding:11px 12px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;">{{ sel.duree }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(247,245,239,.94);border-radius:13px;padding:11px 12px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;">{{ sel.rythme }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(247,245,239,.94);border-radius:13px;padding:11px 12px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;">{{ sel.matiere }}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(247,245,239,.94);border-radius:13px;padding:11px 12px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;">{{ sel.niveau }}</span>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button onClick="{{ inscrire }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -12px rgba(244,176,31,.7);" style-hover="background:#D89610;">Je m'inscris</button>
+            <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:#9FCFC0;text-align:center;">Acompte remboursable avant le lancement de la classe.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:30px 20px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0E6B54;">Ton enseignant</span>
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Un professeur qui prépare cette épreuve depuis des années</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ sel.teachers }}" as="t" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:13px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:13px;">
+              <div style="width:50px;height:50px;flex:none;border-radius:999px;background:#E6F0EC;border:2px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:17px;color:#0E6B54;">{{ t.ini }}</div>
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ t.nom }}</span>
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#0E6B54;">{{ t.matiere }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;line-height:1.35;">{{ t.credit }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding:30px 20px;background:#E6F0EC;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0E6B54;">Ce que contient le programme</span>
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Tout est au même endroit, du premier module au dernier examen blanc</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:13px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Des modules clairs, à ton rythme</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Vidéos, fiches PDF et exercices corrigés, organisés chapitre par chapitre.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:13px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ sel.rythme }}, en direct</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Cours en direct, correction d'exercices et examens blancs commentés. Replay disponible.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:13px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Le chat de ta promo</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tes questions ne restent pas sans réponse : la classe et les enseignants sont là entre deux lives.</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:13px;background:#F7F5EF;border-radius:18px;padding:15px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">Ta progression, toujours visible</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Tu reprends exactement là où tu t'es arrêté, et tu vois ce qu'il reste avant l'examen.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:30px 20px;display:flex;flex-direction:column;gap:18px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0E6B54;">Le déroulé</span>
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">De la préinscription au jour de l'examen</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{ sel.steps }}" as="s" hint-placeholder-count="5">
+            <div style="display:flex;gap:14px;">
+              <div style="display:flex;flex-direction:column;align-items:center;flex:none;width:26px;">
+                <div style="width:14px;height:14px;border-radius:999px;background:{{ s.dot }};border:3px solid #F7F5EF;box-shadow:0 0 0 2px {{ s.ring }};margin-top:4px;"></div>
+                <div style="flex:1;width:2px;background:#D8D5CC;"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:20px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ s.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">{{ s.detail }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ sel.aSoeurs }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:6px 20px 30px;display:flex;flex-direction:column;gap:13px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">{{ sel.soeursTitre }}</h2>
+            <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;">Chaque classe couvre une matière. Tu peux en rejoindre plusieurs — chacune garde son propre live et sa propre promo.</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <sc-for list="{{ sel.soeurs }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:17px;padding:14px;cursor:pointer;width:100%;" style-hover="background:#E6F0EC;">
+                <span style="width:34px;height:34px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                </span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;line-height:1.3;">{{ o.titre }}</span>
+                  <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ o.prix }} / mois · {{ o.inscrits }}</span>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="padding:30px 20px;background:#F0EEE6;border-top:1px solid #E3E0D8;border-bottom:1px solid #E3E0D8;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0E6B54;">Prix &amp; paiement</span>
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Mois par mois, sans engagement sur toute la durée</h2>
+        </div>
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:flex-end;gap:8px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:36px;line-height:.95;letter-spacing:-.03em;">{{ sel.prixNu }}</span>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;color:#0E6B54;padding-bottom:4px;">FCFA / mois</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#FDF4E0;border:1px solid #EFD79A;border-radius:14px;padding:12px 14px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M3 13h18"/><path d="M12 8C10 4 6 4 6 6.5S9.5 8 12 8s6 .5 6-1.5S14 4 12 8"/></svg>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#4A3B12;line-height:1.4;">Offre de lancement — 2 premiers mois offerts</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+              <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;">Tu paies chaque mois. Tu arrêtes quand tu veux.</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+              <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;">Formation + Classe Premium, lives et replays compris.</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px;"><path d="M20 6 9 17l-5-5"/></svg>
+              <span style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;">Acompte remboursé si la classe n'atteint pas le seuil.</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;padding-top:15px;border-top:1px solid #EDEAE1;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6B6F6A;">Paiement mobile money</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #D8D5CC;border-radius:14px;padding:12px;">
+                <div style="width:28px;height:28px;flex:none;border-radius:8px;background:#1DC8F2;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#0A2A33;">W</div>
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;">Wave</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #D8D5CC;border-radius:14px;padding:12px;">
+                <div style="width:28px;height:28px;flex:none;border-radius:8px;background:#FF7900;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#FFFFFF;">O</div>
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;">Orange Money</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#0E6B54;border-radius:22px;padding:19px;display:flex;flex-direction:column;gap:11px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4B01F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;color:#F7F5EF;">Un proche peut payer pour toi</span>
+          </div>
+          <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#D6E7E0;margin:0;">Un parent, une tante ou un grand frère à l'étranger règle ta mensualité depuis un simple lien partagé. Il reçoit le reçu, tu gardes ta place dans la promo.</p>
+          <button onClick="{{ lienPaiement }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#F7F5EF;background:none;border:1px solid rgba(230,240,236,.45);border-radius:13px;padding:12px;cursor:pointer;" style-hover="background:rgba(247,245,239,.12);">Obtenir le lien de paiement</button>
+        </div>
+      </div>
+
+      <div style="padding:30px 20px;display:flex;flex-direction:column;gap:14px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Questions fréquentes</h2>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <sc-for list="{{ faq }}" as="q" hint-placeholder-count="5">
+            <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:16px;overflow:hidden;">
+              <button onClick="{{ q.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:none;border:none;padding:15px;cursor:pointer;font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;line-height:1.35;">
+                {{ q.question }}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ q.rot }};transition:transform .2s;"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+                <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.6;color:#4A4E4A;margin:0;padding:0 15px 16px;">{{ q.reponse }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="position:relative;padding:30px 20px 34px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="64" stroke-linecap="round" opacity=".9"><path d="M-40 380 C 70 290 160 210 240 160 S 400 50 520 -40"/></g>
+          <circle cx="300" cy="96" r="7" fill="#F4B01F"/>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:15px;">
+          <h2 style="font-family:Poppins,sans-serif;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.025em;margin:0;color:#F7F5EF;text-wrap:pretty;">{{ sel.ctaTitre }}</h2>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="flex:1;height:10px;border-radius:999px;background:rgba(10,84,67,.55);overflow:hidden;"><div style="height:100%;width:{{ sel.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);"></div></div>
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#F7F5EF;">{{ sel.inscrits }} / {{ sel.seuil }}</span>
+          </div>
+          <button onClick="{{ inscrire }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#D89610;">Je m'inscris</button>
+          <button onClick="{{ goHome }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#D6E7E0;background:none;border:1px solid rgba(230,240,236,.4);border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:rgba(247,245,239,.12);">Voir les autres objectifs</button>
+        </div>
+      </div>
+
+      <div style="position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(247,245,239,.97);border-top:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+        <div style="display:flex;flex-direction:column;line-height:1.25;">
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">{{ sel.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#6B6F6A;"> / mois</span></span>
+          <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0E6B54;">{{ sel.inscrits }} / {{ sel.seuil }} inscrits</span>
+        </div>
+        <button onClick="{{ inscrire }}" style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Je m'inscris</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 3 · PAGE FORMATION ═════════════ -->
+  <sc-if value="{{ isCourse }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour au catalogue
+        </button>
+      </div>
+
+      <!-- hero clair : le cours à la demande garde son registre -->
+      <div style="display:flex;background:#FBFAF6;border-bottom:1px solid #E3E0D8;">
+        <div style="width:6px;flex:none;background:#C9D9D3;"></div>
+        <div style="flex:1;min-width:0;padding:24px 20px 26px;display:flex;flex-direction:column;gap:15px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#0E6B54;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              Cours à la demande
+            </span>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#4A4E4A;border:1px solid #D8D5CC;border-radius:999px;padding:5px 10px;flex:none;">{{ course.matiere }}</span>
+          </div>
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:28px;line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:pretty;">{{ course.titre }}</h1>
+          <p style="font-size:15.5px;line-height:1.55;color:#4A4E4A;margin:0;">{{ course.intro }}</p>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              {{ course.nChap }}
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              {{ course.duree }}
+            </span>
+            <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0A5443;background:#E6F0EC;border-radius:10px;padding:8px 11px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              {{ course.niveau }}
+            </span>
+          </div>
+          <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:7px 12px;">Accès immédiat, à ton rythme</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;border-top:1px solid #EDEAE1;">
+            <div style="display:flex;flex-direction:column;line-height:1.25;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;">{{ course.prix }}</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;">Paiement unique · accès 12 mois</span>
+            </div>
+            <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px 22px;cursor:pointer;flex:none;" style-hover="background:#0A5443;">Obtenir le cours</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- programme : chapitres et ressources -->
+      <div style="padding:28px 20px 8px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Le programme du cours</h2>
+            <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">{{ course.nChap }} · {{ course.nRes }} · vidéos, fiches PDF et exercices corrigés.</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ course.chapitres }}" as="ch" hint-placeholder-count="4">
+            <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;overflow:hidden;">
+              <button onClick="{{ ch.toggle }}" style="width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:{{ ch.bg }};border:none;padding:14px 15px;cursor:pointer;">
+                <span style="width:34px;height:34px;flex:none;border-radius:11px;background:#FFFFFF;border:1px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:13px;color:#0E6B54;">{{ ch.num }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;color:#1A1D1B;line-height:1.3;">{{ ch.titre }}</span>
+                  <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ ch.nRes }} · {{ ch.duree }}</span>
+                </span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;transform:{{ ch.rot }};transition:transform .2s;"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <sc-if value="{{ ch.open }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;">
+                  <sc-for list="{{ ch.res }}" as="r" hint-placeholder-count="4">
+                    <button onClick="{{ r.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;border-top:1px solid #EDEAE1;padding:13px 15px;cursor:pointer;width:100%;" style-hover="background:#FBFAF6;">
+                      <sc-if value="{{ r.isVideo }}" hint-placeholder-val="{{ true }}">
+                        <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{ r.isPdf }}" hint-placeholder-val="{{ false }}">
+                        <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#F0EEE6;display:flex;align-items:center;justify-content:center;">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                        </span>
+                      </sc-if>
+                      <sc-if value="{{ r.isExo }}" hint-placeholder-val="{{ false }}">
+                        <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#FDF4E0;display:flex;align-items:center;justify-content:center;">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg>
+                        </span>
+                      </sc-if>
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#1A1D1B;line-height:1.35;">{{ r.titre }}</span>
+                        <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ r.type }} · {{ r.meta }}</span>
+                      </span>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- enseignant -->
+      <div style="padding:26px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0;">Qui enseigne ce cours</h2>
+        <div style="display:flex;align-items:center;gap:13px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;">
+          <div style="width:52px;height:52px;flex:none;border-radius:999px;background:#E6F0EC;border:2px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:17px;color:#0E6B54;">{{ course.prof.ini }}</div>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ course.prof.nom }}</span>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#0E6B54;">{{ course.prof.matiere }}</span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;line-height:1.35;">{{ course.prof.credit }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- passerelle vers la Classe Premium -->
+      <div style="margin:26px 20px 30px;background:#0E6B54;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4B01F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;color:#F7F5EF;">Tu préfères être accompagné ?</span>
+        </div>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#D6E7E0;margin:0;">Ce cours est inclus dans la Classe Premium « {{ course.goalTitre }} » : même contenu, plus une promo, des lives chaque semaine et un suivi jusqu'à l'examen.</p>
+        <button onClick="{{ course.openGoal }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#D89610;">Découvrir la Classe Premium</button>
+      </div>
+
+      <!-- barre collante -->
+      <div style="position:sticky;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(247,245,239,.97);border-top:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+        <div style="display:flex;flex-direction:column;line-height:1.25;">
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;">{{ course.prix }}</span>
+          <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0E6B54;">Accès 12 mois</span>
+        </div>
+        <button style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">Obtenir le cours</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 4 · RESSOURCE ═════════════ -->
+  <sc-if value="{{ isLesson }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ lesson.backToCourse }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour au cours
+        </button>
+      </div>
+
+      <div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0E6B54;">{{ lesson.chapNum }} · {{ lesson.chapTitre }}</span>
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.18;letter-spacing:-.025em;margin:0;text-wrap:pretty;">{{ lesson.titre }}</h1>
+        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:#6B6F6A;">{{ lesson.type }} · {{ lesson.meta }}</span>
+      </div>
+
+      <!-- aperçu de la ressource, verrouillé avant achat -->
+      <div style="padding:18px 20px 0;">
+        <sc-if value="{{ lesson.isVideo }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;border-radius:20px;overflow:hidden;background:#0A5443;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 420 236" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+              <g fill="none" stroke="#0E6B54" stroke-width="64" stroke-linecap="round" opacity=".85"><path d="M-40 300 C 70 230 160 170 240 130 S 400 40 520 -40"/></g>
+              <circle cx="316" cy="70" r="6" fill="#F4B01F"/>
+            </svg>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <span style="width:64px;height:64px;border-radius:999px;background:#F4B01F;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#1A1D1B" stroke="none"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+              </span>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#D6E7E0;">Aperçu — 2 premières minutes</span>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ lesson.isPdf }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #D8D5CC;border-radius:20px;background:#FFFFFF;padding:22px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:44px;height:44px;flex:none;border-radius:12px;background:#F0EEE6;display:flex;align-items:center;justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+              </span>
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ lesson.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">{{ lesson.meta }} · téléchargeable, lisible hors connexion</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div style="height:9px;border-radius:999px;background:#F0EEE6;width:88%;"></div>
+              <div style="height:9px;border-radius:999px;background:#F0EEE6;width:96%;"></div>
+              <div style="height:9px;border-radius:999px;background:#F0EEE6;width:72%;"></div>
+              <div style="height:9px;border-radius:999px;background:#EDEAE1;width:52%;"></div>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;">Première page en aperçu</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ lesson.isExo }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #EFD79A;border-radius:20px;background:#FDF4E0;padding:22px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:44px;height:44px;flex:none;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg>
+              </span>
+              <div style="display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;">{{ lesson.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#4A3B12;">{{ lesson.meta }} · correction détaillée après chaque exercice</span>
+              </div>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#4A3B12;">Premier exercice accessible en aperçu</span>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- déverrouillage -->
+      <div style="margin:18px 20px 0;background:#0E6B54;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F4B01F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;color:#F7F5EF;">La suite est dans le cours</span>
+        </div>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.55;color:#D6E7E0;margin:0;">Débloque « {{ lesson.coursTitre }} » en entier : toutes les vidéos, les fiches PDF et les exercices corrigés, pendant 12 mois.</p>
+        <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#D89610;">Obtenir le cours · {{ lesson.prix }}</button>
+      </div>
+
+      <!-- autres ressources du chapitre -->
+      <div style="padding:26px 20px 30px;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em;margin:0;">Dans ce chapitre</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <sc-for list="{{ lesson.siblings }}" as="s" hint-placeholder-count="4">
+            <button onClick="{{ s.open }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:{{ s.bg }};border:1px solid #E3E0D8;border-radius:15px;padding:12px 13px;cursor:pointer;width:100%;" style-hover="background:#E6F0EC;">
+              <sc-if value="{{ s.isVideo }}" hint-placeholder-val="{{ true }}">
+                <span style="width:30px;height:30px;flex:none;border-radius:9px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                </span>
+              </sc-if>
+              <sc-if value="{{ s.isPdf }}" hint-placeholder-val="{{ false }}">
+                <span style="width:30px;height:30px;flex:none;border-radius:9px;background:#F0EEE6;display:flex;align-items:center;justify-content:center;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+                </span>
+              </sc-if>
+              <sc-if value="{{ s.isExo }}" hint-placeholder-val="{{ false }}">
+                <span style="width:30px;height:30px;flex:none;border-radius:9px;background:#FDF4E0;display:flex;align-items:center;justify-content:center;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg>
+                </span>
+              </sc-if>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#1A1D1B;line-height:1.35;">{{ s.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ s.type }} · {{ s.meta }}</span>
+              </span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 5 · CONNEXION ═════════════ -->
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour au catalogue
+        </button>
+      </div>
+
+      <div style="padding:30px 20px 34px;display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:29px;line-height:1.12;letter-spacing:-.03em;margin:0;">Content de te revoir.</h1>
+          <p style="font-family:Inter,sans-serif;font-size:15.5px;line-height:1.55;color:#4A4E4A;margin:0;">Connecte-toi pour retrouver ta promo, tes modules et ta progression là où tu t'es arrêté.</p>
+        </div>
+
+        <div style="display:flex;background:#EFEDE5;border-radius:14px;padding:4px;gap:4px;">
+          <sc-for list="{{ auth.methods }}" as="m" hint-placeholder-count="2">
+            <button onClick="{{ m.pick }}" style="flex:1;text-align:center;background:{{ m.bg }};border:none;border-radius:11px;padding:11px;cursor:pointer;font-family:Inter,sans-serif;font-weight:{{ m.fw }};font-size:14px;color:{{ m.fg }};box-shadow:{{ m.sh }};">{{ m.label }}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ auth.byPhone }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Numéro de téléphone</span>
+            <div style="display:flex;gap:8px;">
+              <span style="width:96px;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px 10px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#4A4E4A;">+221</span>
+              <input placeholder="77 123 45 67" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ auth.byEmail }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Adresse email</span>
+            <input placeholder="ton.email@exemple.com" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+          </div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Mot de passe</span>
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:0 14px;">
+            <input type="{{ auth.pwdType }}" placeholder="Ton mot de passe" style="flex:1;min-width:0;border:none;outline:none;background:none;padding:14px 0;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;">
+            <button onClick="{{ auth.togglePwd }}" style="background:none;border:none;padding:0;cursor:pointer;display:flex;flex:none;">
+              <sc-if value="{{ auth.masked }}" hint-placeholder-val="{{ true }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </sc-if>
+              <sc-if value="{{ auth.visible }}" hint-placeholder-val="{{ false }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a18 18 0 0 1-2.2 3.1"/><path d="M6.6 6.6A18 18 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>
+              </sc-if>
+            </button>
+          </div>
+          <button style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#0E6B54;background:none;border:none;padding:4px 0 0;cursor:pointer;">Mot de passe oublié ?</button>
+        </div>
+
+        <button onClick="{{ goDone }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);" style-hover="background:#0A5443;">Se connecter</button>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="flex:1;height:1px;background:#E3E0D8;"></span>
+          <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#8A877E;">ou</span>
+          <span style="flex:1;height:1px;background:#E3E0D8;"></span>
+        </div>
+
+        <button onClick="{{ goOtp }}" style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;color:#0A5443;background:#FFFFFF;border:1.5px solid #C9D9D3;border-radius:16px;padding:16px;cursor:pointer;" style-hover="background:#E6F0EC;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          Recevoir un code par SMS
+        </button>
+
+        <div style="display:flex;gap:11px;background:#E6F0EC;border-radius:16px;padding:15px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#0A5443;margin:0;">Un souci pour te connecter ? Écris-nous sur WhatsApp, on t'aide en direct.</p>
+        </div>
+
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;color:#4A4E4A;text-align:center;margin:0;">Pas encore de compte ?
+          <button onClick="{{ goSignup }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">Créer un compte</button>
+        </p>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 6 · CODE SMS ═════════════ -->
+  <sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goLogin }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour
+        </button>
+      </div>
+      <div style="padding:30px 20px 34px;display:flex;flex-direction:column;gap:20px;">
+        <span style="width:60px;height:60px;border-radius:19px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+          <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        </span>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:27px;line-height:1.12;letter-spacing:-.03em;margin:0;">Code de vérification</h1>
+          <p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.55;color:#4A4E4A;margin:0;">On a envoyé un code à 4 chiffres au <strong style="color:#1A1D1B;">+221 77 123 45 67</strong> par SMS.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <sc-for list="{{ auth.otp }}" as="d" hint-placeholder-count="4">
+            <input value="{{ d.v }}" onChange="{{ d.set }}" inputmode="numeric" maxlength="1" style="flex:1;min-width:0;text-align:center;background:#FFFFFF;border:1.5px solid {{ d.bd }};border-radius:16px;padding:18px 0;font-family:Poppins,sans-serif;font-weight:700;font-size:26px;color:#1A1D1B;outline:none;">
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13.5px;color:#4A4E4A;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Renvoyer le code dans <strong style="color:#0E6B54;">0:42</strong>
+        </div>
+        <button onClick="{{ goDone }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;" style-hover="background:#0A5443;">Vérifier</button>
+        <div style="display:flex;gap:11px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:16px;padding:15px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;margin:0;">Tu ne reçois rien ? Écris-nous sur WhatsApp, on t'aide en direct.</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 7 · CRÉATION DE COMPTE ═════════════ -->
+  <sc-if value="{{ isSignup }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goLogin }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour à la connexion
+        </button>
+      </div>
+      <div style="padding:30px 20px 34px;display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:29px;line-height:1.12;letter-spacing:-.03em;margin:0;">Crée ton compte.</h1>
+          <p style="font-family:Inter,sans-serif;font-size:15.5px;line-height:1.55;color:#4A4E4A;margin:0;">Deux minutes, et tu peux déjà parcourir les modules. Tu choisis ton objectif juste après.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Je suis</span>
+          <div style="display:flex;gap:8px;">
+            <sc-for list="{{ auth.roles }}" as="r" hint-placeholder-count="3">
+              <button onClick="{{ r.pick }}" style="flex:1;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:{{ r.fg }};background:{{ r.bg }};border:1px solid {{ r.bd }};border-radius:13px;padding:13px 6px;cursor:pointer;">{{ r.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Prénom et nom</span>
+          <input placeholder="Aminata Diop" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Numéro WhatsApp</span>
+          <div style="display:flex;gap:8px;">
+            <span style="width:96px;flex:none;display:flex;align-items:center;justify-content:center;gap:6px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px 10px;font-family:Inter,sans-serif;font-weight:600;font-size:15px;color:#4A4E4A;">+221</span>
+            <input placeholder="77 123 45 67" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+          </div>
+          <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:#8A877E;">C'est par là qu'on t'envoie les rappels de live. Rien d'autre.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Adresse email</span>
+          <input placeholder="ton.email@exemple.com" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+          <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.45;color:#8A877E;">Pour les reçus de paiement et la récupération de ton compte.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Mot de passe</span>
+          <input type="password" placeholder="8 caractères minimum" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#4A4E4A;">Confirme ton mot de passe</span>
+          <input type="password" placeholder="Retape le même mot de passe" style="background:#FFFFFF;border:1px solid #D8D5CC;border-radius:14px;padding:14px;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;outline:none;">
+        </div>
+
+        <button onClick="{{ goOtp }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:17px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(14,107,84,.75);" style-hover="background:#0A5443;">Créer mon compte</button>
+        <p style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#8A877E;text-align:center;margin:0;">En continuant, tu acceptes les conditions d'utilisation et la politique de confidentialité de Jangu Academy.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 8 · ESPACE ÉLÈVE ═════════════ -->
+  <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+
+      <!-- salutation -->
+      <div style="position:relative;padding:24px 20px 26px;background:#0A5443;overflow:hidden;">
+        <svg viewBox="0 0 420 260" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+          <g fill="none" stroke="#0E6B54" stroke-width="64" stroke-linecap="round" opacity=".9"><path d="M-40 330 C 70 250 160 180 240 135 S 400 40 520 -40"/></g>
+          <circle cx="322" cy="70" r="6" fill="#F4B01F"/>
+        </svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:46px;height:46px;flex:none;border-radius:999px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#0E6B54;">AD</span>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;color:#F7F5EF;">Bonjour Aminata</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#9FCFC0;">Bac S2 · Promo 2027</span>
+            </div>
+          </div>
+          <div style="background:rgba(247,245,239,.1);border:1px solid rgba(230,240,236,.25);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#D6E7E0;">Ta semaine, toutes matières</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:20px;line-height:1;color:#F7F5EF;">3 lives<span style="font-size:14px;color:#9FCFC0;"> / 4</span></span>
+            </div>
+            <div style="height:10px;border-radius:999px;background:rgba(10,84,67,.55);overflow:hidden;">
+              <div style="height:100%;width:75%;border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);animation:fill 1.1s cubic-bezier(.22,1,.36,1);"></div>
+            </div>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#9FCFC0;">Il te reste le live de philo samedi. Tu tiens le rythme.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- entrée dans la classe suivie -->
+      <div style="padding:18px 20px 0;">
+        <button onClick="{{ openClasse }}" style="width:100%;text-align:left;background:#FFFFFF;border:1px solid #C9D9D3;border-radius:20px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 26px -24px rgba(26,29,27,.5);" style-hover="border-color:#0E6B54;">
+          <span style="display:flex;align-items:center;gap:11px;">
+            <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#0E6B54;display:flex;align-items:center;justify-content:center;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#0E6B54;">Ta classe · Maths</span>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;line-height:1.3;">Avoir 17 en Maths — Bac S2</span>
+            </span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+          </span>
+          <span style="display:flex;align-items:center;gap:10px;">
+            <span style="flex:1;height:7px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:49%;border-radius:999px;background:#0E6B54;"></span></span>
+            <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:13px;color:#4A4E4A;">49%</span>
+          </span>
+          <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">2 modules terminés sur 5 · voir les modules, TD et replays</span>
+        </button>
+      </div>
+
+      <!-- passage à l'espace élève complet -->
+      <div style="padding:18px 20px 0;">
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 26px -24px rgba(26,29,27,.5);">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;line-height:1.3;">Ton espace élève complet</span>
+              <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Tes 4 matières, les modules, le chat de promo et tes paiements.</span>
+            </span>
+          </div>
+          <button onClick="{{ openApp }}" style="display:flex;align-items:center;justify-content:center;gap:9px;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#0A5443;">
+            Ouvrir l'espace élève
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- prochain live -->
+      <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Ton prochain live</h2>
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:13px;box-shadow:0 12px 26px -22px rgba(26,29,27,.5);">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="width:8px;height:8px;border-radius:999px;background:#D64545;flex:none;"></span>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#D64545;">Jeudi 18 h 30 · dans 2 jours</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:17px;line-height:1.28;letter-spacing:-.02em;">Limites : correction des exercices</span>
+            <span style="font-family:Inter,sans-serif;font-size:14px;color:#4A4E4A;">M. Diallo · Mathématiques · 1 h 30</span>
+          </div>
+          <div style="display:flex;gap:9px;">
+            <button style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#0A5443;">Ajouter un rappel</button>
+            <button onClick="{{ openClasse }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:13px;padding:13px 16px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Le programme</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- reprendre -->
+      <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Reprends où tu t'es arrêtée</h2>
+        <button onClick="{{ resumeCourse }}" style="display:flex;align-items:center;gap:13px;text-align:left;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:20px;padding:15px;cursor:pointer;width:100%;" style-hover="background:#E6F0EC;">
+          <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15.5px;color:#1A1D1B;line-height:1.3;">Formes indéterminées</span>
+            <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Fonctions, limites et continuité · vidéo 24 min · vue à 40 %</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- accès rapides -->
+      <div style="padding:24px 20px 30px;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Ton espace</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button onClick="{{ goHome }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;">Le catalogue</span>
+          </button>
+          <button onClick="{{ openApp }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;">Le chat de ta promo</span>
+          </button>
+          <button onClick="{{ openApp }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;">Ton calendrier</span>
+          </button>
+          <button onClick="{{ openApp }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;cursor:pointer;" style-hover="background:#E6F0EC;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;color:#1A1D1B;">Tes paiements</span>
+          </button>
+        </div>
+        <button onClick="{{ signOut }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;margin-top:4px;" style-hover="background:#E6F0EC;">Se déconnecter</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ ÉCRAN 9 · CLASSE PREMIUM (modules) ═════════════ -->
+  <sc-if value="{{ isClasse }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .35s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ goDone }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Mon espace
+        </button>
+      </div>
+      <dc-import name="Jangu Web - Classe Premium (modules)" embarque="{{ true }}" hint-size="100%,900px"></dc-import>
+    </div>
+  </sc-if>
+
+  <!-- ═════════════ FOOTER ═════════════ -->
+  <div style="padding:26px 20px 30px;background:#0A5443;display:flex;flex-direction:column;gap:18px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="28" height="28" viewBox="0 0 120 120" fill="none"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#F7F5EF" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+      <div style="display:flex;flex-direction:column;line-height:.9;">
+        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:18px;color:#F7F5EF;letter-spacing:-.02em;">Jangu</span>
+        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:7px;letter-spacing:.38em;color:#9FCFC0;">ACADEMY</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;">
+      <button onClick="{{ goHome }}" style="text-align:left;font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;background:none;border:none;padding:0;cursor:pointer;">Classes Premium</button>
+      <button onClick="{{ goHome }}" style="text-align:left;font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;background:none;border:none;padding:0;cursor:pointer;">Cours à la demande</button>
+      <button style="text-align:left;font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;background:none;border:none;padding:0;cursor:pointer;">Devenir enseignant</button>
+      <button style="text-align:left;font-family:Inter,sans-serif;font-size:14px;color:#D6E7E0;background:none;border:none;padding:0;cursor:pointer;">Questions fréquentes</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;padding-top:16px;border-top:1px solid rgba(230,240,236,.2);">
+      <span style="display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:14px;color:#F7F5EF;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        +221 77 000 00 00 · WhatsApp
+      </span>
+      <span style="font-family:Inter,sans-serif;font-size:13px;color:#9FCFC0;">Dakar, Sénégal · bonjour@jangu.com</span>
+      <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#7FB9A8;margin-top:6px;">© 2026 Jangu Academy · Conditions · Confidentialité</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+// Une Classe Premium = UNE matière. L'examen n'est qu'un regroupement.
+const EXAMENS = [
+  { id: "bacs2", nom: "Bac S2", session: "Session 2027", niveau: "Terminale S2" },
+  { id: "bfem", nom: "BFEM", session: "Session 2027", niveau: "Troisième" },
+  { id: "sante", nom: "Concours", session: "Filière santé · session 2027", niveau: "Post-Bac" }
+];
+
+const PREMIUM = [
+  { id: "bac-maths", exam: "bacs2", matiere: "Maths", titre: "Avoir 17 en Maths — Bac S2",
+    sous: "Le coefficient qui fait basculer la moyenne, travaillé sur 8 mois.",
+    promesse: "8 mois sur la seule matière qui pèse le plus lourd au Bac S2 : un live par semaine, des exercices corrigés chaque chapitre, jusqu'au jour de l'épreuve.",
+    duree: "8 mois", rythme: "1 live / semaine", inscrits: 34, seuil: 50, prix: "7 500 FCFA", prixNu: "7 500",
+    tags: ["Bac S2", "Maths"],
+    teachers: [{ ini: "MD", nom: "M. Diallo", matiere: "Mathématiques", credit: "15 ans de Terminale S · lycée Blaise Diagne" }] },
+  { id: "bac-pc", exam: "bacs2", matiere: "Physique-Chimie", titre: "Réussir Sciences Physiques — Bac S2",
+    sous: "Mécanique, électricité et chimie reprises depuis les bases.",
+    promesse: "8 mois pour ne plus subir l'épreuve de sciences physiques : cours en direct, méthodes d'exercices et examens blancs corrigés.",
+    duree: "8 mois", rythme: "1 live / semaine", inscrits: 27, seuil: 50, prix: "7 500 FCFA", prixNu: "7 500",
+    tags: ["Bac S2", "Physique-Chimie"],
+    teachers: [{ ini: "AS", nom: "Mme Sow", matiere: "Physique-Chimie", credit: "Correctrice au Bac · 11 ans d'enseignement" }] },
+  { id: "bac-svt", exam: "bacs2", matiere: "SVT", titre: "Maîtriser les SVT — Bac S2",
+    sous: "Le programme entier, schémas et restitution organisée comprises.",
+    promesse: "8 mois pour aborder les SVT avec une méthode de restitution claire, et des schémas qui rapportent des points.",
+    duree: "8 mois", rythme: "1 live / semaine", inscrits: 41, seuil: 50, prix: "6 500 FCFA", prixNu: "6 500",
+    tags: ["Bac S2", "SVT"],
+    teachers: [{ ini: "IB", nom: "M. Bâ", matiere: "Sciences de la vie et de la Terre", credit: "Agrégé · prépare des promos S2 depuis 2014" }] },
+  { id: "bfem-maths", exam: "bfem", matiere: "Maths", titre: "Solide en Maths — BFEM",
+    sous: "Six mois pour aborder l'épreuve sans rien laisser au hasard.",
+    promesse: "6 mois encadrés en mathématiques, deux lives par semaine, et un suivi qui remarque quand tu décroches.",
+    duree: "6 mois", rythme: "2 lives / semaine", inscrits: 22, seuil: 40, prix: "5 000 FCFA", prixNu: "5 000",
+    tags: ["BFEM", "Maths"],
+    teachers: [{ ini: "FN", nom: "Mme Ndiaye", matiere: "Mathématiques", credit: "12 ans de Troisième · Pikine" }] },
+  { id: "bfem-fr", exam: "bfem", matiere: "Français", titre: "Réussir le Français — BFEM",
+    sous: "Dissertation, résumé et grammaire, méthode par méthode.",
+    promesse: "6 mois pour écrire ce que les correcteurs attendent : méthode de dissertation, résumé, et corrections commentées de tes copies.",
+    duree: "6 mois", rythme: "2 lives / semaine", inscrits: 18, seuil: 40, prix: "5 000 FCFA", prixNu: "5 000",
+    tags: ["BFEM", "Français"],
+    teachers: [{ ini: "CF", nom: "M. Fall", matiere: "Français", credit: "Jury du BFEM · 9 ans d'enseignement" }] },
+  { id: "sante-bio", exam: "sante", matiere: "Biologie", titre: "Biologie — Concours filière santé",
+    sous: "Préparation intensive, calibrée sur les épreuves réelles.",
+    promesse: "5 mois d'entraînement dense en biologie, sur le format exact des épreuves d'entrée en filière santé.",
+    duree: "5 mois", rythme: "1 live / semaine", inscrits: 12, seuil: 30, prix: "9 000 FCFA", prixNu: "9 000",
+    tags: ["Concours", "Biologie"],
+    teachers: [{ ini: "OS", nom: "Dr Sarr", matiere: "Biologie", credit: "Enseignant-chercheur · prépare au concours depuis 2016" }] }
+];
+
+const R = { video: "Vidéo", pdf: "Fiche PDF", exo: "Exercices" };
+
+const FORMATIONS = [
+  { id: "f1", titre: "Fonctions, limites et continuité", matiere: "Maths", modules: "14 modules", duree: "≈ 9 h", prix: "4 000 FCFA", tags: ["Bac S2", "Maths"], goal: "bac-maths",
+    niveau: "Terminale S2", prof: { ini: "MD", nom: "M. Diallo", matiere: "Mathématiques", credit: "15 ans de Terminale S · lycée Blaise Diagne" },
+    intro: "Le chapitre qui pèse le plus lourd à l'épreuve, repris depuis les bases jusqu'aux exercices de type Bac.",
+    chapitres: [
+      { titre: "Notion de fonction et domaine de définition", duree: "1 h 10", res: [["video","Rappels et vocabulaire","18 min"],["video","Déterminer un domaine","22 min"],["pdf","Fiche de synthèse","4 pages"],["exo","12 exercices corrigés","30 min"]] },
+      { titre: "Limites en un point et à l'infini", duree: "2 h 05", res: [["video","Lecture graphique des limites","16 min"],["video","Opérations sur les limites","27 min"],["video","Formes indéterminées","24 min"],["pdf","Tableau des limites usuelles","2 pages"],["exo","18 exercices progressifs","45 min"]] },
+      { titre: "Continuité et théorème des valeurs intermédiaires", duree: "1 h 40", res: [["video","Continuité en un point","20 min"],["video","Le TVI en pratique","25 min"],["pdf","Méthode pas à pas","3 pages"],["exo","10 exercices type Bac","40 min"]] },
+      { titre: "Dérivation et sens de variation", duree: "2 h 15", res: [["video","Dérivée : définition et calculs","28 min"],["video","Étudier les variations","23 min"],["pdf","Formulaire de dérivation","2 pages"],["exo","20 exercices corrigés","50 min"]] },
+      { titre: "Étude complète de fonction — sujets de Bac", duree: "1 h 50", res: [["video","Méthode d'une étude complète","26 min"],["video","Correction d'un sujet 2024","31 min"],["pdf","Trois sujets corrigés","9 pages"],["exo","Devoir blanc noté","1 h"]] }
+    ] },
+  { id: "f2", titre: "Chimie organique — les bases solides", matiere: "Physique-Chimie", modules: "11 modules", duree: "≈ 7 h", prix: "4 000 FCFA", tags: ["Bac S2", "Physique-Chimie"], goal: "bac-pc",
+    niveau: "Terminale S2", prof: { ini: "AS", nom: "Mme Sow", matiere: "Physique-Chimie", credit: "Correctrice au Bac · 11 ans d'enseignement" },
+    intro: "Nomenclature, familles et réactions : de quoi aborder l'épreuve sans jamais réciter à l'aveugle.",
+    chapitres: [
+      { titre: "Squelettes carbonés et nomenclature", duree: "1 h 20", res: [["video","Nommer sans se tromper","24 min"],["pdf","Règles de nomenclature","5 pages"],["exo","15 exercices corrigés","35 min"]] },
+      { titre: "Familles de composés et groupes caractéristiques", duree: "1 h 35", res: [["video","Reconnaître les familles","21 min"],["video","Alcools, aldéhydes, cétones","26 min"],["pdf","Tableau des familles","3 pages"],["exo","14 exercices","40 min"]] },
+      { titre: "Réactions : substitution, addition, élimination", duree: "2 h 10", res: [["video","Les trois grands types","29 min"],["video","Mécanismes détaillés","25 min"],["pdf","Fiche mécanismes","4 pages"],["exo","16 exercices progressifs","45 min"]] },
+      { titre: "Sujets de Bac corrigés", duree: "1 h 45", res: [["video","Correction d'un sujet complet","33 min"],["pdf","Quatre sujets corrigés","11 pages"],["exo","Devoir blanc noté","1 h"]] }
+    ] },
+  { id: "f3", titre: "L'épreuve de dissertation pas à pas", matiere: "Français", modules: "9 modules", duree: "≈ 5 h", prix: "3 000 FCFA", tags: ["BFEM", "Français"], goal: "bfem-fr",
+    niveau: "Troisième", prof: { ini: "CF", nom: "M. Fall", matiere: "Français", credit: "Jury du BFEM · 9 ans d'enseignement" },
+    intro: "De la lecture du sujet à la relecture finale : la méthode que les correcteurs attendent vraiment.",
+    chapitres: [
+      { titre: "Lire et comprendre le sujet", duree: "50 min", res: [["video","Repérer la consigne cachée","17 min"],["pdf","Grille d'analyse du sujet","2 pages"],["exo","8 sujets à décoder","25 min"]] },
+      { titre: "Construire un plan qui tient", duree: "1 h 15", res: [["video","Thèse, antithèse, et après ?","22 min"],["video","Trouver des arguments","19 min"],["pdf","Trois plans modèles","4 pages"],["exo","6 plans à rédiger","35 min"]] },
+      { titre: "Rédiger l'introduction et la conclusion", duree: "1 h", res: [["video","L'accroche en trois phrases","18 min"],["pdf","Formulations utiles","3 pages"],["exo","10 introductions corrigées","30 min"]] },
+      { titre: "Devoirs blancs corrigés", duree: "1 h 40", res: [["video","Correction commentée d'une copie","28 min"],["pdf","Deux copies notées et annotées","7 pages"],["exo","Dissertation blanche notée","1 h"]] }
+    ] }
+];
+
+const FAQ = [
+  ["Qui peut payer l'inscription ?", "L'élève, un parent, ou n'importe quel proche. Le payeur reçoit un lien et un reçu, l'élève garde son compte et sa place dans la promo."],
+  ["Et si la classe n'atteint pas le seuil ?", "La classe ne se lance pas et l'acompte est remboursé intégralement, sans démarche. On te propose alors la promo suivante."],
+  ["Ça marche en dehors de Dakar, avec une connexion moyenne ?", "Oui. La plateforme est pensée pour un Android d'entrée de gamme : lives en option audio seule, fiches PDF téléchargeables, replays disponibles quand le réseau revient."],
+  ["Comment se passent les lives ?", "Un créneau fixe par semaine, directement dans la plateforme — aucun outil externe à installer. Tu peux poser tes questions par écrit, et le replay reste accessible."],
+  ["Puis-je payer en plusieurs fois ?", "Oui, c'est le fonctionnement par défaut : une mensualité, payée par Wave ou Orange Money. Aucun engagement sur toute la durée."]
+];
+
+class Component extends DCLogic {
+  state = { screen: "home", selId: "bac", courseId: "f1", type: "Tout", tag: null, q: "", faqOpen: 0, modOpen: 0, lch: 0, lr: 0, signed: false, method: "Téléphone", pwd: true, otp: ["", "", "", ""], role: "Élève" };
+
+  go(id) {
+    if (!PREMIUM.some(p => p.id === id)) return;
+    this.setState({ screen: "detail", selId: id, faqOpen: 0 });
+    window.scrollTo(0, 0);
+  }
+
+  goCourse(id) {
+    this.setState({ screen: "course", courseId: id, modOpen: 0 });
+    window.scrollTo(0, 0);
+  }
+
+  openRes(ch, r) {
+    this.setState({ screen: "lesson", lch: ch, lr: r });
+    window.scrollTo(0, 0);
+  }
+
+  nav(s) { this.setState({ screen: s }); window.scrollTo(0, 0); }
+
+  renderVals() {
+    const q = this.state.q.trim().toLowerCase();
+    const match = it => {
+      if (this.state.tag && !it.tags.includes(this.state.tag)) return false;
+      if (!q) return true;
+      return (it.titre + " " + it.tags.join(" ") + " " + (it.matiere || "")).toLowerCase().includes(q);
+    };
+    const showP = this.state.type !== "Cours à la demande";
+    const showF = this.state.type !== "Classe Premium";
+    const premium = showP ? PREMIUM.filter(match) : [];
+    const formations = showF ? FORMATIONS.filter(match) : [];
+
+    const chip = (label, active, soft) => ({
+      label,
+      fg: active ? "#F7F5EF" : "#1A1D1B",
+      bg: active ? "#0E6B54" : (soft ? "#F0EEE6" : "#FFFFFF"),
+      bd: active ? "#0E6B54" : "#D8D5CC"
+    });
+    const typeChips = ["Tout", "Classe Premium", "Cours à la demande"].map(t => {
+      const c = chip(t, this.state.type === t, false);
+      c.pick = () => this.setState({ type: t });
+      return c;
+    });
+    const tagChips = ["Bac S2", "BFEM", "Concours", "Maths", "Physique-Chimie", "SVT", "Français", "Biologie"].map(t => {
+      const active = this.state.tag === t;
+      const c = chip(t, active, true);
+      c.pick = () => this.setState({ tag: active ? null : t });
+      return c;
+    });
+
+    const s = PREMIUM.find(p => p.id === this.state.selId) || PREMIUM[0];
+    const sExam = EXAMENS.find(e => e.id === s.exam) || EXAMENS[0];
+    const pct = Math.round((s.inscrits / s.seuil) * 100);
+    const left = s.seuil - s.inscrits;
+    const soeurs = PREMIUM.filter(p => p.exam === s.exam && p.id !== s.id).map(p => ({
+      titre: p.titre,
+      matiere: p.matiere,
+      prix: p.prix,
+      inscrits: p.inscrits + " / " + p.seuil + " inscrits",
+      open: () => this.go(p.id)
+    }));
+
+    const sel = Object.assign({}, s, {
+      kind: "Classe Premium · " + sExam.nom,
+      examNom: sExam.nom,
+      niveau: sExam.niveau,
+      soeurs,
+      aSoeurs: soeurs.length > 0,
+      soeursTitre: "Les autres matières du " + sExam.nom,
+      pct: pct + "%",
+      reste: "Plus que " + left + " places",
+      ctaTitre: "La promo part à " + s.seuil + " inscrits.",
+      steps: [
+        { titre: "Préinscription", detail: "Tu réserves ta place avec un acompte remboursable.", dot: "#0E6B54", ring: "#C9D9D3" },
+        { titre: "Lancement de la classe", detail: "Au seuil de " + s.seuil + " inscrits : cohorte formée, calendrier publié.", dot: "#0E6B54", ring: "#C9D9D3" },
+        { titre: s.duree + " de programme", detail: "Modules à ton rythme, " + s.rythme.toLowerCase() + ", chat de promo.", dot: "#F4B01F", ring: "#EFDCB0" },
+        { titre: "Examens blancs", detail: "Trois épreuves en conditions réelles, corrigées en direct.", dot: "#F4B01F", ring: "#EFDCB0" },
+        { titre: "Jour de l'examen", detail: "Tu y vas préparé, avec ta promo derrière toi.", dot: "#F4B01F", ring: "#EFDCB0" }
+      ]
+    });
+
+    const n = x => x.length + (x.length > 1 ? " programmes" : " programme");
+    const deco = p => {
+      const pc = Math.round((p.inscrits / p.seuil) * 100);
+      return Object.assign({}, p, {
+        pct: pc + "%",
+        fill: pc >= 100 ? "#0E6B54" : pc >= 50 ? "linear-gradient(90deg,#F4B01F,#FFC94A)" : "#0E6B54",
+        reste: pc >= 100 ? "Classe lancée" : "Plus que " + (p.seuil - p.inscrits) + " places",
+        open: () => this.go(p.id)
+      });
+    };
+
+    // Regroupement par examen : l'examen est un en-tête, ses matières sont les cartes.
+    const groupes = EXAMENS.map(e => {
+      const cls = premium.filter(p => p.exam === e.id);
+      return {
+        nom: e.nom,
+        session: e.session,
+        compte: cls.length + (cls.length > 1 ? " matières" : " matière"),
+        vide: cls.length === 0,
+        cartes: cls.map(deco)
+      };
+    }).filter(g => !g.vide);
+
+    const c = FORMATIONS.find(f => f.id === this.state.courseId) || FORMATIONS[0];
+    const goalOf = PREMIUM.find(p => p.id === c.goal) || PREMIUM[0];
+    const nRes = c.chapitres.reduce((a, ch) => a + ch.res.length, 0);
+    const icon = { video: "video", pdf: "pdf", exo: "exo" };
+    const course = Object.assign({}, c, {
+      nChap: c.chapitres.length + " chapitres",
+      nRes: nRes + " ressources",
+      goalTitre: goalOf.titre,
+      openGoal: () => this.go(c.goal),
+      chapitres: c.chapitres.map((ch, i) => ({
+        titre: ch.titre,
+        duree: ch.duree,
+        num: (i + 1 < 10 ? "0" : "") + (i + 1),
+        nRes: ch.res.length + " ressources",
+        open: this.state.modOpen === i,
+        rot: this.state.modOpen === i ? "rotate(180deg)" : "rotate(0deg)",
+        bg: this.state.modOpen === i ? "#E6F0EC" : "#FBFAF6",
+        toggle: () => this.setState(st => ({ modOpen: st.modOpen === i ? -1 : i })),
+        res: ch.res.map((r, j) => ({
+          kind: icon[r[0]],
+          isVideo: r[0] === "video",
+          isPdf: r[0] === "pdf",
+          isExo: r[0] === "exo",
+          type: R[r[0]],
+          titre: r[1],
+          meta: r[2],
+          open: () => this.openRes(i, j)
+        }))
+      }))
+    });
+
+    const lch = c.chapitres[Math.min(this.state.lch, c.chapitres.length - 1)];
+    const lr = lch.res[Math.min(this.state.lr, lch.res.length - 1)];
+    const lesson = {
+      chapTitre: lch.titre,
+      chapNum: "Chapitre " + (Math.min(this.state.lch, c.chapitres.length - 1) + 1),
+      titre: lr[1],
+      type: R[lr[0]],
+      meta: lr[2],
+      isVideo: lr[0] === "video",
+      isPdf: lr[0] === "pdf",
+      isExo: lr[0] === "exo",
+      coursTitre: c.titre,
+      prix: c.prix,
+      backToCourse: () => { this.setState({ screen: "course" }); window.scrollTo(0, 0); },
+      siblings: lch.res.map((r, j) => ({
+        titre: r[1],
+        type: R[r[0]],
+        meta: r[2],
+        isVideo: r[0] === "video",
+        isPdf: r[0] === "pdf",
+        isExo: r[0] === "exo",
+        current: j === Math.min(this.state.lr, lch.res.length - 1),
+        bg: j === Math.min(this.state.lr, lch.res.length - 1) ? "#E6F0EC" : "#FFFFFF",
+        open: () => this.openRes(Math.min(this.state.lch, c.chapitres.length - 1), j)
+      }))
+    };
+
+    return {
+      isHome: this.state.screen === "home",
+      isDetail: this.state.screen === "detail",
+      isCourse: this.state.screen === "course",
+      isLesson: this.state.screen === "lesson",
+      isLogin: this.state.screen === "login",
+      isOtp: this.state.screen === "otp",
+      isSignup: this.state.screen === "signup",
+      isDone: this.state.screen === "done",
+      goLogin: () => this.nav("login"),
+      goSignup: () => this.nav("signup"),
+      goOtp: () => this.nav("otp"),
+      goDone: () => { this.setState({ signed: true }); this.nav("done"); },
+      signOut: () => { this.setState({ signed: false }); this.nav("home"); },
+      // Continuité : le site public passe la main à l'espace élève.
+      openApp: () => { window.location.href = encodeURI("Jangu App - Espace élève (5 onglets).dc.html"); },
+      // Continuité : la vue classe est montée dans le prototype même.
+      openClasse: () => this.nav("classe"),
+      isClasse: this.state.screen === "classe",
+      course, lesson,
+      resumeCourse: () => { this.setState({ courseId: "f1", modOpen: 1 }); this.openRes(1, 2); },
+      signedIn: this.state.signed,
+      signedOut: !this.state.signed,
+      auth: {
+        byPhone: this.state.method === "Téléphone",
+        byEmail: this.state.method === "Email",
+        methods: ["Téléphone", "Email"].map(m => {
+          const on = this.state.method === m;
+          return {
+            label: m, on,
+            bg: on ? "#FFFFFF" : "transparent",
+            fw: on ? "600" : "500",
+            fg: on ? "#1A1D1B" : "#8A877E",
+            sh: on ? "0 4px 10px -6px rgba(26,29,27,.4)" : "none",
+            pick: () => this.setState({ method: m })
+          };
+        }),
+        masked: this.state.pwd,
+        visible: !this.state.pwd,
+        togglePwd: () => this.setState(s => ({ pwd: !s.pwd })),
+        pwdType: this.state.pwd ? "password" : "text",
+        roles: ["Élève", "Parent", "Enseignant"].map(r => {
+          const on = this.state.role === r;
+          return {
+            label: r, on,
+            bg: on ? "#0E6B54" : "#FFFFFF",
+            fg: on ? "#F7F5EF" : "#1A1D1B",
+            bd: on ? "#0E6B54" : "#D8D5CC",
+            pick: () => this.setState({ role: r })
+          };
+        }),
+        otp: this.state.otp.map((v, i) => ({
+          v,
+          bd: v ? "#0E6B54" : "#D8D5CC",
+          set: e => {
+            const d = e.target.value.replace(/\D/g, "").slice(-1);
+            this.setState(s => {
+              const n = s.otp.slice();
+              n[i] = d;
+              return { otp: n };
+            });
+          }
+        })),
+        full: this.state.otp.every(d => d !== "")
+      },
+      goHome: () => { this.setState({ screen: "home" }); window.scrollTo(0, 0); },
+      scrollToCatalogue: () => {
+        const el = document.getElementById("catalogue");
+        if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" });
+      },
+      q: this.state.q,
+      onSearch: e => this.setState({ q: e.target.value }),
+      reset: () => this.setState({ type: "Tout", tag: null, q: "" }),
+      typeChips, tagChips,
+      groupes,
+      formations: formations.map(f => Object.assign({}, f, {
+        modules: f.chapitres.length + " chapitres",
+        open: () => this.goCourse(f.id)
+      })),
+      nPremium: n(premium),
+      nFormations: n(formations),
+      showPremium: premium.length > 0,
+      showFormations: formations.length > 0,
+      empty: premium.length === 0 && formations.length === 0,
+      sel,
+      // Continuité : le tunnel d'inscription et de paiement vit dans son propre écran.
+      inscrire: () => window.location.assign("./Jangu Web - Tunnel de paiement.dc.html?flux=inscription&classe=" + s.id),
+      lienPaiement: () => window.location.assign("./Jangu Web - Tunnel de paiement.dc.html?flux=lien&classe=" + s.id),
+      faq: FAQ.map((it, i) => ({
+        question: it[0], reponse: it[1],
+        open: this.state.faqOpen === i,
+        rot: this.state.faqOpen === i ? "rotate(180deg)" : "rotate(0deg)",
+        toggle: () => this.setState(st => ({ faqOpen: st.faqOpen === i ? -1 : i }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

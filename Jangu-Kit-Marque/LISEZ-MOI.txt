@@ -1,0 +1,91 @@
+JANGU ACADEMY — KIT DE MARQUE
+=============================
+Version septembre 2026 · à partager avec l'équipe et les prestataires
+Site : jangu.com
+
+
+CE QUE CONTIENT CE DOSSIER
+--------------------------
+
+01-logo/svg/          Les fichiers de référence. Vectoriels : à utiliser
+                      partout où c'est possible (impression, web, Figma,
+                      Canva). Se redimensionnent sans perte.
+
+  jangu-horizontal.svg          Version principale. Symbole + « Jangu » +
+                                « ACADEMY ». C'est celle à utiliser par défaut.
+  jangu-horizontal-blanc.svg    La même, tout en blanc, pour les fonds verts,
+                                les photos sombres et les bannières.
+  jangu-empile.svg              Version empilée (symbole au-dessus du nom).
+                                Pour les formats carrés ou étroits.
+  jangu-symbole.svg             Le « J » ascendant seul, en vert.
+  jangu-symbole-blanc.svg       Le symbole seul en blanc.
+  jangu-symbole-charbon.svg     Le symbole seul en charbon (#1A1D1B), pour
+                                les documents en noir et blanc.
+  jangu-app-icon.svg            Icône d'application : symbole blanc dans une
+                                tuile arrondie verte.
+
+01-logo/png/          Exports bitmap, fond transparent. Pour les outils qui
+                      n'acceptent pas le SVG (WhatsApp, PowerPoint, réseaux).
+                      Le nombre dans le nom = largeur en pixels.
+                      Prendre 2048 pour l'impression, 1024 pour l'écran,
+                      512 pour un avatar.
+
+02-bannieres-reseaux/ Bannières prêtes à publier, aux dimensions natives
+                      exactes de chaque plateforme.
+
+  jangu-youtube-2560x1440.png    Bannière de chaîne YouTube.
+  jangu-facebook-1640x624.png    Couverture de page Facebook.
+  jangu-instagram-1080x1350.png  Post d'annonce Instagram (format 4:5).
+  jangu-tiktok-1080x1920.png     Couverture verticale TikTok / Reels (9:16).
+
+CHARTE-GRAPHIQUE-JANGU.txt   Couleurs, typographies et règles d'usage,
+                             en texte copiable.
+
+
+IMPORTANT — LES PHOTOS
+----------------------
+Les bannières sont exportées SANS photo : les zones d'image sont pour
+l'instant vides. Il faut y placer de vraies photos d'élèves sénégalais du
+secondaire, en lumière chaude et naturelle. Jamais de banque d'images
+occidentale générique.
+
+Dès que les photos sont disponibles, on les intègre dans la maquette source
+et on ré-exporte les quatre bannières.
+
+
+RÈGLES À NE PAS ENFREINDRE
+--------------------------
+1. Ne jamais déformer le logo : redimensionner en gardant les proportions.
+2. Ne jamais recolorer le logo. Trois versions existent (couleur, blanc,
+   charbon) — utiliser celle qui convient au fond.
+3. Laisser de l'air autour du logo : au minimum la hauteur du point doré
+   sur les quatre côtés.
+4. Taille minimale du logo horizontal : 24 px de haut à l'écran, 8 mm à
+   l'impression.
+5. L'or safran (#F4B01F) ne porte jamais de texte fin. Il sert de pastille
+   d'appel à l'action, de sommet du logo, et de ponctuation. Rien d'autre.
+6. Un seul appel à l'action sur toutes les communications de pré-lancement :
+   rejoindre la liste d'attente. Une seule adresse : jangu.com.
+
+
+COULEURS EN RACCOURCI
+---------------------
+Vert Jangu        #0E6B54    couleur principale
+Vert profond      #0A5443    fonds de bannière, aplats
+Vert voile        #E6F0EC    fonds légers, états actifs
+Or safran         #F4B01F    accent, rare
+Or brûlé          #D89610    survol de l'accent
+Charbon           #1A1D1B    texte
+Blanc cassé chaud #F7F5EF    fond des pages
+Gris sable        #D8D5CC    bordures
+Erreur            #D64545    messages d'erreur
+
+Équilibre visé : 60 % de neutres, 30 % de vert, 10 % d'or.
+
+
+TYPOGRAPHIES
+------------
+Titres : Poppins, graisses 600 et 700.
+Texte  : Inter, graisses 400, 500 et 600.
+Les deux sont gratuites sur Google Fonts et gèrent tous les accents
+français. Jamais de texte sous 14 px sur mobile.

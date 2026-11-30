@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#F7F5EF;}
+  *{box-sizing:border-box;}
+  a{color:#0E6B54;text-decoration:none;} a:hover{color:#0A5443;}
+  @keyframes fill{from{width:0;}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px);}}
+</style>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A5443"/><path d="M28 72 C25 84 44 86 45 68 C45.6 59 48 51 53 45" stroke="#F7F5EF" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="74" cy="26" r="9" fill="#F4B01F"/></svg></template>
+
+<div style="font-family:Inter,sans-serif;color:#1A1D1B;width:100%;max-width:520px;margin:0 auto;background:#F7F5EF;min-height:100vh;box-shadow:0 0 0 1px #E3E0D8;display:flex;flex-direction:column;">
+
+  <!-- ══ EN-TÊTE ══ -->
+  <div style="position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:rgba(247,245,239,.96);border-bottom:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <svg width="25" height="25" viewBox="0 0 120 120" fill="none" style="flex:none;"><path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round"/><circle cx="88" cy="21" r="10" fill="#F4B01F"/></svg>
+      <span style="display:flex;flex-direction:column;line-height:.9;">
+        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em;">Jangu</span>
+        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:6px;letter-spacing:.38em;color:#0E6B54;">ACADEMY</span>
+      </span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button onClick="{{ goCatalogue }}" style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:600;font-size:13px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:999px;padding:8px 12px;cursor:pointer;" style-hover="background:#E6F0EC;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+        Ajouter
+      </button>
+      <button style="position:relative;width:38px;height:38px;flex:none;border-radius:999px;background:#FFFFFF;border:1px solid #E3E0D8;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#E6F0EC;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/></svg>
+        <span style="position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:999px;background:#D64545;border:2px solid #FFFFFF;"></span>
+      </button>
+      <button onClick="{{ goProfil }}" style="width:38px;height:38px;flex:none;border-radius:999px;background:#0E6B54;border:2px solid {{ avatarBd }};display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:13px;color:#F7F5EF;cursor:pointer;padding:0;" style-hover="background:#0A5443;">AD</button>
+    </div>
+  </div>
+
+  <div style="flex:1;min-height:0;">
+
+  <!-- ═══════════════ ONGLET 1 · ACCUEIL ═══════════════ -->
+  <sc-if value="{{ tabAccueil }}" hint-placeholder-val="{{ true }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+
+      <sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:44px 22px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;">
+          <span style="width:66px;height:66px;border-radius:21px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          </span>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">Bienvenue Aminata.</h1>
+            <p style="font-family:Inter,sans-serif;font-size:15.5px;line-height:1.55;color:#4A4E4A;margin:0;max-width:330px;">Tu n'as encore rejoint aucune classe. Choisis les matières que tu veux travailler — une classe par matière, tu en prends autant que nécessaire.</p>
+          </div>
+          <button onClick="{{ goCatalogue }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:16px 26px;cursor:pointer;" style-hover="background:#0A5443;">Ouvrir le catalogue</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ plein }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <!-- reprendre -->
+          <div style="position:relative;padding:22px 20px 24px;background:#0A5443;overflow:hidden;">
+            <svg viewBox="0 0 420 280" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+              <g fill="none" stroke="#0E6B54" stroke-width="66" stroke-linecap="round" opacity=".9"><path d="M-40 350 C 70 265 160 190 240 142 S 400 42 520 -42"/></g>
+              <circle cx="326" cy="72" r="6" fill="#F4B01F"/>
+            </svg>
+            <div style="position:relative;display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#9FCFC0;">Reprends là où tu t'es arrêtée</span>
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.02em;color:#F7F5EF;">{{ reprise.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#D6E7E0;">{{ reprise.contexte }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="flex:1;height:8px;border-radius:999px;background:rgba(10,84,67,.6);overflow:hidden;"><div style="height:100%;width:{{ reprise.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);animation:fill 1s cubic-bezier(.22,1,.36,1);"></div></div>
+                <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#F7F5EF;">{{ reprise.pct }}</span>
+              </div>
+              <button style="display:flex;align-items:center;justify-content:center;gap:9px;font-family:Poppins,sans-serif;font-weight:700;font-size:16.5px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(244,176,31,.7);" style-hover="background:#D89610;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#1A1D1B" stroke="none"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+                Reprendre
+              </button>
+            </div>
+          </div>
+
+          <!-- prochains lives -->
+          <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Tes prochains lives</h2>
+              <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0E6B54;background:#E6F0EC;border-radius:999px;padding:5px 10px;">Toutes matières</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <sc-for list="{{ lives }}" as="l" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid {{ l.bd }};border-radius:18px;padding:14px;">
+                  <span style="width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:16px;color:#0E6B54;line-height:1;">{{ l.jour }}</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#8A877E;">{{ l.heure }}</span>
+                  </span>
+                  <span style="width:1px;height:38px;background:#EDEAE1;flex:none;"></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ l.titre }}</span>
+                    <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ l.matiere }} · {{ l.prof }}</span>
+                  </span>
+                  <sc-if value="{{ l.imminent }}" hint-placeholder-val="{{ false }}">
+                    <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:13.5px;color:#F7F5EF;background:#D64545;border:none;border-radius:12px;padding:11px 15px;cursor:pointer;flex:none;">Rejoindre</button>
+                  </sc-if>
+                  <sc-if value="{{ l.plusTard }}" hint-placeholder-val="{{ true }}">
+                    <button style="width:40px;height:40px;flex:none;border-radius:12px;background:none;border:1px solid #C9D9D3;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#E6F0EC;">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/></svg>
+                    </button>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- statut par classe -->
+          <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Tes abonnements</h2>
+              <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Un statut par classe — chaque matière a sa propre échéance.</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <sc-for list="{{ statuts }}" as="s" hint-placeholder-count="4">
+                <div style="background:#FFFFFF;border:1px solid {{ s.bd }};border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;align-items:center;gap:11px;">
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                      <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ s.matiere }}</span>
+                      <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ s.examen }} · {{ s.prix }} / mois</span>
+                    </span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:{{ s.fg }};background:{{ s.bg }};border-radius:999px;padding:6px 11px;flex:none;">{{ s.label }}</span>
+                  </div>
+                  <sc-if value="{{ s.relance }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;gap:10px;padding-top:11px;border-top:1px solid #EDEAE1;">
+                      <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#4A4E4A;margin:0;">{{ s.message }}</p>
+                      <button style="display:flex;align-items:center;justify-content:center;gap:9px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0A5443;background:#E6F0EC;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#D8E8E1;">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.7"/></svg>
+                        Envoyer le lien à mon tuteur
+                      </button>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- rappel léger de prochaine échéance -->
+          <sc-if value="{{ aProchaine }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:20px 20px 0;">
+              <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+                  </span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#6B6F6A;">Prochaine échéance</span>
+                    <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ prochaine.matiere }} · {{ prochaine.montant }}</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ prochaine.motif }} · {{ prochaine.date }}</span>
+                  </span>
+                </div>
+                <div style="display:flex;gap:9px;">
+                  <button style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#0A5443;">Régler</button>
+                  <button style="flex:1;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">Envoyer le lien</button>
+                </div>
+                <button onClick="{{ goProfil }}" style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">Voir tous mes paiements</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- travaux à rendre · bientôt -->
+          <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+            <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Travaux à rendre</h2>
+            <div style="border:1px dashed #C9D9D3;border-radius:18px;background:#FBFAF6;padding:18px;display:flex;flex-direction:column;gap:11px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#EFEDE5;display:flex;align-items:center;justify-content:center;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A877E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 8h8"/><path d="M13 18h8"/></svg>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;gap:2px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;">Bientôt disponible</span>
+                  <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">Rendre tes devoirs depuis l'app</span>
+                </span>
+              </div>
+              <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#4A4E4A;margin:0;">En attendant, tes enseignants donnent les travaux pendant le live et les corrigent au live suivant. Tu les retrouves dans le module de la classe.</p>
+            </div>
+          </div>
+
+          <!-- cours à la demande -->
+          <div style="padding:24px 20px 26px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Tes cours à la demande</h2>
+              <button onClick="{{ goCours }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">Tout voir</button>
+            </div>
+            <sc-for list="{{ coursCourts }}" as="c" hint-placeholder-count="2">
+              <button onClick="{{ c.ouvrir }}" style="display:flex;align-items:center;gap:12px;text-align:left;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:18px;padding:14px;cursor:pointer;width:100%;" style-hover="background:#E6F0EC;">
+                <span style="width:36px;height:36px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                </span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;line-height:1.3;">{{ c.titre }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;">
+                    <span style="flex:1;height:6px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:{{ c.pct }};border-radius:999px;background:#0E6B54;"></span></span>
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;color:#6B6F6A;">{{ c.pct }}</span>
+                  </span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════════ ONGLET 2 · CLASSES PREMIUM ═══════════════ -->
+  <sc-if value="{{ tabClasses }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+
+      <!-- listing -->
+      <sc-if value="{{ listeClasses }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">Tes Classes Premium</h1>
+            <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#4A4E4A;margin:0;">{{ nClasses }} · une classe par matière, chacune avec sa promo et son live.</p>
+          </div>
+          <sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px dashed #C9D9D3;border-radius:20px;background:#FBFAF6;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;">Aucune classe pour l'instant</span>
+              <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;max-width:300px;">Choisis une matière dans le catalogue : tu rejoins la promo, et les lives apparaissent ici.</span>
+              <button onClick="{{ goCatalogue }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;">Voir le catalogue</button>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <sc-for list="{{ classes }}" as="c" hint-placeholder-count="4">
+              <button onClick="{{ c.open }}" style="text-align:left;background:#FFFFFF;border:1px solid {{ c.bd }};border-radius:20px;padding:0;overflow:hidden;cursor:pointer;width:100%;box-shadow:0 12px 26px -24px rgba(26,29,27,.5);">
+                <span style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:{{ c.tete }};">
+                  <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#D6E7E0;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                    {{ c.matiere }} · {{ c.examen }}
+                  </span>
+                  <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ c.fg }};background:{{ c.bg }};border-radius:999px;padding:5px 10px;flex:none;">{{ c.label }}</span>
+                </span>
+                <span style="display:flex;flex-direction:column;gap:12px;padding:15px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;line-height:1.28;letter-spacing:-.02em;">{{ c.titre }}</span>
+                  <sc-if value="{{ c.lancee }}" hint-placeholder-val="{{ true }}">
+                    <span style="display:flex;flex-direction:column;gap:7px;">
+                      <span style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ c.jalon }}</span>
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;">{{ c.pct }}</span>
+                      </span>
+                      <span style="display:block;height:8px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:{{ c.pct }};border-radius:999px;background:#0E6B54;animation:fill 1s cubic-bezier(.22,1,.36,1);"></span></span>
+                    </span>
+                  </sc-if>
+                  <sc-if value="{{ c.attente }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:flex;flex-direction:column;gap:7px;">
+                      <span style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                        <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">Ta classe démarre bientôt</span>
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;">{{ c.inscrits }}<span style="font-size:12px;color:#8A877E;"> / {{ c.seuil }}</span></span>
+                      </span>
+                      <span style="display:block;height:8px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><span style="display:block;height:100%;width:{{ c.pctSeuil }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);"></span></span>
+                    </span>
+                  </sc-if>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- intérieur d'une classe -->
+      <sc-if value="{{ dansClasse }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+            <button onClick="{{ backToClasses }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+              Toutes tes classes
+            </button>
+          </div>
+
+          <div style="position:relative;padding:22px 20px 24px;background:#0A5443;overflow:hidden;">
+            <svg viewBox="0 0 420 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
+              <g fill="none" stroke="#0E6B54" stroke-width="66" stroke-linecap="round" opacity=".9"><path d="M-40 370 C 70 285 160 205 240 155 S 400 45 520 -40"/></g>
+              <circle cx="330" cy="76" r="6" fill="#F4B01F"/>
+            </svg>
+            <div style="position:relative;display:flex;flex-direction:column;gap:13px;">
+              <span style="align-self:flex-start;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#9FCFC0;">{{ cls.matiere }} · {{ cls.examen }}</span>
+              <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;color:#F7F5EF;">{{ cls.titre }}</h1>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#D6E7E0;">{{ cls.prof }} · {{ cls.rythme }}</span>
+
+              <sc-if value="{{ cls.lancee }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:9px;background:rgba(247,245,239,.1);border:1px solid rgba(230,240,236,.25);border-radius:16px;padding:14px;">
+                  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                    <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#D6E7E0;">{{ cls.jalon }}</span>
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:18px;line-height:1;color:#F7F5EF;">{{ cls.pct }}</span>
+                  </div>
+                  <div style="height:9px;border-radius:999px;background:rgba(10,84,67,.55);overflow:hidden;"><div style="height:100%;width:{{ cls.pct }};border-radius:999px;background:linear-gradient(90deg,#F4B01F,#FFC94A);"></div></div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+
+          <!-- classe non lancée -->
+          <sc-if value="{{ cls.attente }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:24px 20px 26px;display:flex;flex-direction:column;gap:14px;">
+              <div style="background:#FDF4E0;border:1px solid #EFD79A;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;align-items:center;gap:11px;">
+                  <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <span style="flex:1;display:flex;flex-direction:column;gap:2px;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Ta classe démarre bientôt</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A3B12;">{{ cls.inscrits }} / {{ cls.seuil }} inscrits · plus que {{ cls.reste }} places</span>
+                  </span>
+                </div>
+                <div style="height:9px;border-radius:999px;background:#F0E3C0;overflow:hidden;"><div style="height:100%;width:{{ cls.pctSeuil }};border-radius:999px;background:#F4B01F;animation:fill 1s cubic-bezier(.22,1,.36,1);"></div></div>
+                <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#4A3B12;margin:0;">Le calendrier des lives sera publié dès le lancement. Ta place et ton acompte sont gardés — l'acompte est remboursé si le seuil n'est pas atteint.</p>
+              </div>
+              <button style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:16px;padding:16px;cursor:pointer;" style-hover="background:#0A5443;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Chat de pré-lancement
+              </button>
+              <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#6B6F6A;margin:0;text-align:center;">Fais connaissance avec ta future promo en attendant le départ.</p>
+            </div>
+          </sc-if>
+
+          <!-- modules -->
+          <sc-if value="{{ cls.lancee }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="display:flex;gap:9px;padding:18px 20px 0;">
+                <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#0A5443;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F7F5EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  Chat de classe
+                </button>
+                <button style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#0E6B54;background:#FFFFFF;border:1.5px solid #C9D9D3;border-radius:14px;padding:13px;cursor:pointer;" style-hover="background:#E6F0EC;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3 11h18"/></svg>
+                  Calendrier
+                </button>
+              </div>
+
+              <dc-import name="Jangu Web - Classe Premium (modules)" embarque="{{ true }}" sans-entete="{{ true }}" matiere="{{ cls.matiere }}" acces="{{ cls.acces }}" prix="{{ cls.prix }}" motif="{{ cls.motif }}" hint-size="100%,760px"></dc-import>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════════ ONGLET 3 · MES COURS ═══════════════ -->
+  <sc-if value="{{ tabCours }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">Tes cours à la demande</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#4A4E4A;margin:0;">Pas de promo, pas de live : du contenu autonome, à ton rythme.</p>
+      </div>
+
+      <sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px dashed #C9D9D3;border-radius:20px;background:#FBFAF6;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;">
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;">Tu n'as pas encore de cours</span>
+          <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;max-width:300px;">Explore le catalogue : un chapitre difficile, un cours acheté une fois, accessible 12 mois.</span>
+          <button onClick="{{ goCatalogue }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 20px;cursor:pointer;">Voir le catalogue</button>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <sc-for list="{{ mesCours }}" as="c" hint-placeholder-count="3">
+          <div style="display:flex;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:20px;overflow:hidden;">
+            <div style="width:6px;flex:none;background:{{ c.rail }};"></div>
+            <div style="flex:1;min-width:0;padding:15px;display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <span style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#0E6B54;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+                  {{ c.matiere }}
+                </span>
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ c.fg }};background:{{ c.bg }};border-radius:999px;padding:5px 10px;flex:none;">{{ c.label }}</span>
+              </div>
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;line-height:1.28;letter-spacing:-.02em;">{{ c.titre }}</span>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                  <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#4A4E4A;">{{ c.reste }}</span>
+                  <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;">{{ c.pct }}</span>
+                </div>
+                <div style="height:8px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:{{ c.pct }};border-radius:999px;background:{{ c.fill }};animation:fill 1s cubic-bezier(.22,1,.36,1);"></div></div>
+              </div>
+              <sc-if value="{{ c.fini }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;gap:9px;">
+                  <button onClick="{{ c.ouvrir }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#D89610;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A1D1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m9 15-1 7 4-2 4 2-1-7"/></svg>
+                    Mon certificat
+                  </button>
+                  <button onClick="{{ c.ouvrir }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:13px;padding:13px 16px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Revoir</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ c.enCours }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ c.ouvrir }}" style="display:flex;align-items:center;justify-content:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px;cursor:pointer;" style-hover="background:#0A5443;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#F7F5EF" stroke="none"><path d="M8 5.5 19 12 8 18.5Z"/></svg>
+                  Reprendre
+                </button>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════════ ONGLET 4 · CATALOGUE ═══════════════ -->
+  <sc-if value="{{ tabCatalogue }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+      <div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:13px;">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">Ajouter une matière</h1>
+          <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#4A4E4A;margin:0;">Une classe par matière. Tu peux en cumuler autant que tu veux.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #D8D5CC;border-radius:15px;padding:13px 14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input value="{{ q }}" onChange="{{ onSearch }}" placeholder="Chercher une matière, un examen…" style="flex:1;min-width:0;border:none;outline:none;background:none;font-family:Inter,sans-serif;font-size:15px;color:#1A1D1B;">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+            <button onClick="{{ c.pick }}" style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:{{ c.fg }};background:{{ c.bg }};border:1px solid {{ c.bd }};border-radius:999px;padding:9px 14px;cursor:pointer;">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ catVide }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;">Rien ne correspond encore</span>
+          <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#6B6F6A;max-width:290px;">D'autres matières ouvrent à chaque session.</span>
+          <button onClick="{{ resetCat }}" style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:12px 18px;cursor:pointer;">Tout afficher</button>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{ groupes }}" as="g" hint-placeholder-count="2">
+        <div style="padding:22px 20px 0;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:32px;height:32px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;">{{ g.nom }}</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;">{{ g.session }} · {{ g.compte }}</span>
+            </span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <sc-for list="{{ g.cartes }}" as="p" hint-placeholder-count="3">
+              <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:20px;overflow:hidden;box-shadow:0 12px 26px -24px rgba(26,29,27,.5);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#0E6B54;">
+                  <span style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#D6E7E0;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9FCFC0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+                    Classe Premium · {{ p.matiere }}
+                  </span>
+                  <sc-if value="{{ p.libre }}" hint-placeholder-val="{{ true }}">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:11.5px;color:#1A1D1B;background:#F4B01F;border-radius:999px;padding:5px 10px;flex:none;">2 mois offerts</span>
+                  </sc-if>
+                  <sc-if value="{{ p.inscrit }}" hint-placeholder-val="{{ false }}">
+                    <span style="display:flex;align-items:center;gap:5px;font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:5px 10px;flex:none;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0A5443" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                      Déjà inscrite
+                    </span>
+                  </sc-if>
+                </div>
+                <div style="padding:15px;display:flex;flex-direction:column;gap:12px;">
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16.5px;line-height:1.28;letter-spacing:-.02em;">{{ p.titre }}</span>
+                  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                    <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:9px;padding:7px 10px;">{{ p.duree }}</span>
+                    <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#0A5443;background:#E6F0EC;border-radius:9px;padding:7px 10px;">{{ p.rythme }}</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;">
+                      <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#4A4E4A;">{{ p.reste }}</span>
+                      <sc-if value="{{ p.compteur }}" hint-placeholder-val="{{ true }}">
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;flex:none;">{{ p.inscrits }}<span style="font-size:12px;color:#8A877E;"> / {{ p.seuil }}</span></span>
+                      </sc-if>
+                    </div>
+                    <sc-if value="{{ p.compteur }}" hint-placeholder-val="{{ true }}">
+                      <div style="height:7px;border-radius:999px;background:#EDEAE1;overflow:hidden;"><div style="height:100%;width:{{ p.pct }};border-radius:999px;background:{{ p.fill }};"></div></div>
+                    </sc-if>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid #EDEAE1;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;">{{ p.prix }}<span style="font-family:Inter,sans-serif;font-weight:500;font-size:12px;color:#6B6F6A;"> / mois</span></span>
+                    <sc-if value="{{ p.libre }}" hint-placeholder-val="{{ true }}">
+                      <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:13px;padding:13px 18px;cursor:pointer;flex:none;" style-hover="background:#0A5443;">Rejoindre</button>
+                    </sc-if>
+                    <sc-if value="{{ p.inscrit }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ goClasses }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:13px;padding:12px 16px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Ouvrir ma classe</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ aFormations }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:26px 20px 26px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:32px;height:32px;flex:none;border-radius:11px;background:#EFEDE5;display:flex;align-items:center;justify-content:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A4E4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;">Cours à la demande</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;">Accès immédiat, sans promo ni live</span>
+            </span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <sc-for list="{{ catFormations }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;background:#FBFAF6;border:1px solid #D8D5CC;border-radius:20px;overflow:hidden;">
+                <div style="width:6px;flex:none;background:#C9D9D3;"></div>
+                <div style="flex:1;min-width:0;padding:15px;display:flex;flex-direction:column;gap:11px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                    <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#0E6B54;">Formation · {{ f.matiere }}</span>
+                    <sc-if value="{{ f.achete }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#0A5443;background:#E6F0EC;border-radius:999px;padding:5px 10px;flex:none;">Déjà acheté</span>
+                    </sc-if>
+                  </div>
+                  <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;line-height:1.28;letter-spacing:-.02em;">{{ f.titre }}</span>
+                  <span style="font-family:Inter,sans-serif;font-size:13px;color:#4A4E4A;">{{ f.modules }} · {{ f.duree }}</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:11px;border-top:1px solid #EDEAE1;">
+                    <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;">{{ f.prix }}</span>
+                    <sc-if value="{{ f.libre }}" hint-placeholder-val="{{ true }}">
+                      <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14px;color:#0E6B54;background:none;border:1.5px solid #0E6B54;border-radius:13px;padding:12px 16px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Acheter</button>
+                    </sc-if>
+                    <sc-if value="{{ f.achete }}" hint-placeholder-val="{{ false }}">
+                      <button onClick="{{ goCours }}" style="font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:13px;padding:12px 16px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">Reprendre</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="margin:0 20px 26px;display:flex;gap:11px;background:#E6F0EC;border-radius:18px;padding:15px;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px;"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+        <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#0A5443;margin:0;">Paiement par Wave ou Orange Money, mensualité par mensualité. Un proche à l'étranger peut régler à ta place depuis un lien partagé.</p>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════════ ONGLET 5 · MENTORS ═══════════════ -->
+  <sc-if value="{{ tabMentors }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);padding:22px 20px 26px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <h1 style="font-family:Poppins,sans-serif;font-weight:700;font-size:25px;line-height:1.14;letter-spacing:-.03em;margin:0;">Mentorat</h1>
+        <p style="font-family:Inter,sans-serif;font-size:14.5px;line-height:1.5;color:#4A4E4A;margin:0;">Un échange en tête-à-tête avec quelqu'un qui est passé par là.</p>
+      </div>
+
+      <div style="background:#FDF4E0;border:1px solid #EFD79A;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:11px;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:38px;height:38px;flex:none;border-radius:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A5E06" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Bientôt disponible</span>
+            <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#4A3B12;">Ouverture après la première session</span>
+          </span>
+        </div>
+        <p style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.55;color:#4A3B12;margin:0;">On prépare le mentorat avec soin plutôt que vite : la mise en relation, les créneaux et les conditions ne sont pas encore arrêtés. Voici les premiers mentors qui ont accepté d'en faire partie.</p>
+        <button style="font-family:Poppins,sans-serif;font-weight:700;font-size:14.5px;color:#1A1D1B;background:#F4B01F;border:none;border-radius:13px;padding:14px;cursor:pointer;" style-hover="background:#D89610;">Me prévenir à l'ouverture</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8A877E;">Aperçu des mentors</span>
+        <sc-for list="{{ mentors }}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:13px;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;">
+            <span style="width:48px;height:48px;flex:none;border-radius:999px;background:#E6F0EC;border:2px solid #C9D9D3;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:15px;color:#0E6B54;">{{ m.ini }}</span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+              <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ m.nom }}</span>
+              <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#0E6B54;">{{ m.specialite }}</span>
+              <span style="font-family:Inter,sans-serif;font-size:12.5px;line-height:1.4;color:#6B6F6A;">{{ m.bio }}</span>
+            </span>
+            <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:#8A877E;background:#EFEDE5;border-radius:999px;padding:5px 10px;flex:none;">Bientôt</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ═══════════════ PAGE PROFIL ═══════════════ -->
+  <sc-if value="{{ profil }}" hint-placeholder-val="{{ false }}">
+    <div style="animation:rise .3s cubic-bezier(.22,1,.36,1);">
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 18px;background:#F0EEE6;border-bottom:1px solid #E3E0D8;">
+        <button onClick="{{ quitProfil }}" style="display:flex;align-items:center;gap:7px;font-family:Inter,sans-serif;font-weight:600;font-size:14px;color:#0E6B54;background:none;border:none;padding:0;cursor:pointer;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
+          Retour
+        </button>
+      </div>
+
+      <div style="padding:22px 20px 0;display:flex;align-items:center;gap:14px;">
+        <span style="width:58px;height:58px;flex:none;border-radius:999px;background:#0E6B54;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-weight:700;font-size:19px;color:#F7F5EF;">AD</span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+          <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.2;">Aminata Diop</span>
+          <span style="font-family:Inter,sans-serif;font-weight:500;font-size:13.5px;color:#6B6F6A;">Terminale S2 · membre depuis octobre 2026</span>
+        </span>
+      </div>
+
+      <!-- mes paiements -->
+      <div style="padding:24px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Mes paiements</h2>
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;line-height:1.5;color:#6B6F6A;">Une échéance par classe. Chaque paiement se règle à la main par Wave ou Orange Money — rien n'est prélevé automatiquement.</span>
+        </div>
+
+        <sc-if value="{{ sansPaiement }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px dashed #C9D9D3;border-radius:20px;background:#FBFAF6;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:16px;">Aucun paiement pour l'instant</span>
+            <span style="font-family:Inter,sans-serif;font-size:14px;line-height:1.5;color:#4A4E4A;max-width:290px;">Dès que tu rejoins une classe, tes échéances et tes reçus apparaissent ici — prêts à transmettre à ton tuteur.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ aPaiements }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;background:#EFEDE5;border-radius:14px;padding:4px;gap:4px;">
+              <sc-for list="{{ payOnglets }}" as="o" hint-placeholder-count="2">
+                <button onClick="{{ o.pick }}" style="flex:1;text-align:center;background:{{ o.bg }};border:none;border-radius:11px;padding:11px;cursor:pointer;font-family:Inter,sans-serif;font-weight:{{ o.fw }};font-size:14px;color:{{ o.fg }};box-shadow:{{ o.sh }};">{{ o.label }}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ payAvenir }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ aVenir }}" as="e" hint-placeholder-count="4">
+                  <div style="background:#FFFFFF;border:1px solid {{ e.bd }};border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:flex-start;gap:11px;">
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;">
+                        <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:15px;line-height:1.3;">{{ e.matiere }}</span>
+                        <span style="font-family:Inter,sans-serif;font-size:13px;color:#6B6F6A;">{{ e.examen }} · {{ e.motif }}</span>
+                      </span>
+                      <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;">
+                        <span style="font-family:Poppins,sans-serif;font-weight:700;font-size:15.5px;">{{ e.montant }}</span>
+                        <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ e.fg }};background:{{ e.bg }};border-radius:999px;padding:5px 9px;">{{ e.date }}</span>
+                      </span>
+                    </div>
+                    <sc-if value="{{ e.reglable }}" hint-placeholder-val="{{ true }}">
+                      <div style="display:flex;gap:9px;">
+                        <button style="flex:1;font-family:Poppins,sans-serif;font-weight:700;font-size:13.5px;color:#F7F5EF;background:#0E6B54;border:none;border-radius:12px;padding:12px;cursor:pointer;" style-hover="background:#0A5443;">Régler</button>
+                        <button style="flex:1;font-family:Inter,sans-serif;font-weight:600;font-size:13.5px;color:#0E6B54;background:none;border:1.5px solid #C9D9D3;border-radius:12px;padding:12px;cursor:pointer;" style-hover="background:#E6F0EC;">Envoyer le lien au parent</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ e.differe }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:#6B6F6A;">Rien à faire pour l'instant : on te prévient dès que la classe atteint son seuil et que la date est fixée.</span>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ payHisto }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <sc-for list="{{ histo }}" as="h" hint-placeholder-count="4">
+                  <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;">
+                    <span style="width:32px;height:32px;flex:none;border-radius:10px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                      <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;line-height:1.3;">{{ h.matiere }} · {{ h.montant }}</span>
+                      <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#6B6F6A;">{{ h.date }} · {{ h.moyen }} · {{ h.motif }}</span>
+                    </span>
+                    <button style="display:flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-weight:600;font-size:12.5px;color:#0E6B54;background:none;border:1px solid #C9D9D3;border-radius:11px;padding:9px 11px;cursor:pointer;flex:none;" style-hover="background:#E6F0EC;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7z"/></svg>
+                      Reçu
+                    </button>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- mes informations -->
+      <div style="padding:26px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Mes informations</h2>
+        <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;overflow:hidden;">
+          <sc-for list="{{ infos }}" as="i" hint-placeholder-count="5">
+            <button style="display:flex;align-items:center;gap:12px;text-align:left;background:none;border:none;border-bottom:1px solid #EDEAE1;padding:14px;cursor:pointer;width:100%;" style-hover="background:#FBFAF6;">
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Inter,sans-serif;font-weight:500;font-size:12.5px;color:#6B6F6A;">{{ i.label }}</span>
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#1A1D1B;">{{ i.valeur }}</span>
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M11 4h-5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- sécurité -->
+      <div style="padding:26px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Sécurité</h2>
+        <button style="display:flex;align-items:center;gap:12px;text-align:left;background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;cursor:pointer;width:100%;" style-hover="background:#E6F0EC;">
+          <span style="width:34px;height:34px;flex:none;border-radius:11px;background:#E6F0EC;display:flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0E6B54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+          </span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+            <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;">Changer mon mot de passe</span>
+            <span style="font-family:Inter,sans-serif;font-size:12.5px;color:#6B6F6A;">Modifié pour la dernière fois en octobre</span>
+          </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9D9D3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <!-- notifications -->
+      <div style="padding:26px 20px 0;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <h2 style="font-family:Poppins,sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em;margin:0;">Notifications</h2>
+          <span style="font-family:Inter,sans-serif;font-size:13.5px;color:#6B6F6A;">Choisis par quel canal on te prévient.</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="3">
+            <div style="background:#FFFFFF;border:1px solid #E3E0D8;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px;">
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-family:Poppins,sans-serif;font-weight:600;font-size:14.5px;line-height:1.3;">{{ n.titre }}</span>
+                <span style="font-family:Inter,sans-serif;font-size:12.5px;line-height:1.4;color:#6B6F6A;">{{ n.detail }}</span>
+              </span>
+              <span style="display:flex;gap:6px;flex:none;">
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ n.smsFg }};background:{{ n.smsBg }};border-radius:9px;padding:7px 9px;">SMS</span>
+                <span style="font-family:Inter,sans-serif;font-weight:600;font-size:11.5px;color:{{ n.mailFg }};background:{{ n.mailBg }};border-radius:9px;padding:7px 9px;">Email</span>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="padding:26px 20px 30px;">
+        <button onClick="{{ signOut }}" style="width:100%;font-family:Inter,sans-serif;font-weight:600;font-size:14.5px;color:#8A2F2F;background:none;border:1px solid #F0C9C9;border-radius:14px;padding:14px;cursor:pointer;" style-hover="background:#FBEAEA;">Se déconnecter</button>
+      </div>
+    </div>
+  </sc-if>
+
+  </div>
+
+  <!-- ══ BARRE D'ONGLETS ══ -->
+  <div style="position:sticky;bottom:0;z-index:9;display:flex;justify-content:space-around;gap:2px;padding:9px 6px 14px;background:rgba(255,255,255,.97);border-top:1px solid #E3E0D8;backdrop-filter:blur(8px);">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+      <button onClick="{{ t.pick }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;background:{{ t.bg }};border:none;border-radius:14px;padding:8px 2px;cursor:pointer;min-height:56px;">
+        <sc-if value="{{ t.isAccueil }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></sc-if>
+        <sc-if value="{{ t.isClasses }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></sc-if>
+        <sc-if value="{{ t.isCours }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M10 7.5 15 10.5 10 13.5Z"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></sc-if>
+        <sc-if value="{{ t.isCatalogue }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></sc-if>
+        <sc-if value="{{ t.isMentors }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{ t.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></sc-if>
+        <span style="font-family:Inter,sans-serif;font-weight:{{ t.fw }};font-size:10.5px;color:{{ t.fg }};text-align:center;line-height:1.2;">{{ t.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:900},&quot;etatVide&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;États de démonstration&quot;}}">
+const EXAMENS = [
+  { id: "bacs2", nom: "Bac S2", session: "Session 2027" },
+  { id: "bfem", nom: "BFEM", session: "Session 2027" }
+];
+
+// Statut de paiement PAR CLASSE — échéances décalées d'une matière à l'autre.
+const CLASSES = [
+  { id: "maths", matiere: "Maths", examen: "Bac S2", titre: "Avoir 17 en Maths — Bac S2",
+    prof: "M. Diallo", rythme: "1 live / semaine", prix: "7 500 FCFA", pct: 49,
+    jalon: "Module 3 sur 5 · live mardi", statut: "ajour", lancee: true },
+  { id: "pc", matiere: "Physique-Chimie", examen: "Bac S2", titre: "Réussir Sciences Physiques — Bac S2",
+    prof: "Mme Sow", rythme: "1 live / semaine", prix: "7 500 FCFA", pct: 32,
+    jalon: "Module 2 sur 4 · live jeudi", statut: "gratuit", lancee: true },
+  { id: "svt", matiere: "SVT", examen: "Bac S2", titre: "Maîtriser les SVT — Bac S2",
+    prof: "M. Bâ", rythme: "1 live / semaine", prix: "6 500 FCFA", pct: 0,
+    inscrits: 41, seuil: 50, statut: "attente", lancee: false },
+  { id: "philo", matiere: "Philosophie", examen: "Bac S2", titre: "Philosophie — Bac S2",
+    prof: "Mme Diouf", rythme: "1 live / semaine", prix: "6 000 FCFA", pct: 36,
+    jalon: "Module 2 sur 4 · live samedi", statut: "retard", lancee: true }
+];
+
+const STATUTS = {
+  ajour: { label: "À jour", fg: "#0A5443", bg: "#E6F0EC", bd: "#E3E0D8" },
+  gratuit: { label: "Gratuit · J-10", fg: "#4A3B12", bg: "#FDF4E0", bd: "#EFD79A",
+    message: "Tes 2 mois offerts se terminent le 12 décembre. Passé cette date, la mensualité reprend — tu peux faire régler la suite par un proche dès maintenant." },
+  retard: { label: "Paiement en attente", fg: "#8A2F2F", bg: "#FBEAEA", bd: "#F0C9C9",
+    message: "La mensualité de novembre n'est pas encore arrivée. Ton accès reste ouvert cette semaine — envoie le lien à ton tuteur quand tu peux." },
+  attente: { label: "Préinscription", fg: "#4A4E4A", bg: "#EFEDE5", bd: "#E3E0D8" }
+};
+
+const MODULES = [
+  { titre: "Limites et continuité", etat: "Terminé", res: [
+    ["video", "Opérations sur les limites", "27 min"],
+    ["pdf", "Tableau des limites usuelles", "2 pages"],
+    ["exo", "18 exercices corrigés", "45 min"],
+    ["live", "Replay du live du 4 novembre", "1 h 28"]
+  ] },
+  { titre: "Dérivation et variations", etat: "En cours · 3 vues", res: [
+    ["video", "Dérivée : définition et calculs", "28 min"],
+    ["video", "Étudier les variations", "23 min"],
+    ["pdf", "Formulaire de dérivation", "2 pages"],
+    ["exo", "20 exercices corrigés", "50 min"],
+    ["live", "Live de correction · mardi 18 h 30", "à venir"]
+  ] },
+  { titre: "Primitives et intégrales", etat: "S'ouvre le 2 décembre", res: [
+    ["video", "Notion de primitive", "22 min"],
+    ["pdf", "Fiche méthode", "3 pages"],
+    ["exo", "14 exercices", "40 min"]
+  ] },
+  { titre: "Examen blanc n° 1", etat: "14 décembre", res: [
+    ["exo", "Sujet en conditions réelles", "3 h"],
+    ["live", "Correction commentée en direct", "à venir"]
+  ] }
+];
+
+// cle = le cours ouvert dans « Jangu Web - Cours à la demande »
+const MES_COURS = [
+  { cle: "maths", titre: "Fonctions, limites et continuité", matiere: "Maths", pct: 33, reste: "12 leçons restantes" },
+  { cle: "pc", titre: "Chimie organique — les bases solides", matiere: "Physique-Chimie", pct: 57, reste: "6 leçons restantes" },
+  { cle: "francais", titre: "L'épreuve de dissertation pas à pas", matiere: "Français", pct: 100, reste: "Terminé le 28 octobre" }
+];
+
+const CAT_CLASSES = [
+  { exam: "bacs2", matiere: "Maths", titre: "Avoir 17 en Maths — Bac S2", duree: "8 mois", rythme: "1 live / semaine", prix: "7 500 FCFA", inscrit: true, lancee: true, etat: "Promo en cours · module 3 sur 8", tags: ["Bac S2", "Maths"] },
+  { exam: "bacs2", matiere: "SVT", titre: "Maîtriser les SVT — Bac S2", duree: "8 mois", rythme: "1 live / semaine", inscrits: 41, seuil: 50, prix: "6 500 FCFA", inscrit: true, lancee: false, tags: ["Bac S2", "SVT"] },
+  { exam: "bacs2", matiere: "Anglais", titre: "Anglais — Bac S2", duree: "8 mois", rythme: "1 live / semaine", inscrits: 19, seuil: 40, prix: "5 500 FCFA", inscrit: false, lancee: false, tags: ["Bac S2", "Anglais"] },
+  { exam: "bfem", matiere: "Maths", titre: "Solide en Maths — BFEM", duree: "6 mois", rythme: "2 lives / semaine", inscrits: 22, seuil: 40, prix: "5 000 FCFA", inscrit: false, lancee: false, tags: ["BFEM", "Maths"] }
+];
+
+const CAT_FORMATIONS = [
+  { titre: "Fonctions, limites et continuité", matiere: "Maths", modules: "4 modules", duree: "≈ 9 h", prix: "4 000 FCFA", achete: true, tags: ["Bac S2", "Maths"] },
+  { titre: "Probabilités — les bases", matiere: "Maths", modules: "4 chapitres", duree: "≈ 6 h", prix: "3 500 FCFA", achete: false, tags: ["Bac S2", "Maths"] },
+  { titre: "Mécanique — forces et mouvements", matiere: "Physique-Chimie", modules: "6 chapitres", duree: "≈ 8 h", prix: "4 000 FCFA", achete: false, tags: ["Bac S2", "Physique-Chimie"] }
+];
+
+const MENTORS = [
+  { ini: "SD", nom: "Sokhna Diagne", specialite: "Maths · étudiante en école d'ingénieurs", bio: "Bac S2 mention Bien en 2023, à Dakar." },
+  { ini: "AT", nom: "Alioune Thiaw", specialite: "Sciences physiques · 2ᵉ année de médecine", bio: "Passé par le concours santé en 2024." },
+  { ini: "MG", nom: "Mariama Gueye", specialite: "Méthode de travail · doctorante", bio: "Accompagne des lycéens depuis cinq ans." }
+];
+
+const LIVES = [
+  { jour: "Mar.", heure: "18h30", titre: "Correction des exercices", matiere: "Maths", prof: "M. Diallo", imminent: true },
+  { jour: "Jeu.", heure: "19h00", titre: "Chimie organique : nomenclature", matiere: "Physique-Chimie", prof: "Mme Sow", imminent: false },
+  { jour: "Sam.", heure: "10h00", titre: "La conscience — dissertation guidée", matiere: "Philosophie", prof: "Mme Diouf", imminent: false }
+];
+
+// Échéances : jamais de prélèvement automatique en mobile money.
+const A_VENIR = [
+  { matiere: "Physique-Chimie", examen: "Bac S2", motif: "Fin des 2 mois offerts", date: "à régler le 12 déc.", montant: "7 500 FCFA", urgent: true },
+  { matiere: "Philosophie", examen: "Bac S2", motif: "Mensualité de novembre", date: "en attente depuis le 5 nov.", montant: "6 000 FCFA", urgent: true },
+  { matiere: "Maths", examen: "Bac S2", motif: "Mensualité de décembre", date: "à régler le 20 déc.", montant: "7 500 FCFA", urgent: false },
+  { matiere: "SVT", examen: "Bac S2", motif: "À régler au lancement de la classe", date: "date non fixée", montant: "6 500 FCFA", urgent: false, attente: true }
+];
+
+const HISTORIQUE = [
+  { matiere: "Maths", motif: "Mensualité de novembre", date: "20 nov. 2026", montant: "7 500 FCFA", moyen: "Wave", ok: true },
+  { matiere: "Philosophie", motif: "Acompte de préinscription", date: "2 nov. 2026", montant: "6 000 FCFA", moyen: "Orange Money", ok: true },
+  { matiere: "Maths", motif: "Acompte de préinscription", date: "14 oct. 2026", montant: "7 500 FCFA", moyen: "Wave", ok: true },
+  { matiere: "Français", motif: "Cours à la demande · dissertation", date: "28 sept. 2026", montant: "3 000 FCFA", moyen: "Wave", ok: true }
+];
+
+const INFOS = [
+  ["Prénom et nom", "Aminata Diop"],
+  ["Nom d'utilisateur", "aminata.d"],
+  ["Email", "aminata.diop@exemple.com"],
+  ["Téléphone", "+221 77 123 45 67"],
+  ["Niveau", "Terminale S2 · lycée Blaise Diagne"]
+];
+
+const NOTIFS = [
+  { titre: "Live imminent", detail: "30 minutes avant chaque live", sms: true, mail: false },
+  { titre: "Échéance de paiement", detail: "5 jours avant la date à régler", sms: true, mail: true },
+  { titre: "Nouveaux messages", detail: "Chat de classe et réponses des enseignants", sms: false, mail: true }
+];
+
+const TABS = [
+  ["accueil", "Accueil"],
+  ["classes", "Classes"],
+  ["cours", "Mes cours"],
+  ["catalogue", "Catalogue"],
+  ["mentors", "Mentors"]
+];
+
+class Component extends DCLogic {
+  state = { tab: "accueil", classId: null, modOpen: 1, q: "", tag: null, profil: false, payOnglet: "avenir" };
+
+  setTab(t) { this.setState({ tab: t, classId: null, profil: false }); window.scrollTo(0, 0); }
+
+  renderVals() {
+    const vide = this.props.etatVide ?? false;
+    const classes = vide ? [] : CLASSES;
+    const cours = vide ? [] : MES_COURS;
+
+    const tabs = TABS.map(t => {
+      const on = this.state.tab === t[0];
+      return {
+        label: t[1],
+        isAccueil: t[0] === "accueil",
+        isClasses: t[0] === "classes",
+        isCours: t[0] === "cours",
+        isCatalogue: t[0] === "catalogue",
+        isMentors: t[0] === "mentors",
+        bg: on ? "#E6F0EC" : "transparent",
+        stroke: on ? "#0E6B54" : "#8A877E",
+        fg: on ? "#0A5443" : "#8A877E",
+        fw: on ? "600" : "500",
+        pick: () => this.setTab(t[0])
+      };
+    });
+
+    const decoClasse = c => {
+      const st = STATUTS[c.statut];
+      return Object.assign({}, c, {
+        label: st.label, fg: st.fg, bg: st.bg, bd: st.bd,
+        tete: c.lancee ? "#0E6B54" : "#4A4E4A",
+        pct: c.pct + "%",
+        pctSeuil: c.inscrits ? Math.round((c.inscrits / c.seuil) * 100) + "%" : "0%",
+        attente: !c.lancee,
+        open: () => { this.setState({ classId: c.id, modOpen: 1 }); window.scrollTo(0, 0); }
+      });
+    };
+
+    const cur = CLASSES.find(c => c.id === this.state.classId);
+    // La liste des modules est rendue par le composant Classe Premium,
+    // qui reçoit la matière et le statut de paiement de CETTE classe.
+    const accesDC = { ajour: "ajour", gratuit: "gratuit", retard: "retard", attente: "prelancement" };
+    const cls = cur ? Object.assign({}, decoClasse(cur), {
+      reste: cur.inscrits ? cur.seuil - cur.inscrits : 0,
+      acces: accesDC[cur.statut] || "ajour",
+      prix: cur.prix,
+      motif: cur.statut === "retard" ? "Mensualité de novembre" : "Mensualité de décembre"
+    }) : {};
+
+    const q = this.state.q.trim().toLowerCase();
+    const match = it => {
+      if (this.state.tag && !it.tags.includes(this.state.tag)) return false;
+      if (!q) return true;
+      return (it.titre + " " + it.tags.join(" ")).toLowerCase().includes(q);
+    };
+    const catCl = CAT_CLASSES.filter(match);
+    const catFo = CAT_FORMATIONS.filter(match);
+
+    const groupes = EXAMENS.map(e => {
+      const cs = catCl.filter(c => c.exam === e.id);
+      return {
+        nom: e.nom, session: e.session,
+        compte: cs.length + (cs.length > 1 ? " matières" : " matière"),
+        vide: cs.length === 0,
+        cartes: cs.map(c => {
+          const pc = c.lancee ? 100 : Math.round((c.inscrits / c.seuil) * 100);
+          return Object.assign({}, c, {
+            pct: pc + "%",
+            fill: c.lancee ? "#0E6B54" : pc >= 50 ? "linear-gradient(90deg,#F4B01F,#FFC94A)" : "#0E6B54",
+            reste: c.lancee ? (c.etat || "Classe lancée") : "Plus que " + (c.seuil - c.inscrits) + " places",
+            compteur: !c.lancee,
+            libre: !c.inscrit
+          });
+        })
+      };
+    }).filter(g => !g.vide);
+
+    const chips = ["Bac S2", "BFEM", "Maths", "Physique-Chimie", "SVT", "Anglais"].map(t => {
+      const on = this.state.tag === t;
+      return {
+        label: t,
+        fg: on ? "#F7F5EF" : "#1A1D1B",
+        bg: on ? "#0E6B54" : "#FFFFFF",
+        bd: on ? "#0E6B54" : "#D8D5CC",
+        pick: () => this.setState({ tag: on ? null : t })
+      };
+    });
+
+    const p = this.state.profil;
+    const aVenir = vide ? [] : A_VENIR;
+    const histo = vide ? [] : HISTORIQUE;
+    const prochaine = aVenir[0];
+
+    return {
+      tabs,
+      profil: p,
+      pasProfil: !p,
+      avatarBd: p ? "#F4B01F" : "transparent",
+      goProfil: () => { this.setState({ profil: true }); window.scrollTo(0, 0); },
+      quitProfil: () => { this.setState({ profil: false }); window.scrollTo(0, 0); },
+      // Continuité : retour au site public une fois déconnectée.
+      signOut: () => { window.location.href = encodeURI("Jangu Web - Prototype (Catalogue → Objectif).dc.html"); },
+      payAvenir: this.state.payOnglet === "avenir",
+      payHisto: this.state.payOnglet === "histo",
+      payOnglets: [["avenir", "À venir"], ["histo", "Historique"]].map(o => {
+        const on = this.state.payOnglet === o[0];
+        return {
+          label: o[1],
+          bg: on ? "#FFFFFF" : "transparent",
+          fg: on ? "#1A1D1B" : "#8A877E",
+          fw: on ? "600" : "500",
+          sh: on ? "0 4px 10px -6px rgba(26,29,27,.4)" : "none",
+          pick: () => this.setState({ payOnglet: o[0] })
+        };
+      }),
+      aVenir: aVenir.map(e => Object.assign({}, e, {
+        fg: e.urgent ? "#8A5E06" : "#4A4E4A",
+        bg: e.urgent ? "#FDF4E0" : "#EFEDE5",
+        bd: e.urgent ? "#EFD79A" : "#E3E0D8",
+        reglable: !e.attente,
+        differe: !!e.attente
+      })),
+      histo,
+      aPaiements: aVenir.length > 0 || histo.length > 0,
+      sansPaiement: aVenir.length === 0 && histo.length === 0,
+      prochaine: prochaine || {},
+      aProchaine: !!prochaine,
+      infos: INFOS.map(i => ({ label: i[0], valeur: i[1] })),
+      notifs: NOTIFS.map(n => Object.assign({}, n, {
+        smsFg: n.sms ? "#0A5443" : "#8A877E",
+        smsBg: n.sms ? "#E6F0EC" : "#EFEDE5",
+        mailFg: n.mail ? "#0A5443" : "#8A877E",
+        mailBg: n.mail ? "#E6F0EC" : "#EFEDE5"
+      })),
+      tabAccueil: this.state.tab === "accueil" && !p,
+      tabClasses: this.state.tab === "classes" && !p,
+      tabCours: this.state.tab === "cours" && !p,
+      tabCatalogue: this.state.tab === "catalogue" && !p,
+      tabMentors: this.state.tab === "mentors" && !p,
+      vide, plein: !vide,
+      goCatalogue: () => this.setTab("catalogue"),
+      goCours: () => this.setTab("cours"),
+      goClasses: () => this.setTab("classes"),
+      backToClasses: () => { this.setState({ classId: null }); window.scrollTo(0, 0); },
+      listeClasses: !this.state.classId,
+      dansClasse: !!this.state.classId,
+      cls,
+      classes: classes.map(decoClasse),
+      nClasses: classes.length + (classes.length > 1 ? " matières suivies" : " matière suivie"),
+      reprise: { titre: "Étudier les variations", contexte: "Maths · module 2 · vidéo 23 min", pct: "40%" },
+      lives: LIVES.map(l => Object.assign({}, l, {
+        plusTard: !l.imminent,
+        bd: l.imminent ? "#F0C9C9" : "#E3E0D8"
+      })),
+      statuts: classes.map(c => {
+        const st = STATUTS[c.statut];
+        return {
+          matiere: c.matiere, examen: c.examen, prix: c.prix,
+          label: st.label, fg: st.fg, bg: st.bg, bd: st.bd,
+          message: st.message || "",
+          relance: !!st.message
+        };
+      }),
+      coursCourts: cours.slice(0, 2).map(c => ({
+        titre: c.titre, pct: c.pct + "%",
+        ouvrir: () => window.location.assign("./Jangu Web - Cours à la demande.dc.html?cours=" + c.cle)
+      })),
+
+      mesCours: cours.map(c => ({
+        titre: c.titre, matiere: c.matiere, reste: c.reste,
+        pct: c.pct + "%",
+        ouvrir: () => window.location.assign("./Jangu Web - Cours à la demande.dc.html?cours=" + c.cle),
+        fini: c.pct === 100,
+        enCours: c.pct < 100,
+        fill: c.pct === 100 ? "#0E6B54" : "#0E6B54",
+        rail: c.pct === 100 ? "#F4B01F" : "#C9D9D3",
+        label: c.pct === 100 ? "Terminé" : "En cours",
+        fg: c.pct === 100 ? "#4A3B12" : "#4A4E4A",
+        bg: c.pct === 100 ? "#FDF4E0" : "#EFEDE5"
+      })),
+      q: this.state.q,
+      onSearch: e => this.setState({ q: e.target.value }),
+      resetCat: () => this.setState({ q: "", tag: null }),
+      chips, groupes,
+      catFormations: catFo.map(f => Object.assign({}, f, { libre: !f.achete })),
+      aFormations: catFo.length > 0,
+      catVide: groupes.length === 0 && catFo.length === 0,
+      mentors: MENTORS
+    };
+  }
+}
+</script>
+</body>
+</html>

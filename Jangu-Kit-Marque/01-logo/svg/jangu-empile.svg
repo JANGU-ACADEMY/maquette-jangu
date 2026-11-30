@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="230" viewBox="0 0 260 230" fill="none">
+  <g transform="translate(70 0)">
+  <path d="M28 84 C25 97 46 99 47 80 C47.6 70 50 62 55 55" stroke="#0E6B54" stroke-width="12" stroke-linecap="round" fill="none"></path>
+  <circle cx="65" cy="46" r="4.5" fill="#0E6B54"></circle>
+  <circle cx="76" cy="35" r="5.5" fill="#0E6B54"></circle>
+  <circle cx="88" cy="21" r="9.5" fill="#F4B01F"></circle>
+  </g>
+  <text x="130" y="180" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="52" letter-spacing="-1" fill="#1A1D1B">Jangu</text>
+  <text x="130" y="205" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="15" letter-spacing="6.5" fill="#0E6B54">ACADEMY</text>
+</svg>
